@@ -1397,3 +1397,25 @@ function member_email( $email, $echo = true, $extra_class = 'gs-member-contact' 
 
 	return echo_return( $html, $echo );
 }
+
+if ( ! function_exists( __NAMESPACE__ . '\pricing_url' ) ) {
+	/**
+	 * Pricing page URL with UTM tags. Every "Upgrade to PRO" link uses this,
+	 * so the URL lives in one place and Google Analytics shows which placement sold.
+	 *
+	 * @param string $medium Where the link appears, e.g. 'sort-order', 'gutenberg-block'.
+	 * @return string
+	 */
+	function pricing_url( $medium = 'plugin' ) {
+		$url = add_query_arg(
+			array(
+				'utm_source'   => 'plugin',
+				'utm_medium'   => sanitize_key( $medium ),
+				'utm_campaign' => 'gs-team-members',
+			),
+			'https://www.gsplugins.com/product/gs-team-members/pricing/'
+		);
+
+		return apply_filters( 'gs_team_pricing_url', $url, $medium );
+	}
+}

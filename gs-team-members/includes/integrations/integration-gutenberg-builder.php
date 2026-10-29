@@ -258,7 +258,7 @@ class Integration_Gutenberg_Builder {
             'enabled_plugins'                => $builder->get_enabled_plugins(),
             'is_pro_active'                  => wp_validate_boolean( gtm_fs()->is_paying_or_trial() ),
             'instance_prefix'                => self::INSTANCE_PREFIX,
-            'premium_url'                    => 'https://www.gsplugins.com/product/gs-team-members/#pricing',
+            'premium_url'                    => pricing_url( 'gutenberg-block' ),
             'labels'                         => [
                 'block_title'          => __( 'GS Team Builder', 'gsteam' ),
                 'block_description'    => __( 'Build a team members section with all layout and style options.', 'gsteam' ),

@@ -565,7 +565,7 @@ class Cpt {
 
 	// Add Pro Guard
     function add_pro_guard() {
-		echo '<div class="gs-team-disable--term-pages"><div class="gs-team-pro-field--inner"><div class="gs-team-pro-field--content"><a href="https://www.gsplugins.com/product/gs-team-members/#pricing">Upgrade to PRO</a></div></div></div>';
+		echo '<div class="gs-team-disable--term-pages"><div class="gs-team-pro-field--inner"><div class="gs-team-pro-field--content"><a href="' . esc_url( pricing_url( 'taxonomy-page' ) ) . '">Upgrade to PRO</a></div></div></div>';
     }
 
 	// Remove Actions

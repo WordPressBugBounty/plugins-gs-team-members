@@ -123,7 +123,7 @@ class Hooks {
     }
     
     public function pro_link($gsTeam_links) {
-        $gsTeam_links[] = '<a href="https://www.gsplugins.com/wordpress-plugins" target="_blank">GS Plugins</a>';
+        $gsTeam_links[] = '<a href="https://www.gsplugins.com/wordpress-plugins/" target="_blank">GS Plugins</a>';
         return $gsTeam_links;
     }
     

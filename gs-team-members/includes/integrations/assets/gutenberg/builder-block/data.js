@@ -62,7 +62,7 @@ export function isPremiumOption( settingKey, value ) {
 }
 
 export function premiumPageUrl() {
-	return blockData.premium_url || 'https://www.gsplugins.com/product/gs-team-members/#pricing';
+	return blockData.premium_url || 'https://www.gsplugins.com/product/gs-team-members/pricing/?utm_source=plugin&utm_medium=gutenberg-block&utm_campaign=gs-team-members';
 }
 
 export function premiumAlertMessage() {

@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/donate/?hosted_button_id=K7K8YF4U3SCNQ
 Requires at least: 4.3
 Tested up to: 7.1
 Requires PHP: 5.6
-Stable tag: 2.8.3
+Stable tag: 2.8.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: team member, team plugin, wordpress team plugin, team showcase, team gallery
@@ -17,7 +17,7 @@ The **WordPress Team Showcase** plugin is your ultimate solution for displaying 
 
 With a user-friendly Shortcode Generator settings panel and live preview option, creating stunning showcases is easy. Fully responsive layouts and customizable styles ensure a seamless experience. Simple, flexible, and powerful, the ***WordPress Team Showcase*** plugin elevates your team presentation effortlessly.
 
-🎬 [Live Demo](https://team.gsplugins.com/)  ⬆️ [Upgrade to PRO](https://www.gsplugins.com/product/gs-team-members/)  📚 [Documentation](https://docs.gsplugins.com/gs-team-members/)  🙋‍♂️ [Support](https://www.gsplugins.com/contact/)
+🎬 [Live Demo](https://team.gsplugins.com/)  ⬆️ [Upgrade to PRO](https://www.gsplugins.com/product/gs-team-members/pricing/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=gs-team-members)  📚 [Documentation](https://docs.gsplugins.com/gs-team-members/)  🙋‍♂️ [Support](https://www.gsplugins.com/contact/)
 
 [youtube https://www.youtube.com/watch?v=ZNwUHW4pDNE&list=PLLrT2alOaYX5dc7LNkIaXmLeB97dBXDkR]
 
@@ -88,7 +88,7 @@ Experience the Power of GS Team Members with a Rich Array of Functionalities:
 * **Robust Documentation**: Well-documented with support for queries.
 * **Continuous Updates**: Stay updated with new features and improvements.
 * **Live Demos**: 🎬 [View live Demos &raquo;](https://team.gsplugins.com)
-* **Upgrade to PRO**: ⬆️ [Upgrade to PRO &raquo;](https://www.gsplugins.com/product/gs-team-members/)
+* **Upgrade to PRO**: ⬆️ [Upgrade to PRO &raquo;](https://www.gsplugins.com/product/gs-team-members/pricing/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=gs-team-members)
 
 ### Available fields to add info
 * **Team Member Name**: Enter the full name.
@@ -751,6 +751,9 @@ In this way, you can display Team Members based on specific criteria such as –
 28. Bulk Importer from CSV. Check details doc - https://docs.gsplugins.com/gs-team-members/bulk-import/
 
 == Changelog ==
+= Version 2.8.4 [29th Oct 2026] =
+* [Fixed]: Broken pricing links.
+
 = Version 2.8.3 [13th Oct 2026] =
 * [Fixed]: PHP object injection vulnerability in asset cache post meta.
 * [Updated]: Freemius SDK 2.13.5
@@ -1556,6 +1559,9 @@ In this way, you can display Team Members based on specific criteria such as –
 * Initial release
 
 == Upgrade Notice ==
+= Version 2.8.4 [29th Oct 2026] =
+* [Fixed]: Broken pricing links.
+
 = Version 2.8.3 [13th Oct 2026] =
 * [Fixed]: PHP object injection vulnerability in asset cache post meta.
 * [Updated]: Freemius SDK 2.13.5

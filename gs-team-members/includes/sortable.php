@@ -250,7 +250,7 @@ class Sortable {
 
 			<div class="gs-team-disable--term-pages">
 				<div class="gs-team-disable--term-inner">
-					<div class="gs-team-disable--term-message"><a href="https://www.gsplugins.com/product/gs-team-members/#pricing">Upgrade to PRO</a></div>
+					<div class="gs-team-disable--term-message"><a href="<?php echo esc_url( pricing_url( 'sort-order' ) ); ?>">Upgrade to PRO</a></div>
 				</div>
 			</div>
 
@@ -391,7 +391,7 @@ class Sortable {
 
 			<div class="gs-team-disable--term-pages">
 				<div class="gs-team-disable--term-inner">
-					<div class="gs-team-disable--term-message"><a href="https://www.gsplugins.com/product/gs-team-members/#pricing">Upgrade to PRO</a></div>
+					<div class="gs-team-disable--term-message"><a href="<?php echo esc_url( pricing_url( 'sort-order' ) ); ?>">Upgrade to PRO</a></div>
 				</div>
 			</div>
 
