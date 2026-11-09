@@ -657,7 +657,7 @@ function get_taxonomies( $args = [] ) {
     return array_values( $taxonomies );
 }
 
-function get_terms_for_filter($term_name, $hide_empty = false, $include = '', $order = 'ASC', $orderby = 'name') {
+function get_terms_for_filter($term_name, $hide_empty = false, $include = '', $order = 'ASC', $orderby = 'name', $exclude = '') {
 
     $term_name = 'gs_' . str_replace('gs_', '', $term_name);
 
@@ -670,7 +670,9 @@ function get_terms_for_filter($term_name, $hide_empty = false, $include = '', $o
         'orderby'   => $orderby,
         'order'     => $order,
         'hide_empty' => $hide_empty,
-        'include' => string_to_array($include)
+        'include' => string_to_array($include),
+        // Terms excluded in the Query tab never show as filter options.
+        'exclude' => string_to_array($exclude)
     ];
 
     $args = apply_filters('gs_team_get_terms_for_filter', $args);
@@ -982,6 +984,8 @@ function get_pagination( $shortcode_id, $items_per_page = 6 ) {
     $current = max( 1, $_GET[$param_name] ?? 1 );
 
     // Calculate total pages
+    // An empty or zero "members per page" would break the division below.
+    $items_per_page = max( 1, (int) $items_per_page );
     $total_pages = ceil( $GLOBALS['gs_team_loop']->found_posts / $items_per_page );
 
     // Generate the current URL with the page placeholder
@@ -1013,6 +1017,8 @@ function get_ajax_pagination( $shortcode_id, $items_per_page = 6, $paged = 1 ) {
     $current = max( 1, $paged ?? 1 );
 
     // Calculate total pages
+    // An empty or zero "members per page" would break the division below.
+    $items_per_page = max( 1, (int) $items_per_page );
     $total_pages = ceil( $GLOBALS['gs_team_loop']->found_posts / $items_per_page );
 
     // Generate the current URL with the page placeholder
@@ -1396,6 +1402,26 @@ function member_email( $email, $echo = true, $extra_class = 'gs-member-contact' 
 	);
 
 	return echo_return( $html, $echo );
+}
+
+if ( ! function_exists( __NAMESPACE__ . '\tracked_url' ) ) {
+	/**
+	 * Add UTM tags to a GS Plugins link, so Google Analytics shows where the visit came from.
+	 *
+	 * @param string $url    Link to tag.
+	 * @param string $medium Where the link appears, e.g. 'welcome-page', 'go-pro'.
+	 * @return string
+	 */
+	function tracked_url( $url, $medium ) {
+		return add_query_arg(
+			array(
+				'utm_source'   => 'plugin',
+				'utm_medium'   => sanitize_key( $medium ),
+				'utm_campaign' => 'gs-team-members',
+			),
+			$url
+		);
+	}
 }
 
 if ( ! function_exists( __NAMESPACE__ . '\pricing_url' ) ) {

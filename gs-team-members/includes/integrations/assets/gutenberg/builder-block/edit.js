@@ -16,7 +16,7 @@ import VisibilityPanels from './panels/visibility';
 const React = window.React;
 
 const { useEffect, useRef } = wp.element;
-const { InspectorControls } = wp.blockEditor;
+const { InspectorControls, useBlockProps } = wp.blockEditor;
 const { TabPanel } = wp.components;
 const ServerSideRender = wp.serverSideRender;
 
@@ -151,7 +151,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 				</TabPanel>
 			</InspectorControls>
 
-			<div className="gsteam-builder-block--preview" ref={ previewRef }>
+			<div { ...useBlockProps( { className: 'gsteam-builder-block--preview', ref: previewRef } ) }>
 				{ attributes.blockId ? (
 					<ServerSideRender
 						block={ BLOCK_NAME }

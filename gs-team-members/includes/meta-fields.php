@@ -40,6 +40,35 @@ class Meta_Fields {
 	}
 
 	
+	/**
+	 * Whether the Pro member fields are locked (Pro is not active).
+	 *
+	 * @return bool
+	 */
+	function is_locked() {
+		return ! gtm_fs()->is_paying_or_trial();
+	}
+
+	/**
+	 * Prints the upgrade prompt above locked member fields. Prints nothing when Pro is active.
+	 *
+	 * @param string $title  Bold first sentence.
+	 * @param string $text   What Pro adds.
+	 * @param string $button Button text.
+	 */
+	function pro_prompt( $title, $text, $button ) {
+
+		if ( ! $this->is_locked() ) return;
+
+		printf(
+			'<div class="gs-team-pro-prompt"><p><strong>%s</strong> %s</p><a class="button button-primary" href="%s" target="_blank" rel="noopener">%s</a></div>',
+			esc_html( $title ),
+			esc_html( $text ),
+			esc_url( pricing_url( 'member-fields' ) ),
+			esc_html( $button )
+		);
+	}
+
 	function cmb_cb($post) {
 
 		// Add a nonce field so we can check for it later.
@@ -75,7 +104,15 @@ class Meta_Fields {
 				<input type="text" id="gsDes" class="form-control" name="gs_des" value="<?php echo isset($gs_des) ? esc_attr($gs_des) : ''; ?>">
 			</div>
 
-			<div class="gs-team-pro-field">
+			<?php
+			$this->pro_prompt(
+				__( 'Add phone, email, address and vCard to each profile.', 'gsteam' ),
+				__( 'Contact details, skills bars and ribbons are part of Pro.', 'gsteam' ),
+				__( 'Unlock contact details', 'gsteam' )
+			);
+			?>
+
+			<div class="gs-team-pro-field<?php echo $this->is_locked() ? ' gs-team-fields-disable' : ''; ?>"<?php echo $this->is_locked() ? ' inert' : ''; ?>>
 
 				<div class="form-group">
 					<label for="gsCom"><?php _e('Company', 'gsteam'); ?></label>
@@ -254,7 +291,15 @@ class Meta_Fields {
 
 			<div style="height: 20px;"></div>
 
-			<div class="gs-team-skills--section gs-team-pro-field">
+			<?php
+			$this->pro_prompt(
+				__( 'Show skill bars on each profile.', 'gsteam' ),
+				__( 'Skill bars, contact details and ribbons are part of Pro.', 'gsteam' ),
+				__( 'Unlock skill bars', 'gsteam' )
+			);
+			?>
+
+			<div class="gs-team-skills--section gs-team-pro-field<?php echo $this->is_locked() ? ' gs-team-fields-disable' : ''; ?>"<?php echo $this->is_locked() ? ' inert' : ''; ?>>
 
 				<div class="member-details-section">
 					<table id="repeatable-fieldset-skill" width="100%" class="gstm-sorable-table">

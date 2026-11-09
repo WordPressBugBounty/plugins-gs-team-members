@@ -50,6 +50,7 @@ class Column {
 
         $columns['title']                           = __( 'Member Name', 'gsteam' );
         $columns['gsteam_featured_image']           = __( 'Member Image', 'gsteam' );
+        $columns['_gs_com']                         = __( 'Company', 'gsteam' );
         $columns['_gs_des']                         = __( 'Designation', 'gsteam' );
 
         if ( $is_enabled_group_tax ) $columns['taxonomy-gs_team_group'] = $this->get_tax_option('group_tax_plural_label');
@@ -73,27 +74,41 @@ class Column {
 
         $post_thumbnail_id = get_post_thumbnail_id( $post_ID );
 
-        if ( $post_thumbnail_id ) {
-            $post_thumbnail_img = wp_get_attachment_image_src( $post_thumbnail_id );
-            if ( empty($post_thumbnail_img) ) return '';
-            return $post_thumbnail_img[0];
-        }
+        if ( ! $post_thumbnail_id ) return '';
+
+        // The attachment may have been deleted while the member still points to it.
+        $post_thumbnail_img = wp_get_attachment_image_src( $post_thumbnail_id );
+
+        return ( is_array( $post_thumbnail_img ) && ! empty( $post_thumbnail_img[0] ) ) ? $post_thumbnail_img[0] : '';
     }
 
-    function columns_content($column_name, $post_ID) {
-        if ( $column_name == 'gsteam_featured_image' ) {
-            $post_featured_image = $this->featured_image( $post_ID );
-            if ( $post_featured_image ) {
-                echo '<img src="' . esc_url($post_featured_image) . '" width="34"/>';
-            }
+    function columns_content( $column_name, $post_ID ) {
+
+        if ( 'gsteam_featured_image' !== $column_name ) return;
+
+        $post_featured_image = $this->featured_image( $post_ID );
+
+        if ( ! $post_featured_image ) {
+            printf( '<span class="dashicons dashicons-admin-users" style="width:34px;height:34px;font-size:34px;color:#c3c4c7;" role="img" aria-label="%s"></span>', esc_attr__( 'No image', 'gsteam' ) );
+            return;
         }
+
+        printf( '<img src="%s" width="34" alt="%s"/>', esc_url( $post_featured_image ), esc_attr( get_the_title( $post_ID ) ) );
     }
 
     function populate_columns( $column ) {
-        if ( '_gs_des' == $column ) {
-            $tm_m_desig = get_post_meta( get_the_ID(), '_gs_des', true );
-            echo esc_html($tm_m_desig);
+
+        if ( ! in_array( $column, [ '_gs_des', '_gs_com' ], true ) ) return;
+
+        $value = get_post_meta( get_the_ID(), $column, true );
+
+        // Empty or non-text values show WordPress's usual dash.
+        if ( ! is_scalar( $value ) || '' === trim( (string) $value ) ) {
+            echo '<span aria-hidden="true">&#8212;</span>';
+            return;
         }
+
+        echo esc_html( $value );
     }
 
     function sort( $columns ) {

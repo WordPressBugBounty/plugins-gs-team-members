@@ -13,20 +13,28 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ../includes/column.php:51, ../includes/shortcode-builder/builder.php:1109
+#: ../includes/column.php:51, ../includes/shortcode-builder/builder.php:1217
 msgid "Member Name"
 msgstr ""
 
-#: ../includes/column.php:52
+#: ../includes/column.php:52, ../includes/cpt.php:42
 msgid "Member Image"
 msgstr ""
 
-#: ../includes/column.php:53, ../includes/meta-fields.php:74, ../includes/shortcode-builder/builder.php:1070
+#: ../includes/column.php:53, ../includes/meta-fields.php:118, ../includes/shortcode-builder/builder.php:1007, ../includes/shortcode-builder/builder.php:1184, ../includes/shortcode-builder/builder.php:2614
+msgid "Company"
+msgstr ""
+
+#: ../includes/column.php:54, ../includes/meta-fields.php:103, ../includes/shortcode-builder/builder.php:1178
 msgid "Designation"
 msgstr ""
 
-#: ../includes/column.php:67, ../includes/shortcode-builder/builder.php:2104
+#: ../includes/column.php:68, ../includes/shortcode-builder/builder.php:2304
 msgid "Date"
+msgstr ""
+
+#: ../includes/column.php:92
+msgid "No image"
 msgstr ""
 
 #: ../includes/cpt.php:29, ../includes/integrations/beaver/beaver-widget-team.php:10
@@ -43,7 +51,7 @@ msgctxt "add new on admin bar"
 msgid "GS Team"
 msgstr ""
 
-#: ../includes/cpt.php:32, ../includes/cpt.php:33
+#: ../includes/cpt.php:32, ../includes/cpt.php:33, ../includes/sortable.php:403, ../templates/partials/gs-team-layout-no-team-member.php:47
 msgid "Add New Member"
 msgstr ""
 
@@ -79,16 +87,38 @@ msgstr ""
 msgid "No Teams found in Trash."
 msgstr ""
 
-#: ../includes/cpt.php:109, ../includes/cpt.php:152, ../includes/cpt.php:195, ../includes/cpt.php:238, ../includes/cpt.php:281, ../includes/cpt.php:324, ../includes/cpt.php:367, ../includes/cpt.php:410, ../includes/cpt.php:453, ../includes/cpt.php:496, ../includes/cpt.php:539
+#: ../includes/cpt.php:43
+msgid "Set member image"
+msgstr ""
+
+#: ../includes/cpt.php:44
+msgid "Remove member image"
+msgstr ""
+
+#: ../includes/cpt.php:45
+msgid "Use as member image"
+msgstr ""
+
+#: ../includes/cpt.php:116, ../includes/cpt.php:163, ../includes/cpt.php:210, ../includes/cpt.php:257, ../includes/cpt.php:304, ../includes/cpt.php:351, ../includes/cpt.php:398, ../includes/cpt.php:445, ../includes/cpt.php:492, ../includes/cpt.php:539, ../includes/cpt.php:586
 msgid "Not Found"
 msgstr ""
 
-#: ../includes/functions.php:960
+#: ../includes/functions.php:962
 msgid "Teams"
 msgstr ""
 
-#: ../includes/hooks.php:68
-msgid "Recommended image size 400px X 400px for perfect view on various devices."
+#: ../includes/hooks.php:64
+msgid "Team Member Image"
+msgstr ""
+
+#. translators: %s: minimum photo size, e.g. 400 × 400 px
+#: ../includes/hooks.php:79
+msgid "Use a square photo, at least %s, so it stays sharp and lines up with other members on every screen."
+msgstr ""
+
+#. translators: 1: current image size, e.g. 1536 × 1024 px, 2: recommended size, e.g. 400 × 400 px
+#: ../includes/hooks.php:97
+msgid "This image is %1$s. A square photo of at least %2$s looks best and lines up with other members."
 msgstr ""
 
 #: ../includes/import-export.php:28, ../includes/import-export.php:121
@@ -123,159 +153,285 @@ msgstr ""
 msgid "Data imported successfully"
 msgstr ""
 
-#: ../includes/meta-fields.php:81, ../includes/shortcode-builder/builder.php:888, ../includes/shortcode-builder/builder.php:1076, ../includes/shortcode-builder/builder.php:2403
-msgid "Company"
+#: ../includes/import-export.php:577, ../includes/import-export.php:578, ../includes/shortcode-builder/page.php:30
+msgid "Export & Import"
 msgstr ""
 
-#: ../includes/meta-fields.php:86
-msgid "Company Website"
+#: ../includes/meta-fields.php:109
+msgid "Add phone, email, address and vCard to each profile."
 msgstr ""
 
-#: ../includes/meta-fields.php:91, ../includes/shortcode-builder/builder.php:890, ../includes/shortcode-builder/builder.php:1078, ../includes/shortcode-builder/builder.php:2405
-msgid "Land Phone"
-msgstr ""
-
-#: ../includes/meta-fields.php:96, ../includes/shortcode-builder/builder.php:891, ../includes/shortcode-builder/builder.php:1079, ../includes/shortcode-builder/builder.php:2406
-msgid "Cell Phone"
-msgstr ""
-
-#: ../includes/meta-fields.php:101, ../includes/shortcode-builder/builder.php:892, ../includes/shortcode-builder/builder.php:1080, ../includes/shortcode-builder/builder.php:2407, ../templates/pro/gs-team-layout-table-filter-dense.php:49
-msgid "Email"
-msgstr ""
-
-#: ../includes/meta-fields.php:106
-msgid "CC"
+#: ../includes/meta-fields.php:110
+msgid "Contact details, skills bars and ribbons are part of Pro."
 msgstr ""
 
 #: ../includes/meta-fields.php:111
+msgid "Unlock contact details"
+msgstr ""
+
+#: ../includes/meta-fields.php:123
+msgid "Company Website"
+msgstr ""
+
+#: ../includes/meta-fields.php:128, ../includes/shortcode-builder/builder.php:1009, ../includes/shortcode-builder/builder.php:1186, ../includes/shortcode-builder/builder.php:2616
+msgid "Land Phone"
+msgstr ""
+
+#: ../includes/meta-fields.php:133, ../includes/shortcode-builder/builder.php:1010, ../includes/shortcode-builder/builder.php:1187, ../includes/shortcode-builder/builder.php:2617
+msgid "Cell Phone"
+msgstr ""
+
+#: ../includes/meta-fields.php:138, ../includes/shortcode-builder/builder.php:1011, ../includes/shortcode-builder/builder.php:1188, ../includes/shortcode-builder/builder.php:2618, ../templates/pro/gs-team-layout-table-filter-dense.php:49
+msgid "Email"
+msgstr ""
+
+#: ../includes/meta-fields.php:143
+msgid "CC"
+msgstr ""
+
+#: ../includes/meta-fields.php:148
 msgid "BCC"
 msgstr ""
 
-#: ../includes/meta-fields.php:116, ../includes/shortcode-builder/builder.php:889, ../includes/shortcode-builder/builder.php:1077, ../includes/shortcode-builder/builder.php:2404
+#: ../includes/meta-fields.php:153, ../includes/shortcode-builder/builder.php:1008, ../includes/shortcode-builder/builder.php:1185, ../includes/shortcode-builder/builder.php:2615
 msgid "Address"
 msgstr ""
 
-#: ../includes/meta-fields.php:121, ../includes/shortcode-builder/builder.php:1073
+#: ../includes/meta-fields.php:158, ../includes/shortcode-builder/builder.php:1181
 msgid "Ribbon"
 msgstr ""
 
-#: ../includes/meta-fields.php:126, ../includes/shortcode-builder/builder.php:884, ../includes/shortcode-builder/builder.php:1085, ../includes/shortcode-builder/builder.php:2408
+#: ../includes/meta-fields.php:163, ../includes/shortcode-builder/builder.php:1003, ../includes/shortcode-builder/builder.php:1193, ../includes/shortcode-builder/builder.php:2619
 msgid "Zip Code"
 msgstr ""
 
-#: ../includes/meta-fields.php:131, ../includes/shortcode-builder/builder.php:1092
+#: ../includes/meta-fields.php:168, ../includes/shortcode-builder/builder.php:1200
 msgid "vCard"
 msgstr ""
 
-#: ../includes/meta-fields.php:132, ../includes/meta-fields.php:137
+#: ../includes/meta-fields.php:169, ../includes/meta-fields.php:174
 msgid "Add any external or internal link"
 msgstr ""
 
-#: ../includes/meta-fields.php:136
+#: ../includes/meta-fields.php:173
 msgid "Custom Page Link"
 msgstr ""
 
-#: ../includes/meta-fields.php:141
+#: ../includes/meta-fields.php:178
 msgid "Featured?"
 msgstr ""
 
-#: ../includes/meta-fields.php:184
+#: ../includes/meta-fields.php:221
 msgid "Icon"
 msgstr ""
 
-#: ../includes/meta-fields.php:185
+#: ../includes/meta-fields.php:222
 msgid "Link"
 msgstr ""
 
-#: ../includes/meta-fields.php:208, ../includes/meta-fields.php:196, ../includes/meta-fields.php:219
+#: ../includes/meta-fields.php:245, ../includes/meta-fields.php:233, ../includes/meta-fields.php:256
 msgid "Select icon"
 msgstr ""
 
-#: ../includes/meta-fields.php:210, ../includes/meta-fields.php:198, ../includes/meta-fields.php:221
+#: ../includes/meta-fields.php:247, ../includes/meta-fields.php:235, ../includes/meta-fields.php:258
 msgid "ex: https://twitter.com/gsplugins"
 msgstr ""
 
-#: ../includes/meta-fields.php:211, ../includes/meta-fields.php:199, ../includes/meta-fields.php:222, ../includes/meta-fields.php:291, ../includes/meta-fields.php:279, ../includes/meta-fields.php:302
+#: ../includes/meta-fields.php:248, ../includes/meta-fields.php:236, ../includes/meta-fields.php:259, ../includes/meta-fields.php:336, ../includes/meta-fields.php:324, ../includes/meta-fields.php:347, ../includes/shortcode-builder/builder.php:892
 msgid "Remove"
 msgstr ""
 
-#: ../includes/meta-fields.php:228, ../includes/meta-fields.php:308
+#: ../includes/meta-fields.php:265, ../includes/meta-fields.php:353
 msgid "Add Row"
 msgstr ""
 
-#: ../includes/meta-fields.php:264
+#: ../includes/meta-fields.php:296
+msgid "Show skill bars on each profile."
+msgstr ""
+
+#: ../includes/meta-fields.php:297
+msgid "Skill bars, contact details and ribbons are part of Pro."
+msgstr ""
+
+#: ../includes/meta-fields.php:298
+msgid "Unlock skill bars"
+msgstr ""
+
+#: ../includes/meta-fields.php:309
 msgid "Title"
 msgstr ""
 
-#: ../includes/meta-fields.php:265
+#: ../includes/meta-fields.php:310
 msgid "Percent"
 msgstr ""
 
-#: ../includes/meta-fields.php:299
+#: ../includes/meta-fields.php:344
 msgid "ex: Wordpress"
 msgstr ""
 
-#: ../includes/meta-fields.php:301
+#: ../includes/meta-fields.php:346
 msgid "ex: 90"
 msgstr ""
 
-#: ../includes/restrict-template.php:15
-msgid "Sorry!"
+#: ../includes/restrict-template.php:24
+msgid "This team uses a Pro design."
 msgstr ""
 
-#: ../includes/restrict-template.php:17
-msgid "This theme is not available in free version.<br>Please upgrade the plan to use this theme. Thanks!"
+#. translators: %s: name of the free design visitors see instead, e.g. Grid 5.
+#: ../includes/restrict-template.php:27
+msgid "Visitors see %s until GS Team Members Pro is active. Only admins and editors see this note."
 msgstr ""
 
-#: ../includes/restrict-template.php:19
-msgid "Learn more details"
+#: ../includes/restrict-template.php:30, ../includes/shortcode-builder/builder.php:2067
+msgid "See Pro plans"
 msgstr ""
 
-#: ../includes/restrict-template.php:21
-msgid "Only Admin & Editor will see this message, visitor will see <strong>Grid 1 (Hover)</strong> template."
+#: ../includes/restrict-template.php:31
+msgid "Dismiss"
 msgstr ""
 
-#: ../includes/restrict-template.php:23
-msgid "This message is generated by <strong>GS Team</strong> plugin."
+#: ../includes/review.php:50
+msgid "Enjoying GS Team Members?"
 msgstr ""
 
-#: ../includes/shortcode.php:37, ../includes/shortcode.php:56, ../includes/shortcode.php:74, ../includes/sortable.php:44, ../includes/sortable.php:68, ../includes/sortable.php:131, ../includes/demo-data/dummy-data.php:159, ../includes/demo-data/dummy-data.php:175, ../includes/demo-data/dummy-data.php:191, ../includes/demo-data/dummy-data.php:201, ../includes/demo-data/dummy-data.php:211, ../includes/demo-data/dummy-data.php:221, ../includes/shortcode-builder/builder.php:515, ../includes/shortcode-builder/builder.php:608, ../includes/shortcode-builder/builder.php:649, ../includes/shortcode-builder/builder.php:717, ../includes/shortcode-builder/builder.php:755
+#: ../includes/review.php:51
+msgid "A quick rating on WordPress.org helps other people find the plugin and helps us keep improving it."
+msgstr ""
+
+#: ../includes/review.php:54
+msgid "Leave a Review"
+msgstr ""
+
+#: ../includes/review.php:55
+msgid "Maybe Later"
+msgstr ""
+
+#: ../includes/review.php:56
+msgid "Already Did"
+msgstr ""
+
+#: ../includes/shortcode-usage.php:40, ../includes/shortcode.php:37, ../includes/shortcode.php:56, ../includes/shortcode.php:74, ../includes/sortable.php:44, ../includes/sortable.php:68, ../includes/sortable.php:134, ../includes/demo-data/dummy-data.php:159, ../includes/demo-data/dummy-data.php:175, ../includes/demo-data/dummy-data.php:191, ../includes/demo-data/dummy-data.php:201, ../includes/demo-data/dummy-data.php:211, ../includes/demo-data/dummy-data.php:221, ../includes/shortcode-builder/builder.php:545, ../includes/shortcode-builder/builder.php:638, ../includes/shortcode-builder/builder.php:679, ../includes/shortcode-builder/builder.php:747, ../includes/shortcode-builder/builder.php:785
 msgid "Unauthorised Request"
+msgstr ""
+
+#: ../includes/shortcode-usage.php:187
+msgid "(no title)"
 msgstr ""
 
 #: ../includes/shortcode.php:179
 msgid "No shortcode ID found"
 msgstr ""
 
-#: ../includes/sortable.php:265
-msgid "Step 1: Drag & Drop to rearrange Members"
+#: ../includes/sortable.php:227, ../includes/shortcode-builder/builder.php:1292, ../includes/integrations/beaver/beaver-widget-team.php:11
+msgid "Team Members"
 msgstr ""
 
-#: ../includes/sortable.php:297
-msgid "No Team Member Found!"
+#: ../includes/sortable.php:228
+msgid "Team Filters"
 msgstr ""
 
-#: ../includes/sortable.php:298
-msgid "We didn't find any team member.</br>Please add some team members to sort them."
+#: ../includes/sortable.php:268
+msgid "Drag members and filters into any order."
 msgstr ""
 
-#: ../includes/sortable.php:299
-msgid "Add Member"
+#: ../includes/sortable.php:268
+msgid "Custom order is part of Pro."
 msgstr ""
 
-#: ../includes/sortable.php:308
-msgid "Step 2: Query Settings for Members"
+#: ../includes/sortable.php:269
+msgid "Unlock custom order"
 msgstr ""
 
-#: ../includes/sortable.php:410
-msgid "Filter Orders"
+#: ../includes/sortable.php:329
+msgid "Documentation"
+msgstr ""
+
+#: ../includes/sortable.php:330
+msgid "Contact Support"
+msgstr ""
+
+#. translators: 1: setting name, 2: value to choose.
+#: ../includes/sortable.php:351
+msgid "Set %1$s to %2$s."
+msgstr ""
+
+#: ../includes/sortable.php:354
+msgid "Custom Order for Members"
+msgstr ""
+
+#: ../includes/sortable.php:355
+msgid "Drag the members into the order you want. It saves automatically."
+msgstr ""
+
+#: ../includes/sortable.php:400, ../templates/partials/gs-team-layout-no-team-member.php:43
+msgid "No team members yet"
+msgstr ""
+
+#: ../includes/sortable.php:401
+msgid "Add your team members first, then drag them into the order you want."
+msgstr ""
+
+#: ../includes/sortable.php:404, ../includes/shortcode-builder/builder.php:828, ../templates/partials/gs-team-layout-no-team-member.php:48
+msgid "Install Demo Data"
+msgstr ""
+
+#: ../includes/sortable.php:413
+msgid "Query Settings for Members"
+msgstr ""
+
+#: ../includes/sortable.php:414
+msgid "Turn on your custom order in a shortcode."
+msgstr ""
+
+#: ../includes/sortable.php:416
+msgid "Create or edit a shortcode from %s."
+msgstr ""
+
+#: ../includes/sortable.php:416
+msgid "GS Team > Team Shortcode"
+msgstr ""
+
+#: ../includes/sortable.php:417
+msgid "Open the %s tab."
+msgstr ""
+
+#: ../includes/sortable.php:417, ../includes/shortcode-builder/builder.php:1161, ../includes/shortcode-builder/builder.php:1165
+msgid "Query"
+msgstr ""
+
+#: ../includes/sortable.php:418, ../includes/shortcode-builder/builder.php:1294
+msgid "Order By"
+msgstr ""
+
+#: ../includes/sortable.php:418, ../includes/shortcode-builder/builder.php:2292, ../includes/shortcode-builder/builder.php:2314
+msgid "Custom Order"
+msgstr ""
+
+#: ../includes/sortable.php:419, ../includes/shortcode-builder/builder.php:1293, ../includes/term-order/term-order.php:340, ../includes/term-order/term-order.php:545, ../includes/term-order/term-order.php:583, ../includes/term-order/term-order.php:631
+msgid "Order"
+msgstr ""
+
+#: ../includes/sortable.php:486
+msgid "Custom Order for Filters"
+msgstr ""
+
+#: ../includes/sortable.php:487
+msgid "Drag the search and filter fields into the order you want. It saves automatically."
+msgstr ""
+
+#: ../includes/sortable.php:510
+msgid "Where This Order Is Used"
+msgstr ""
+
+#: ../includes/sortable.php:511
+msgid "Every filter design shows its search and filter fields in this order. No shortcode change is needed."
 msgstr ""
 
 #: ../includes/template-loader.php:49
 msgid "Template file not found - GS Plugins"
 msgstr ""
 
-#: ../includes/widgets.php:21, ../includes/integrations/integration-tagdiv.php:63, ../includes/integrations/integration-wpb-vc.php:34
+#: ../includes/widgets.php:21, ../includes/integrations/integration-elementor.php:358, ../includes/integrations/integration-tagdiv.php:63, ../includes/integrations/integration-wpb-vc.php:34, ../includes/welcome/view.php:130
 msgid "GS Team Members"
 msgstr ""
 
@@ -323,37 +479,11 @@ msgstr ""
 msgid "Dummy Shortcodes deleted"
 msgstr ""
 
-#. translators: 1: The rating
-#: ../includes/gs-common-pages/gs-plugins-common-pages.php:106
-msgid "%s rating"
-msgstr ""
-
-#: ../includes/gs-common-pages/gs-plugins-common-pages.php:102
-msgid "%1$s rating based on %2$s rating"
-msgid_plural "%1$s rating based on %2$s ratings"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: 1: Plugin name and version.
-#: ../includes/gs-common-pages/gs-plugins-common-pages.php:139
-msgid "Install Now"
-msgstr ""
-
-#. translators: 1: Plugin name and version
-#: ../includes/gs-common-pages/gs-plugins-common-pages.php:145
-msgid "Update Now"
-msgstr ""
-
-#: ../includes/gs-common-pages/gs-plugins-common-pages.php:150
-msgctxt "plugin"
-msgid "Installed"
-msgstr ""
-
 #: ../includes/integrations/integration-beaver.php:33
 msgid "Tab 1"
 msgstr ""
 
-#: ../includes/integrations/integration-beaver.php:36, ../includes/shortcode-builder/builder.php:1037
+#: ../includes/integrations/integration-beaver.php:36, ../includes/shortcode-builder/builder.php:1132
 msgid "Shortcode"
 msgstr ""
 
@@ -373,36 +503,65 @@ msgstr ""
 msgid "No shortcodes found. Create one in GS Team first."
 msgstr ""
 
-#: ../includes/integrations/integration-elementor.php:165
+#: ../includes/integrations/integration-elementor.php:112, ../includes/shortcode-builder/page.php:56, ../includes/welcome/view.php:136, ../includes/integrations/elementor/widget-builder.php:1490
+msgid "Pro"
+msgstr ""
+
+#: ../includes/integrations/integration-elementor.php:114
+msgid "Unlock this with GS Team Pro"
+msgstr ""
+
+#. translators: %s: name of the Pro option that was picked, such as Grid 9 or Ajax Pagination.
+#: ../includes/integrations/integration-elementor.php:116
+msgid "%s is a Pro feature. Upgrade to GS Team Pro to use it, along with 46 more designs, side panel and drawer profiles, AJAX pagination, image effects and more."
+msgstr ""
+
+#: ../includes/integrations/integration-elementor.php:117, ../includes/integrations/elementor/widget-builder.php:1010
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: ../includes/integrations/integration-elementor.php:118
+msgid "Not now"
+msgstr ""
+
+#: ../includes/integrations/integration-elementor.php:275
 msgid "GS Team Shortcodes"
 msgstr ""
 
-#: ../includes/integrations/integration-elementor.php:181
+#: ../includes/integrations/integration-elementor.php:291
 msgid "Content"
 msgstr ""
 
-#: ../includes/integrations/integration-elementor.php:189, ../includes/integrations/integration-tagdiv.php:76
+#: ../includes/integrations/integration-elementor.php:299, ../includes/integrations/integration-tagdiv.php:76
 msgid "Team Shortcode"
 msgstr ""
 
-#: ../includes/integrations/integration-elementor.php:204, ../includes/integrations/integration-gutenberg.php:71, ../includes/integrations/integration-wpb-vc.php:112
+#: ../includes/integrations/integration-elementor.php:315, ../includes/integrations/integration-gutenberg.php:71, ../includes/integrations/integration-wpb-vc.php:112
 msgid "Edit this shortcode"
 msgstr ""
 
-#: ../includes/integrations/integration-elementor.php:206, ../includes/integrations/integration-gutenberg.php:72, ../includes/integrations/integration-wpb-vc.php:114, ../includes/shortcode-builder/builder.php:1045
+#: ../includes/integrations/integration-elementor.php:317, ../includes/integrations/integration-gutenberg.php:72, ../includes/integrations/integration-wpb-vc.php:114, ../includes/shortcode-builder/builder.php:1153
 msgid "Edit"
 msgstr ""
 
-#: ../includes/integrations/integration-elementor.php:210, ../includes/integrations/integration-gutenberg.php:73, ../includes/integrations/integration-wpb-vc.php:118
+#: ../includes/integrations/integration-elementor.php:321, ../includes/integrations/integration-gutenberg.php:73, ../includes/integrations/integration-wpb-vc.php:118
 msgid "Create new shortcode"
 msgstr ""
 
-#: ../includes/integrations/integration-elementor.php:212, ../includes/integrations/integration-gutenberg.php:74, ../includes/integrations/integration-wpb-vc.php:120
+#: ../includes/integrations/integration-elementor.php:323, ../includes/integrations/integration-gutenberg.php:74, ../includes/integrations/integration-wpb-vc.php:120
 msgid "Create"
 msgstr ""
 
-#: ../includes/integrations/integration-elementor.php:249
-msgid "GS Team Members: Please select a shortcode"
+#: ../includes/integrations/integration-elementor.php:360
+msgid "Choose a shortcode from the widget panel to show your team here."
+msgstr ""
+
+#: ../includes/integrations/integration-elementor.php:361
+msgid "You have not created a shortcode yet. Create one to show your team here."
+msgstr ""
+
+#: ../includes/integrations/integration-elementor.php:369
+msgid "Create shortcode"
 msgstr ""
 
 #: ../includes/integrations/integration-gutenberg-builder.php:263, ../includes/integrations/elementor/widget-builder.php:29
@@ -421,11 +580,11 @@ msgstr ""
 msgid "This is a premium feature. Please upgrade the plan."
 msgstr ""
 
-#: ../includes/integrations/integration-gutenberg-builder.php:267
+#: ../includes/integrations/integration-gutenberg-builder.php:267, ../includes/shortcode-builder/builder.php:939
 msgid "Include"
 msgstr ""
 
-#: ../includes/integrations/integration-gutenberg-builder.php:268
+#: ../includes/integrations/integration-gutenberg-builder.php:268, ../includes/shortcode-builder/builder.php:940
 msgid "Exclude"
 msgstr ""
 
@@ -449,7 +608,7 @@ msgstr ""
 msgid "Linking"
 msgstr ""
 
-#: ../includes/integrations/integration-gutenberg-builder.php:274, ../includes/shortcode-builder/builder.php:1068
+#: ../includes/integrations/integration-gutenberg-builder.php:274, ../includes/shortcode-builder/builder.php:1176
 msgid "Thumbnail"
 msgstr ""
 
@@ -457,7 +616,7 @@ msgstr ""
 msgid "Featuring"
 msgstr ""
 
-#: ../includes/integrations/integration-gutenberg-builder.php:276, ../includes/shortcode-builder/builder.php:1091
+#: ../includes/integrations/integration-gutenberg-builder.php:276, ../includes/shortcode-builder/builder.php:1199
 msgid "ACF Fields"
 msgstr ""
 
@@ -469,7 +628,7 @@ msgstr ""
 msgid "Carousel Navs & Dots"
 msgstr ""
 
-#: ../includes/integrations/integration-gutenberg-builder.php:279, ../includes/shortcode-builder/builder.php:1028
+#: ../includes/integrations/integration-gutenberg-builder.php:279, ../includes/shortcode-builder/builder.php:1123
 msgid "Filter Style"
 msgstr ""
 
@@ -477,7 +636,7 @@ msgstr ""
 msgid "Colors"
 msgstr ""
 
-#: ../includes/integrations/integration-gutenberg-builder.php:281, ../includes/shortcode-builder/builder.php:777
+#: ../includes/integrations/integration-gutenberg-builder.php:281, ../includes/shortcode-builder/builder.php:807
 msgid "Image Filter"
 msgstr ""
 
@@ -485,2049 +644,2540 @@ msgstr ""
 msgid "GS Team Shortcode"
 msgstr ""
 
+#: ../includes/integrations/integration-gutenberg.php:75
+msgid "Edit shortcode"
+msgstr ""
+
+#: ../includes/integrations/integration-gutenberg.php:76
+msgid "New shortcode"
+msgstr ""
+
+#: ../includes/integrations/integration-gutenberg.php:77
+msgid "No shortcodes yet. Create one to show your team here."
+msgstr ""
+
 #: ../includes/shortcode-builder/builder.php:93
 msgid "Shortcode Preview"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:455, ../includes/shortcode-builder/builder.php:1742, ../includes/shortcode-builder/builder.php:1782, ../includes/shortcode-builder/builder.php:1813, ../includes/shortcode-builder/builder.php:1844, ../includes/shortcode-builder/builder.php:1889, ../includes/shortcode-builder/builder.php:1927, ../includes/shortcode-builder/builder.php:1970, ../includes/shortcode-builder/builder.php:2663
+#: ../includes/shortcode-builder/builder.php:485, ../includes/shortcode-builder/builder.php:1885, ../includes/shortcode-builder/builder.php:1925, ../includes/shortcode-builder/builder.php:1956, ../includes/shortcode-builder/builder.php:1987, ../includes/shortcode-builder/builder.php:2092, ../includes/shortcode-builder/builder.php:2130, ../includes/shortcode-builder/builder.php:2173, ../includes/shortcode-builder/builder.php:2874
 msgid "Default"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:477, ../includes/shortcode-builder/builder.php:520
+#: ../includes/shortcode-builder/builder.php:507, ../includes/shortcode-builder/builder.php:550
 msgid "Shortcode ID missing"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:506
+#: ../includes/shortcode-builder/builder.php:536
 msgid "No shortcode found"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:527
+#: ../includes/shortcode-builder/builder.php:557
 msgid "No shortcode found to update"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:550
+#: ../includes/shortcode-builder/builder.php:580
 msgid "Database Error: %1$s"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:562
+#: ../includes/shortcode-builder/builder.php:592
 msgid "Shortcode updated"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:611
+#: ../includes/shortcode-builder/builder.php:641
 msgid "Undefined"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:614
+#: ../includes/shortcode-builder/builder.php:644
 msgid "Please configure the settings properly"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:641
+#: ../includes/shortcode-builder/builder.php:671
 msgid "Shortcode created successfully"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:653
+#: ../includes/shortcode-builder/builder.php:683
 msgid "Clone Id not provided"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:657
+#: ../includes/shortcode-builder/builder.php:687
 msgid "Clone shortcode not found"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:661
+#: ../includes/shortcode-builder/builder.php:691
 msgid "- Cloned"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:687
+#: ../includes/shortcode-builder/builder.php:717
 msgid "Shortcode cloned successfully"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:722
+#: ../includes/shortcode-builder/builder.php:752
 msgid "No shortcode ids provided"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:740
+#: ../includes/shortcode-builder/builder.php:770
 msgid "Shortcode has been deleted"
 msgid_plural "Shortcodes have been deleted"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../includes/shortcode-builder/builder.php:760
+#: ../includes/shortcode-builder/builder.php:790
 msgid "No temp key provided"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:761
+#: ../includes/shortcode-builder/builder.php:791
 msgid "No temp settings provided"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:769
+#: ../includes/shortcode-builder/builder.php:799
 msgid "Temp data saved"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:778
+#: ../includes/shortcode-builder/builder.php:808
 msgid "Image Filter on Hover"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:780, ../includes/shortcode-builder/builder.php:893, ../includes/shortcode-builder/builder.php:1081, ../includes/shortcode-builder/builder.php:2481
+#: ../includes/shortcode-builder/builder.php:810, ../includes/shortcode-builder/builder.php:1012, ../includes/shortcode-builder/builder.php:1189, ../includes/shortcode-builder/builder.php:2692
 msgid "Location"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:781
-msgid "Select specific team location to show that specific location members"
+#: ../includes/shortcode-builder/builder.php:811
+msgid "Show only members in these locations. Leave empty to show all."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:783, ../includes/shortcode-builder/builder.php:895, ../includes/shortcode-builder/builder.php:1083, ../includes/shortcode-builder/builder.php:2495
+#: ../includes/shortcode-builder/builder.php:812, ../includes/shortcode-builder/builder.php:1014, ../includes/shortcode-builder/builder.php:1191, ../includes/shortcode-builder/builder.php:2706
 msgid "Specialty"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:784
-msgid "Select specific team specialty to show that specific specialty members"
+#: ../includes/shortcode-builder/builder.php:813
+msgid "Show only members with these specialties. Leave empty to show all."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:786, ../includes/shortcode-builder/builder.php:894, ../includes/shortcode-builder/builder.php:1082, ../includes/shortcode-builder/builder.php:2474
+#: ../includes/shortcode-builder/builder.php:814, ../includes/shortcode-builder/builder.php:1013, ../includes/shortcode-builder/builder.php:1190, ../includes/shortcode-builder/builder.php:2685
 msgid "Language"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:787
-msgid "Select specific team language to show that specific language members"
+#: ../includes/shortcode-builder/builder.php:815
+msgid "Show only members with these languages. Leave empty to show all."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:789, ../includes/shortcode-builder/builder.php:896, ../includes/shortcode-builder/builder.php:1084, ../includes/shortcode-builder/builder.php:2488
+#: ../includes/shortcode-builder/builder.php:816, ../includes/shortcode-builder/builder.php:1015, ../includes/shortcode-builder/builder.php:1192, ../includes/shortcode-builder/builder.php:2699
 msgid "Gender"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:790
-msgid "Select specific team gender to show that specific gender members"
+#: ../includes/shortcode-builder/builder.php:817
+msgid "Show only members with these genders. Leave empty to show all."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:792, ../includes/shortcode-builder/builder.php:1086
+#: ../includes/shortcode-builder/builder.php:818, ../includes/shortcode-builder/builder.php:1194
 msgid "Extra One"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:793
-msgid "Select specific team extra one to show that specific extra one members"
+#: ../includes/shortcode-builder/builder.php:819
+msgid "Show only members with these Extra One terms. Leave empty to show all."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:795, ../includes/shortcode-builder/builder.php:1087
+#: ../includes/shortcode-builder/builder.php:820, ../includes/shortcode-builder/builder.php:1195
 msgid "Extra Two"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:796
-msgid "Select specific team extra two to show that specific extra two members"
+#: ../includes/shortcode-builder/builder.php:821
+msgid "Show only members with these Extra Two terms. Leave empty to show all."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:798, ../includes/shortcode-builder/builder.php:1088
+#: ../includes/shortcode-builder/builder.php:822, ../includes/shortcode-builder/builder.php:1196
 msgid "Extra Three"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:799
-msgid "Select specific team extra three to show that specific extra three members"
+#: ../includes/shortcode-builder/builder.php:823
+msgid "Show only members with these Extra Three terms. Leave empty to show all."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:801, ../includes/shortcode-builder/builder.php:1089
+#: ../includes/shortcode-builder/builder.php:824, ../includes/shortcode-builder/builder.php:1197
 msgid "Extra Four"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:802
-msgid "Select specific team extra four to show that specific extra four members"
+#: ../includes/shortcode-builder/builder.php:825
+msgid "Show only members with these Extra Four terms. Leave empty to show all."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:804, ../includes/shortcode-builder/builder.php:1090
+#: ../includes/shortcode-builder/builder.php:826, ../includes/shortcode-builder/builder.php:1198
 msgid "Extra Five"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:805
-msgid "Select specific team extra five to show that specific extra five members"
+#: ../includes/shortcode-builder/builder.php:827
+msgid "Show only members with these Extra Five terms. Leave empty to show all."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:807
-msgid "Install Demo Data"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:808
+#: ../includes/shortcode-builder/builder.php:829
 msgid "Quick start with GS Plugins by installing the demo data"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:810
+#: ../includes/shortcode-builder/builder.php:831
 msgid "Export Data"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:811
-msgid "Export GS Team Plugins data"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:813
-msgid "Import Data"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:814
-msgid "Import GS Team Plugins data"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:816, ../includes/shortcode-builder/page.php:22
-msgid "Bulk Import"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:817
-msgid "Add team members faster by GS Bulk Import feature"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:819
-msgid "Preference"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:820
-msgid "Save Preference"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:821
-msgid "Save Settings"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:822
-msgid "Team Members Slug"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:823
-msgid "Customize Team Members Post Type Slug, by default it is set to team-members"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:824
-msgid "Ignore Base Permalink Prefix"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:825
-msgid "Enable this option to use a custom structure without the base prefix."
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:827
-msgid "Archive Page Slug"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:828
-msgid "Set Custom Archive Page Slug, now it is set to"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:830
-msgid "Archive Page Title"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:831
-msgid "Set Custom Archive Page Title, now it is set to"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:833, ../includes/shortcode-builder/page.php:18
-msgid "Taxonomies"
+#: ../includes/shortcode-builder/builder.php:832
+msgid "Export GS Team Members data to use in other sites"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:834
-msgid "Global settings for Taxonomies"
+msgid "Import Data"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:835
+msgid "Import GS Team Members data from other sites"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:836
+msgid "Choose a .zip file or drop it here"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:838, ../includes/shortcode-builder/page.php:22
+msgid "Bulk Import"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:839
+msgid "Add your whole team at once from a CSV file."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:840
+msgid "Choose a .csv file or drop it here"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:841
+msgid "Reading the file…"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:842
+msgid "No members found in this file."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:843
+msgid "CSV Format"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:844
+msgid "Start from the sample file so the columns match."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:845
+msgid "A header row and exactly 30 columns, as in the sample"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:846
+msgid "Name is required; leave other cells empty if unused"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:847
+msgid "Image and flip image take a Media Library ID"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:848
+msgid "Separate several terms with commas; socials are icon|link and skills are skill|percent"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:849
-msgid "Enable Taxonomy"
+msgid "Download Sample CSV"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:850
-msgid "Enable Taxonomy for team members"
+msgid "Read the bulk import guide"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:851
-msgid "Taxonomy Label"
+msgid "%d members found"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:852
-msgid "Set Taxonomy Label"
+msgid "Check the list, then start the import."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:853
-msgid "Taxonomy Plural Label"
+msgid "Import finished. Choose another file to add more members."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:854
-msgid "Set Taxonomy Plural Label"
+msgid "Start Importing"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:855, ../includes/shortcode-builder/builder.php:856
-msgid "Enable Taxonomy Archive"
+#: ../includes/shortcode-builder/builder.php:855
+msgid "Choose Another File"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:857
-msgid "Taxonomy Archive Slug"
+msgid "Preference"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:858
-msgid "Set Taxonomy Archive Slug"
+msgid "Save Preference"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:859
+msgid "Save Settings"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:860
-msgid "Disable Google Fonts"
+msgid "Team Members Slug"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:861
-msgid "Disable Google Fonts Loading"
+msgid "The part of the address before each member's name, such as yoursite.com/team-members/jane. The default is team-members."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:862
+msgid "Ignore Base Permalink Prefix"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:863
-msgid "Display ACF Fields"
+msgid "Leave out your permalink prefix (such as /blog/) from member page addresses."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:864
-msgid "Display ACF fields in the single pages"
+#: ../includes/shortcode-builder/builder.php:865
+msgid "Archive Page Slug"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:866
-msgid "Disable Lazy Load"
+msgid "The address of the page that lists all members. It is now"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:867
-msgid "Disable Lazy Load for team member images"
+#: ../includes/shortcode-builder/builder.php:868
+msgid "Archive Page Title"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:869
-msgid "Lazy Load Class"
+msgid "The heading of the page that lists all members. It is now"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:870
-msgid "Add class to disable lazy loading, multiple classes should be separated by space"
+#: ../includes/shortcode-builder/builder.php:871, ../includes/shortcode-builder/page.php:18
+msgid "Taxonomies"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:872, ../includes/integrations/elementor/widget-builder.php:521
-msgid "ACF Fields Position"
+#: ../includes/shortcode-builder/builder.php:872
+msgid "Global settings for Taxonomies"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:873
-msgid "Position to display ACF fields"
+msgid "Member Pages"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:874
+msgid "Set up each member's own page and the team archive."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:875
-msgid "Enable Multilingual"
+msgid "Contact Links"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:876
-msgid "Enable Multilingual mode to translate below strings using any Multilingual plugin like wpml or loco translate."
+msgid "Make phone numbers and emails clickable."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:877
+msgid "Speed & Search"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:878
-msgid "Filter Designation Text"
+msgid "Control fonts, image loading and what search looks at."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:879
+msgid "Advanced Custom Fields"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:880
-msgid "Search Text"
+msgid "Show your ACF fields on member profiles."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:881
-msgid "Company Search Text"
+msgid "Labels"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:882
-msgid "Zip Search Text"
+msgid "Change the text visitors see on your team pages."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:883
-msgid "Tag Search Text"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:885, ../includes/shortcode-builder/builder.php:2409
-msgid "Follow Me On"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:886, ../includes/shortcode-builder/builder.php:1075, ../includes/shortcode-builder/builder.php:2410
-msgid "Skills"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:887
-msgid "Include fields when search"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:897, ../includes/shortcode-builder/builder.php:2411
-msgid "Read On"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:898, ../includes/shortcode-builder/builder.php:2412
-msgid "More"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:899
+#: ../includes/shortcode-builder/builder.php:883, ../includes/shortcode-builder/builder.php:1018
 msgid "Custom CSS"
 msgstr ""
 
+#: ../includes/shortcode-builder/builder.php:884
+msgid "Add your own CSS to style the team on your site."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:885
+msgid "Loads with the team styles on every page that shows your team. To style one team only, start your rules with #gs_team_area_ and the shortcode ID, such as #gs_team_area_3."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:886
+msgid "Import the team members and shortcodes together to see every layout in action."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:887
+msgid "Import All"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:888
+msgid "All imported"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:889
+msgid "Remove All"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:890
+msgid "Import"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:891
+msgid "Imported"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:893
+msgid "Demo Team Members"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:894
+msgid "Sample members with their photos and details."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:895
+msgid "6 team members"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:896
+msgid "12 photos, including hover images"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:897
+msgid "Groups and tags"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:898
+msgid "Groups, tags, languages, locations, genders and specialties"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:899
+msgid "Premade Shortcodes"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:900
+msgid "Ready-made layouts to try or copy."
+msgstr ""
+
 #: ../includes/shortcode-builder/builder.php:901
-msgid "Replace with preferred text for Designation"
+msgid "5 premade shortcodes"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:902
-msgid "Replace with preferred text for Search"
+msgid "Grid, circle, slider and filter layouts"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:903
-msgid "Replace with preferred text for Company Search"
+msgid "A name to find this shortcode in your list. Visitors don't see it."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:904
-msgid "Replace with preferred text for Zip Search"
+msgid "How many search and filter fields sit side by side in each row."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:905
-msgid "Replace with preferred text for Tag Search"
+msgid "Align the filter buttons to the left, centre or right."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:906
-msgid "Replace with preferred text for Company"
+msgid "The side the member details panel slides in from: left or right."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:907
-msgid "Replace with preferred text for Address"
+msgid "Show your Advanced Custom Fields in member details."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:908
-msgid "Replace with preferred text for Land Phone"
+msgid "Where the Advanced Custom Fields appear in member details."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:909
-msgid "Replace with preferred text for Cell Phone"
+msgid "How many members show in each row. Use the device button to set desktop, tablet and phone separately."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:910
-msgid "Replace with preferred text for Email"
+msgid "Colour of the carousel arrow icons."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:911
-msgid "Replace with preferred text for Location"
+msgid "Background colour of the carousel arrows."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:912
-msgid "Replace with preferred text for Language"
+msgid "Arrow icon colour when a visitor hovers over it."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:913
-msgid "Replace with preferred text for Specialty"
+msgid "Arrow background colour when a visitor hovers over it."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:914
-msgid "Replace with preferred text for Gender"
+msgid "Colour of the carousel dots."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:915
-msgid "Replace with preferred text for Read On"
+msgid "Colour of the dot for the slide being shown."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:916
-msgid "Replace with preferred text for Zip Code"
+msgid "The design of the filter buttons."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:917
-msgid "Replace with preferred text for Follow Me On"
+msgid "Text colour of the filter buttons."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:918
-msgid "Replace with preferred text for Skills"
+msgid "Text colour of the selected filter button."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:919
-msgid "Replace with preferred text for More"
+msgid "Background colour of the filter buttons."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:920
-msgid "Enable searching through all fields"
+msgid "Background colour of the selected filter button."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:921
+msgid "Border colour of the filter buttons."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:922
-msgid "vCard Text"
+msgid "Border colour of the selected filter button."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:923
-msgid "Replace with preferred text for vCard Text"
+msgid "An effect on member photos, such as grayscale, blur or sepia."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:924
+msgid "The photo effect while a visitor hovers over it. Pair with Image Filter, e.g. grayscale that turns to colour on hover."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:925
-msgid "Enable Breadcumb"
+msgid "Colour of links inside member descriptions."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:926
-msgid "Enable Breadcumb for Single page"
+msgid "Colour of the contact icons, such as phone and email."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:927
+msgid "Background colour of each member card."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:928
-msgid "Link Land Phone"
+msgid "Background colour of each member card when a visitor hovers over it."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:929
-msgid "Enable link for land phone number"
+msgid "Background colour behind each member's name and role."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:930
+msgid "Background colour behind member names."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:931
-msgid "Link Cell Phone"
+msgid "Background colour of the tooltip with member details."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:932
-msgid "Enable link for cell phone number"
+msgid "Background colour of the icon shown when a visitor hovers over a photo."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:933
+msgid "Background colour of member ribbons, such as Top Rated."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:934
-msgid "Link Email"
+msgid "Colour of the previous and next arrows in the popup."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:935
-msgid "Enable link for Email"
+msgid "How members are sorted: Custom Order (set in GS Team > Sort Order), name, ID, date or random."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:936
+msgid "ASC goes A to Z and oldest first. DESC goes Z to A and newest first."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:937
-msgid "Reset Filters Text"
+msgid "How filter options are sorted: Custom Order (set in GS Team > Sort Order), name or ID."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:938
-msgid "Replace with preferred text for Reset Filters button text"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:940
-msgid "Prev Text"
+msgid "ASC goes A to Z. DESC goes Z to A."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:941
-msgid "Replace with preferred text for carousel Prev text"
+msgid "Show only members with the terms you pick. Leave a field empty to skip it."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:943
-msgid "Next Text"
+#: ../includes/shortcode-builder/builder.php:942
+msgid "Hide members with the terms you pick, even if they are included."
 msgstr ""
 
+#. translators: %s: taxonomy name in plural, e.g. groups.
 #: ../includes/shortcode-builder/builder.php:944
-msgid "Replace with preferred text for carousel Next text"
+msgid "Show only members with these %s. Leave empty to show all."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:946, ../includes/shortcode-builder/builder.php:1016
-msgid "Enable Filter"
+#. translators: %s: taxonomy name in plural, e.g. groups.
+#: ../includes/shortcode-builder/builder.php:946
+msgid "Hide members with these %s."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:947, ../includes/shortcode-builder/builder.php:1017
-msgid "Enable filter for this theme, it may not available for certain theme"
+#: ../includes/shortcode-builder/builder.php:947
+msgid "Group members by team or department, so you can show or filter them by group."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:948
+msgid "Label members with tags to keep them organized."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:949
-msgid "Filter Type"
+msgid "Tag members by the languages they speak, for directory filters."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:950
-msgid "Select filter type"
+msgid "Tag members by office or city, for directory filters."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:951
+msgid "Tag members by gender, for directory filters."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:952
-msgid "Enable Pagination"
+msgid "Tag members by area of expertise, for directory filters."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:953
-msgid "Enable paginations like number pagination, load more button, On scroll load etc."
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:955
-msgid "Pagination Type"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:956
-msgid "Select pagination type."
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:958
-msgid "Initial Items"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:959
-msgid "Set initial number of items that shows on page load (before users interaction)"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:961
-msgid "Per Click"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:962
-msgid "Load members per button click"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:964
-msgid "Per Page"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:965
-msgid "Display members per page"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:967
-msgid "Per Load"
+msgid "An extra way to group and filter your members."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:968
-msgid "Display members per load"
+msgid "Enable Taxonomy"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:969
+msgid "Turn on to use this taxonomy. It gets its own menu under GS Team and a box on the member edit screen."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:970
-msgid "Button Text"
+msgid "Taxonomy Label"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:971
-msgid "Load more button text"
+msgid "The name for one item, such as Group. Used on admin screens like Add New Group."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:972
+msgid "Taxonomy Plural Label"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:973
-msgid "Enable Carousel"
+msgid "The name for several items, such as Groups. Used for the menu item and this card's title."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:974
-msgid "Enable carousel for this theme, it may not available for certain theme"
+msgid "Enable Taxonomy Archive"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:975
+msgid "Give each term its own public page that lists its members. Turn off if you only use this taxonomy for filters."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:976
-msgid "Autoplay"
+msgid "Taxonomy Archive Slug"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:977
-msgid "Enable automatic sliding of carousel items"
+msgid "The part of the address before the term's name, such as yoursite.com/gs-team-group/design."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:979
-msgid "Pause on Hover"
+msgid "Disable Google Fonts"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:980
-msgid "Pause autoplay when mouse hovers over the carousel"
+msgid "Stop loading Google Fonts and use your theme's fonts instead. Turn on if your theme already loads fonts or for privacy rules."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:982
-msgid "Infinite Loop"
+msgid "Display ACF Fields"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:983
-msgid "Enable infinite loop for the carousel"
+msgid "Show your Advanced Custom Fields on each member's own page."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:985
-msgid "Autoplay Speed"
+msgid "Disable Lazy Load"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:986
-msgid "Slide transition speed in milliseconds"
+msgid "Turn on if member photos load late or not at all with your lazy loading plugin."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:988
-msgid "Autoplay Timeout"
+msgid "Lazy Load Class"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:989
-msgid "Delay between automatic slides in milliseconds"
+msgid "The class your lazy loading plugin uses to skip an image. Separate several classes with a space. The default is skip-lazy."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:991
-msgid "Items to Scroll"
+#: ../includes/shortcode-builder/builder.php:991, ../includes/integrations/elementor/widget-builder.php:520
+msgid "ACF Fields Position"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:992
-msgid "Number of members to move forward or backward on each slide"
+msgid "Where the ACF fields appear on the member's page."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:994
-msgid "Enable Carousel Navs"
+msgid "Enable Multilingual"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:995
-msgid "Enable carousel navs for this theme, it may not available for certain theme"
+msgid "Turn on to translate these labels with a plugin such as WPML or Loco Translate. The fields below are hidden while it is on."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:997
-msgid "Nav BG Color"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:998
-msgid "Nav Color"
+msgid "Filter Designation Text"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:999
-msgid "Nav Hover BG Color"
+msgid "Search Text"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1000
-msgid "Nav Hover Color"
+msgid "Company Search Text"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1001
-msgid "Dots Color"
+msgid "Zip Search Text"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1002
-msgid "Dots Active Color"
+msgid "Tag Search Text"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1004
-msgid "Enable Carousel Dots"
+#: ../includes/shortcode-builder/builder.php:1004, ../includes/shortcode-builder/builder.php:2620
+msgid "Follow Me On"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1005
-msgid "Enable carousel dots for this theme, it may not available for certain theme"
+#: ../includes/shortcode-builder/builder.php:1005, ../includes/shortcode-builder/builder.php:1183, ../includes/shortcode-builder/builder.php:2621
+msgid "Skills"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1007, ../includes/shortcode-builder/builder.php:1013
-msgid "Carousel Navs Style"
+#: ../includes/shortcode-builder/builder.php:1006
+msgid "Include fields when search"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1008, ../includes/shortcode-builder/builder.php:1014
-msgid "Select carousel navs style, this is available for certain theme"
+#: ../includes/shortcode-builder/builder.php:1016, ../includes/shortcode-builder/builder.php:2622
+msgid "Read On"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1010
-msgid "Carousel Dots Style"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1011
-msgid "Select carousel dots style, this is available for certain theme"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1019
-msgid "Drawer Style"
+#: ../includes/shortcode-builder/builder.php:1017, ../includes/shortcode-builder/builder.php:2623
+msgid "More"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1020
-msgid "Select drawer style, this is available for certain theme"
+msgid "Text for the \"all designations\" option in the designation filter."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1021
+msgid "Text for the name search box placeholder."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1022
-msgid "Panel Style"
+msgid "Text for the company search box placeholder."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1023
-msgid "Select panel style, this is available for certain theme"
+msgid "Text for the ZIP search box placeholder."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1024
+msgid "Text for the tag search box placeholder."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1025
-msgid "Popup Style"
+msgid "Text for the Company label."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1026
-msgid "Select popup style, this is available for certain theme"
+msgid "Text for the Address label."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1027
+msgid "Text for the Land Phone label."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1028
+msgid "Text for the Cell Phone label."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1029
-msgid "Filter Color"
+msgid "Text for the Email label."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1030
-msgid "Filter BG Color"
+msgid "Replace with preferred text for Location"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1031
-msgid "Filter Border Color"
+msgid "Replace with preferred text for Language"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1032
-msgid "Filter Active Color"
+msgid "Replace with preferred text for Specialty"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1033
-msgid "Filter Active BG Color"
+msgid "Replace with preferred text for Gender"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1034
-msgid "Filter Active Border Color"
+msgid "Text for the Read On link text."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1036, ../includes/shortcode-builder/page.php:6
-msgid "Shortcodes"
+#: ../includes/shortcode-builder/builder.php:1035
+msgid "Text for the Zip Code label."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1036
+msgid "Text for the heading above social links."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1037
+msgid "Text for the heading above skill bars."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1038
-msgid "Global Settings for GS Team Members"
+msgid "Text for the More link text."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1039
-msgid "All shortcodes for GS Team Member"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1040
-msgid "Create Shortcode"
+msgid "Search also matches member details and taxonomies, not just names."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1041
-msgid "Create New Shortcode"
+msgid "vCard Text"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1042, ../includes/shortcode-builder/builder.php:1069, ../templates/pro/gs-team-layout-table-box.php:34, ../templates/pro/gs-team-layout-table-filter-dense.php:41, ../templates/pro/gs-team-layout-table-filter.php:43, ../templates/pro/gs-team-layout-table-odd-even.php:34, ../templates/pro/gs-team-layout-table.php:34, ../templates/pro/gs-team-table-five.php:30
-msgid "Name"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1043
-msgid "Action"
+#: ../includes/shortcode-builder/builder.php:1042
+msgid "Text for the vCard download button text."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1044
-msgid "Actions"
+msgid "Enable Breadcumb"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1046
-msgid "Clone"
+#: ../includes/shortcode-builder/builder.php:1045
+msgid "Show a breadcrumb trail at the top of each member's own page."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1047
-msgid "Delete"
+msgid "Link Land Phone"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1048
-msgid "Delete All"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1049
-msgid "Create a new shortcode & save it to use globally in anywhere"
+msgid "Make land phone numbers clickable, so visitors can call with one tap."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1050
-msgid "Edit Shortcode"
+msgid "Link Cell Phone"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1051, ../includes/shortcode-builder/builder.php:1055
-msgid "General"
+#: ../includes/shortcode-builder/builder.php:1051
+msgid "Make cell phone numbers clickable, so visitors can call with one tap."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1052, ../includes/shortcode-builder/builder.php:1056
-msgid "Style"
+#: ../includes/shortcode-builder/builder.php:1053
+msgid "Link Email"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1053, ../includes/shortcode-builder/builder.php:1057
-msgid "Query"
+#: ../includes/shortcode-builder/builder.php:1054
+msgid "Make email addresses clickable, so they open the visitor's email app."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1054, ../includes/shortcode-builder/builder.php:1058
-msgid "Visibility"
+#: ../includes/shortcode-builder/builder.php:1056
+msgid "Reset Filters Text"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1057
+msgid "Text for the Reset Filters button text."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1059
-msgid "Initial View"
+msgid "Prev Text"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1060
-msgid "Popup Visibility"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1061
-msgid "Panel Visibility"
+msgid "Text for the Prev button text in carousels."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1062
-msgid "Drawer Visibility"
+msgid "Next Text"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1063
-msgid "Field"
+msgid "Text for the Next button text in carousels."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1064
-msgid "Desktop"
+#: ../includes/shortcode-builder/builder.php:1065, ../includes/shortcode-builder/builder.php:1115
+msgid "Enable Filter"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1065
-msgid "Tablet"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1066
-msgid "Large Mobile"
+#: ../includes/shortcode-builder/builder.php:1066, ../includes/shortcode-builder/builder.php:1116
+msgid "Add filter buttons above the members so visitors can show one group at a time. Not every design supports it."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1067
-msgid "Mobile"
+msgid "Filter Type"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1068
+msgid "Normal Filter shows or hides the members already on the page. Ajax Filter loads matching members from the server, so it works with pagination."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1069
+msgid "Enable Pagination"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1070
+msgid "Split a long team into pages, or load more members as visitors ask for them."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1071
-msgid "Details"
+msgid "Pagination Type"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1072
-msgid "Socials"
+msgid "Page numbers, page numbers without reloading (AJAX), a Load More button, or loading more as visitors scroll."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1074, ../includes/shortcode-builder/builder.php:1097
-msgid "Featured Badge"
+#: ../includes/shortcode-builder/builder.php:1073
+msgid "Initial Items"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1093, ../includes/shortcode-builder/builder.php:1094
-msgid "Link Image"
+#: ../includes/shortcode-builder/builder.php:1074
+msgid "How many members show when the page first loads."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1075
+msgid "Per Click"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1076
+msgid "How many more members load each time the button is clicked."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1077
+msgid "Per Page"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1078
+msgid "How many members show on each page."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1079
+msgid "Per Load"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1080
+msgid "How many more members load each time visitors scroll to the end."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1081
+msgid "Button Text"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1082
+msgid "The text on the Load More button."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1083
+msgid "Enable Carousel"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1084
+msgid "Show members in a sliding carousel instead of a grid. Not every design supports it."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1085
+msgid "Autoplay"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1086
+msgid "Move to the next members automatically."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1087
+msgid "Pause on Hover"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1088
+msgid "Pause autoplay while a visitor's mouse is over the carousel."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1089
+msgid "Infinite Loop"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1090
+msgid "Go back to the first member after the last one, without stopping."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1091
+msgid "Autoplay Speed"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1092
+msgid "How long one slide takes to move, in milliseconds (1000 = 1 second)."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1093
+msgid "Autoplay Timeout"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1094
+msgid "How long each slide stays before the next one, in milliseconds (1000 = 1 second)."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1095
-msgid "Enable Featuring"
+msgid "Items to Scroll"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1096
-msgid "Enable to prioritize featured members on the top"
+msgid "How many members move on each slide."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1097
+msgid "Enable Carousel Navs"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1098
-msgid "Enable to display a badge for the featured members"
+msgid "Show previous and next arrows on the carousel."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1099
-msgid "Columns"
+msgid "Nav BG Color"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1100
-msgid "Desktop Slides"
+msgid "Nav Color"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1101
-msgid "Enter the slides number for desktop"
+msgid "Nav Hover BG Color"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1102
-msgid "Tablet Slides"
+msgid "Nav Hover Color"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1103
-msgid "Enter the slides number for tablet"
+msgid "Dots Color"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1104
-msgid "Portrait Mobile Slides"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1105
-msgid "Enter the slides number for portrait or large display mobile"
+msgid "Dots Active Color"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1106
-msgid "Mobile Slides"
+msgid "Enable Carousel Dots"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1107
-msgid "Enter the slides number for mobile"
+msgid "Show dots under the carousel, one for each slide."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1108
-msgid "Style & Theming"
+#: ../includes/shortcode-builder/builder.php:1108, ../includes/shortcode-builder/builder.php:1112
+msgid "Carousel Navs Style"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1109
+msgid "The design of the carousel arrows."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1110
-msgid "Link Team Members"
+msgid "Carousel Dots Style"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1111
-msgid "Add links to the Member's name, description & image to display popup or to single member page"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1112
-msgid "Thumbnail Sizes"
+msgid "The design of the carousel dots."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1113
-msgid "Select a thumbnail size"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1114
-msgid "Link Type"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1115
-msgid "Choose the link type of team members"
+msgid "Select carousel navs style, this is available for certain theme"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1117
-msgid "Member Designation"
+msgid "Drawer Style"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1118
-msgid "Member Details"
+msgid "The design of the drawer that shows member details."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1119
-msgid "Social Connection"
+msgid "Panel Style"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1120
-msgid "Display Ribbon"
+msgid "The design of the side panel that shows member details."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1121
-msgid "Pagination"
+msgid "Popup Style"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1122
-msgid "Single Page Style"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1123
-msgid "Single Link Type"
+msgid "The design of the popup that shows member details."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1124
-msgid "Style for all single page"
+msgid "Filter Color"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1125
-msgid "Set the default link type for link behaviour"
+msgid "Filter BG Color"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1126
-msgid "Next / Prev Member"
+msgid "Filter Border Color"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1127
-msgid "Search by Name"
+msgid "Filter Active Color"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1128
-msgid "Search by Zip"
+msgid "Filter Active BG Color"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1129
-msgid "Search by Tag"
+msgid "Filter Active Border Color"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1130
-msgid "Search by Company"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1131
-msgid "Filter by Designation"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1132
-msgid "Filter by Location"
+#: ../includes/shortcode-builder/builder.php:1131, ../includes/shortcode-builder/page.php:6
+msgid "Shortcodes"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1133
-msgid "Filter by Language"
+msgid "Global Settings for GS Team Members"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1134
-msgid "Filter by Gender"
+msgid "All shortcodes for GS Team Member"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1135
-msgid "Filter by Specialty"
+msgid "Create Shortcode"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1136
-msgid "Filter by Extra One"
+msgid "Create New Shortcode"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1137
-msgid "Filter by Extra Two"
+msgid "Search shortcodes"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:1138
-msgid "Filter by Extra Three"
+msgid "Previous"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1139
-msgid "Filter by Extra Four"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1140
-msgid "Filter by Extra Five"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1141
-msgid "Filter Columns"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1142
-msgid "Social Link Target"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1143
-msgid "Allow HTML for Details"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1144
-msgid "Enable/Disable HTML content for the single team member descript, this will load whole content from the post type."
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1145
-msgid "Details Control"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1146
-msgid "Description Scroll Control"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1147
-msgid "Enable/Disable scrollbar for description on popup, drawer & panel, useful when description has large content."
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1148
-msgid "Scroll Height"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1149
-msgid "Set the maximum height of the description, if content exceds the height, scrollbar will appear."
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1150
-msgid "Popup Column"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1151
-msgid "Filter Category Position"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1152, ../includes/shortcode-builder/builder.php:1757
-msgid "Panel"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1153
-msgid "Name Font Size"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1154
-msgid "Name Font Weight"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1155
-msgid "Name Font Style"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1156
-msgid "Name Color"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1157
-msgid "Name BG Color"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1158
-msgid "Name Typography"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1159
-msgid "Set the typography of member name."
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1160
-msgid "Role Typography"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1161
-msgid "Set the typography of member role / designation."
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1162
-msgid "Details Typography"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1163
-msgid "Set the typography of member details / description."
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1164
-msgid "Info Typography"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1165
-msgid "Set the typography of member info / contact."
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1166
-msgid "Ribbon Typography"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1167
-msgid "Set the typography of member ribbon."
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1168
-msgid "Read More Typography"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1169
-msgid "Set the typography of the More / Read More link in member details."
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1170
-msgid "Item BG Color"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1171
-msgid "Item Hover BG Color"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1172
-msgid "Description Color"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1173
-msgid "Description Link Color"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1174
-msgid "Info Color"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1175
-msgid "Info Icon Color"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1176
-msgid "Tooltip BG Color"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1177
-msgid "Info BG Color"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1178
-msgid "Hover Icon BG Color"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1179
-msgid "Ribbon BG Color"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1180
-msgid "Role Font Size"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1181
-msgid "Role Font Weight"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1182
-msgid "Role Font Style"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1183
-msgid "Role Color"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1184
-msgid "Popup Arrow Color"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1185, ../includes/integrations/beaver/beaver-widget-team.php:11
-msgid "Team Members"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1186, ../includes/term-order/term-order.php:340, ../includes/term-order/term-order.php:545, ../includes/term-order/term-order.php:583, ../includes/term-order/term-order.php:631
-msgid "Order"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1187
-msgid "Order By"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1188
-msgid "Taxonomy Order"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1189
-msgid "Taxonomy Order By"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1190
-msgid "Hide Empty Filters"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1191
-msgid "Enable to hide the empty filters"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1192, ../includes/shortcode-builder/builder.php:2460
-msgid "Group"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1193
-msgid "Exclude Group"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1194
-msgid "Select a specific team group to hide that specific group members"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1196
-msgid "Theme"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1197
-msgid "Font Size"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1198
-msgid "Font Weight"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1199
-msgid "Font Style"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1200, ../includes/shortcode-builder/builder.php:1254
-msgid "Shortcode Name"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1202
-msgid "Select the number of Team columns"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1203
-msgid "Select the preferred Style & Theme"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1204
-msgid "Show or Hide Team Member Name"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1205
-msgid "Show or Hide Team Member Designation"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1206
-msgid "Show or Hide Team Member Details"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1207
-msgid "Show or Hide Team Member Social Connections"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1208
-msgid "Show or Hide Team Member Paginations"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1209
-msgid "Show or Hide Next / Prev Member link at Single Team Template"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1210
-msgid "Show or Hide Instant Search"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1211
-msgid "Show or Hide by Instant Zip Search"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1212
-msgid "Show or Hide by Instant Tag Search"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1213
-msgid "Show or Hide Instant Company Search"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1214
-msgid "Show or Hide Filter by Designation"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1215
-msgid "Show or Hide Filter by Location"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1216
-msgid "Show or Hide Filter by Language"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1217
-msgid "Show or Hide Filter by Gender"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1218
-msgid "Show or Hide Filter by Specialty"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1219
-msgid "Show or Hide Filter by Extra One"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1220
-msgid "Show or Hide Filter by Extra Two"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1221
-msgid "Show or Hide Filter by Extra Three"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1222
-msgid "Show or Hide Filter by Extra Four"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1223
-msgid "Show or Hide Filter by Extra Five"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1224
-msgid "Specify the target to load the Links, Default New Tab"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1225
-msgid "Define the maximum number of characters in Member details. Default 100"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1226
-msgid "Set column for popup"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1227
-msgid "Set max team numbers you want to show, set -1 for all members"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1228
-msgid "Select a specific team group to show that specific group members"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1230
-msgid "Export Team Members"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1231
-msgid "Export Shortcodes"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1232
-msgid "Export Settings"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1234
-msgid "Enable Multi Select"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1235
-msgid "Enable multi-selection on the filters, Default is Off"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1236
-msgid "Multi Select Ellipsis"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1237
-msgid "Show multi-selected values in ellipsis mode, Default is Off"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1239
-msgid "Enable All Filter"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1240
-msgid "Enable All filter in the filter templates, Default is On"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1242
-msgid "Enable Child Filters"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1243
-msgid "Enable child group filters, Default is Off"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1245
-msgid "Enable Scroll Animation"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1246
-msgid "Enable scroll animation, Default is On"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1248
-msgid "All filter text"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1249
-msgid "All filter text for filter templates, Default is All"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1251
-msgid "Reset Filters Button"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1252
-msgid "Enable Reset all filters button in filter themes, Default is Off "
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1255
-msgid "Save Shortcode"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1256
-msgid "Preview Shortcode"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1263
-msgid "Grid 1"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1269
-msgid "Grid 2"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1275
-msgid "Grid 3"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1281
-msgid "Grid 4"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1287
-msgid "Grid 5"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1293, ../includes/shortcode-builder/builder.php:1449
-msgid "Grid 6"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1299
-msgid "Circle 1"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1305
-msgid "Circle 2"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1311
-msgid "Circle 3"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1317
-msgid "Circle 4"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1323
-msgid "Circle 5"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1329
-msgid "Horizontal 1"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1335
-msgid "Horizontal 2"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1341
-msgid "Horizontal 3"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1347
-msgid "Horizontal 4"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1353
-msgid "Horizontal 5"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1359
-msgid "Flip 1"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1365
-msgid "Flip 2"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1371
-msgid "Flip 3"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1377
-msgid "Flip 4"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1383
-msgid "Flip 5"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1389
-msgid "Table 1"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1395
-msgid "Table 2"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1401
-msgid "Table 3"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1407
-msgid "Table 4"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1413
-msgid "Table 5"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1419
-msgid "List 1"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1425
-msgid "List 2"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1431
-msgid "List 3"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1437
-msgid "List 4"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1443
-msgid "List 5"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1455
-msgid "Grid 7"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1461
-msgid "Grid 8"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1467
-msgid "Grid 9"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1473
-msgid "Grid 10"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1479
-msgid "Grid 11"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1485
-msgid "Grid Popup"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1491
-msgid "Grid Single"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1497
-msgid "Grid Filter Single"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1503
-msgid "Grid Filter Popup"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1509
-msgid "Grid Slider"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1515
-msgid "Grid Filter - Selected Cats"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1521
-msgid "Grid Filter with vcard"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1527
-msgid "Grid Panel Slide"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1533
-msgid "Grid Drawer 1"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1539
-msgid "Grid Drawer 2"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1545
-msgid "Circle 6"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1551
-msgid "Horizontal 6"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1557
-msgid "Horizontal 7"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1563
-msgid "Horizontal 8"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1569
-msgid "Horizontal 9"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1575
-msgid "Flip"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1581
-msgid "Table 6 - Underline"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1587
-msgid "Table 7 - Box Border"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1593
-msgid "Table 8 - Odd Even"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1599
-msgid "Table 9 Filter"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1605
-msgid "Table 10 Filter Dense"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1611
-msgid "List 6"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1617
-msgid "List 7"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1623
-msgid "Group Filter 1"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1686
-msgid " (New)"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1666
-msgid " (Pro)"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1672
-msgid " (New - Pro)"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1711
-msgid "Normal Pagination"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1715
-msgid "Ajax Pagination"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1719
-msgid "Load More Button"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1723
-msgid "Load More on Scroll"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1746
-msgid "Single Page"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1750
-msgid "Popup"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1761
-msgid "Drawer"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1765
-msgid "Custom URL"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1786, ../includes/shortcode-builder/builder.php:1817, ../includes/shortcode-builder/builder.php:1848, ../includes/shortcode-builder/builder.php:1893, ../includes/shortcode-builder/builder.php:1931, ../includes/shortcode-builder/builder.php:1974, ../includes/shortcode-builder/builder.php:2667
-msgid "Style One"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1790, ../includes/shortcode-builder/builder.php:1821, ../includes/shortcode-builder/builder.php:1852, ../includes/shortcode-builder/builder.php:1897, ../includes/shortcode-builder/builder.php:1935, ../includes/shortcode-builder/builder.php:1978, ../includes/shortcode-builder/builder.php:2671
-msgid "Style Two"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1794, ../includes/shortcode-builder/builder.php:1825, ../includes/shortcode-builder/builder.php:1856, ../includes/shortcode-builder/builder.php:1901, ../includes/shortcode-builder/builder.php:1939, ../includes/shortcode-builder/builder.php:1982, ../includes/shortcode-builder/builder.php:2675
-msgid "Style Three"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1860, ../includes/shortcode-builder/builder.php:1905, ../includes/shortcode-builder/builder.php:1943, ../includes/shortcode-builder/builder.php:1986, ../includes/shortcode-builder/builder.php:2679
-msgid "Style Four"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1864, ../includes/shortcode-builder/builder.php:1909, ../includes/shortcode-builder/builder.php:1947, ../includes/shortcode-builder/builder.php:1990, ../includes/shortcode-builder/builder.php:2683
-msgid "Style Five"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:1951
-msgid "Style Six"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2034
-msgid "Normal Filter"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2038
-msgid "Ajax Filter"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2044
-msgid "One"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2048, ../includes/shortcode-builder/builder.php:2054
-msgid "Two"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2058
-msgid "Three"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2064, ../includes/shortcode-builder/builder.php:2078, ../includes/integrations/elementor/widget-builder.php:466, ../includes/integrations/elementor/widget-builder.php:491
-msgid "Left"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2068, ../includes/shortcode-builder/builder.php:2082, ../includes/integrations/elementor/widget-builder.php:470, ../includes/integrations/elementor/widget-builder.php:495
-msgid "Center"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2072, ../includes/shortcode-builder/builder.php:2086, ../includes/integrations/elementor/widget-builder.php:474, ../includes/integrations/elementor/widget-builder.php:499
-msgid "Right"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2092, ../includes/shortcode-builder/builder.php:2114
-msgid "Custom Order"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2096
-msgid "Team ID"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2100
-msgid "Team Name"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2108
-msgid "Random"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2118
-msgid "Taxonomy ID"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2122
-msgid "Taxonomy Name"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2128
-msgid "DESC"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2132
-msgid "ASC"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2144, ../includes/shortcode-builder/builder.php:2192
-msgid "100 - Thin"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2148, ../includes/shortcode-builder/builder.php:2196
-msgid "200 - Extra Light"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2152, ../includes/shortcode-builder/builder.php:2200
-msgid "300 - Light"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2156, ../includes/shortcode-builder/builder.php:2204
-msgid "400 - Regular"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2160, ../includes/shortcode-builder/builder.php:2208
-msgid "500 - Medium"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2164, ../includes/shortcode-builder/builder.php:2212
-msgid "600 - Semi-Bold"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2168, ../includes/shortcode-builder/builder.php:2216
-msgid "700 - Bold"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2172, ../includes/shortcode-builder/builder.php:2220
-msgid "800 - Extra Bold"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2176, ../includes/shortcode-builder/builder.php:2224
-msgid "900 - Black"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2182, ../includes/shortcode-builder/builder.php:2230
-msgid "Normal"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2186, ../includes/shortcode-builder/builder.php:2234
-msgid "Italic"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2398
-msgid "Show All Designation"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2399
-msgid "Search By Name"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2400
-msgid "Search By Company"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2401
-msgid "Search By Zip"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2402
-msgid "Search By Tag"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2413
-msgid "Download vCard"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2414
-msgid "Reset Filters"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2415
-msgid "Prev"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:2416
+#: ../includes/shortcode-builder/builder.php:1139, ../includes/shortcode-builder/builder.php:2627
 msgid "Next"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2461
-msgid "Groups"
+#: ../includes/shortcode-builder/builder.php:1140
+msgid "Used On"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2467
-msgid "Tag"
+#: ../includes/shortcode-builder/builder.php:1141
+msgid "Not found"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2468
-msgid "Tags"
+#: ../includes/shortcode-builder/builder.php:1142
+msgid "Checking..."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2475
-msgid "Languages"
+#: ../includes/shortcode-builder/builder.php:1143
+msgid "+%s more"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2482
-msgid "Locations"
+#: ../includes/shortcode-builder/builder.php:1144
+msgid "Show less"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2489
-msgid "Genders"
+#: ../includes/shortcode-builder/builder.php:1145
+msgid "No shortcodes match your search."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2496
-msgid "Specialties"
+#: ../includes/shortcode-builder/builder.php:1146
+msgid "Showing %1$s to %2$s of %3$s"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2502, ../includes/shortcode-builder/builder.php:2503
-msgid "Extra 1"
+#: ../includes/shortcode-builder/builder.php:1147
+msgid "%s selected"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2509, ../includes/shortcode-builder/builder.php:2510
-msgid "Extra 2"
+#: ../includes/shortcode-builder/builder.php:1148
+msgid "Copy"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2516, ../includes/shortcode-builder/builder.php:2517
-msgid "Extra 3"
+#: ../includes/shortcode-builder/builder.php:1149
+msgid "Copied"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2523, ../includes/shortcode-builder/builder.php:2524
-msgid "Extra 4"
+#: ../includes/shortcode-builder/builder.php:1150, ../includes/shortcode-builder/builder.php:1177, ../templates/pro/gs-team-layout-table-box.php:34, ../templates/pro/gs-team-layout-table-filter-dense.php:41, ../templates/pro/gs-team-layout-table-filter.php:43, ../templates/pro/gs-team-layout-table-odd-even.php:34, ../templates/pro/gs-team-layout-table.php:34, ../templates/pro/gs-team-table-five.php:30
+msgid "Name"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2530, ../includes/shortcode-builder/builder.php:2531
-msgid "Extra 5"
+#: ../includes/shortcode-builder/builder.php:1151
+msgid "Action"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2560
-msgid "1 Column"
+#: ../includes/shortcode-builder/builder.php:1152
+msgid "Actions"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2564
-msgid "2 Columns"
+#: ../includes/shortcode-builder/builder.php:1154
+msgid "Clone"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2568
-msgid "3 Columns"
+#: ../includes/shortcode-builder/builder.php:1155
+msgid "Delete"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2572
-msgid "4 Columns"
+#: ../includes/shortcode-builder/builder.php:1156
+msgid "Delete All"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2576
-msgid "5 Columns"
+#: ../includes/shortcode-builder/builder.php:1157
+msgid "Create a new shortcode & save it to use globally in anywhere"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2580
-msgid "6 Columns"
+#: ../includes/shortcode-builder/builder.php:1158
+msgid "Edit Shortcode"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2591
-msgid "After Skills"
+#: ../includes/shortcode-builder/builder.php:1159, ../includes/shortcode-builder/builder.php:1163
+msgid "General"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2595
-msgid "After Description"
+#: ../includes/shortcode-builder/builder.php:1160, ../includes/shortcode-builder/builder.php:1164
+msgid "Style"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2599
-msgid "After Meta Details"
+#: ../includes/shortcode-builder/builder.php:1162, ../includes/shortcode-builder/builder.php:1166
+msgid "Visibility"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2610, ../includes/shortcode-builder/builder.php:2720
-msgid "None"
+#: ../includes/shortcode-builder/builder.php:1167
+msgid "Initial View"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2614
-msgid "Blur"
+#: ../includes/shortcode-builder/builder.php:1168
+msgid "Popup Visibility"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2618
-msgid "Brightness"
+#: ../includes/shortcode-builder/builder.php:1169
+msgid "Panel Visibility"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2622
-msgid "Contrast"
+#: ../includes/shortcode-builder/builder.php:1170
+msgid "Drawer Visibility"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1171
+msgid "Field"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1172
+msgid "Desktop"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1173
+msgid "Tablet"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1174
+msgid "Large Mobile"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1175
+msgid "Mobile"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1179
+msgid "Details"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1180
+msgid "Socials"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1182, ../includes/shortcode-builder/builder.php:1205
+msgid "Featured Badge"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1201
+msgid "Link Image"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1202
+msgid "Make the member photo a link too, not just the name. When off, the photo shows a hover overlay instead."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1203
+msgid "Enable Featuring"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1204
+msgid "Show members marked Featured before the others."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1206
+msgid "Show a Featured badge on featured members."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1207
+msgid "Columns"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1208
+msgid "Desktop Slides"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1209
+msgid "Enter the slides number for desktop"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1210
+msgid "Tablet Slides"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1211
+msgid "Enter the slides number for tablet"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1212
+msgid "Portrait Mobile Slides"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1213
+msgid "Enter the slides number for portrait or large display mobile"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1214
+msgid "Mobile Slides"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1215
+msgid "Enter the slides number for mobile"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1216
+msgid "Style & Theming"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1218
+msgid "Link Team Members"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1219
+msgid "Let visitors open more about each member by clicking their name or photo."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1220
+msgid "Thumbnail Sizes"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1221
+msgid "The image size used for member photos. Larger sizes look sharper but load slower."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1222
+msgid "Link Type"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1223
+msgid "Where member links open: the design's default, the member's own page, or a popup. Pro adds a side panel, a drawer and a custom URL."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1224
+msgid "Member Designation"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1225
+msgid "Member Details"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1226
+msgid "Social Connection"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1227
+msgid "Display Ribbon"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1228
+msgid "Pagination"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1229
+msgid "Single Page Style"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1230
+msgid "Single Link Type"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1231
+msgid "The layout of every member's own page."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1232
+msgid "Where a member's name links when it has no link of its own, such as an empty Custom URL. Choose None to show no link."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1233
+msgid "Next / Prev Member"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1234
+msgid "Search by Name"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1235
+msgid "Search by Zip"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1236
+msgid "Search by Tag"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1237
+msgid "Search by Company"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1238
+msgid "Filter by Designation"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1239
+msgid "Filter by Location"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1240
+msgid "Filter by Language"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1241
+msgid "Filter by Gender"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1242
+msgid "Filter by Specialty"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1243
+msgid "Filter by Extra One"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1244
+msgid "Filter by Extra Two"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1245
+msgid "Filter by Extra Three"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1246
+msgid "Filter by Extra Four"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1247
+msgid "Filter by Extra Five"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1248
+msgid "Filter Columns"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1249
+msgid "Social Link Target"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1250
+msgid "Allow HTML for Details"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1251
+msgid "Show each member's full description with its formatting, such as links and lists. When off, a plain-text excerpt is shown."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1252
+msgid "Details Control"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1253
+msgid "Description Scroll Control"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1254
+msgid "Add a scrollbar to long descriptions in popups, drawers and panels."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1255
+msgid "Scroll Height"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1256
+msgid "The tallest a description can be before the scrollbar appears, in pixels."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1257
+msgid "Popup Column"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1258
+msgid "Filter Category Position"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1259, ../includes/shortcode-builder/builder.php:1900
+msgid "Panel"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1260
+msgid "Name Font Size"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1261
+msgid "Name Font Weight"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1262
+msgid "Name Font Style"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1263
+msgid "Name Color"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1264
+msgid "Name BG Color"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1265
+msgid "Name Typography"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1266
+msgid "Font, size, weight and colour of member names."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1267
+msgid "Role Typography"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1268
+msgid "Font, size, weight and colour of member roles (designations)."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1269
+msgid "Details Typography"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1270
+msgid "Font, size, weight and colour of member descriptions."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1271
+msgid "Info Typography"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1272
+msgid "Font, size, weight and colour of contact details."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1273
+msgid "Ribbon Typography"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1274
+msgid "Font, size, weight and colour of member ribbons."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1275
+msgid "Read More Typography"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1276
+msgid "Font, size, weight and colour of the More and Read More links."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1277
+msgid "Item BG Color"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1278
+msgid "Item Hover BG Color"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1279
+msgid "Description Color"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1280
+msgid "Description Link Color"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1281
+msgid "Info Color"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1282
+msgid "Info Icon Color"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1283
+msgid "Tooltip BG Color"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1284
+msgid "Info BG Color"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1285
+msgid "Hover Icon BG Color"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1286
+msgid "Ribbon BG Color"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1287
+msgid "Role Font Size"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1288
+msgid "Role Font Weight"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1289
+msgid "Role Font Style"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1290
+msgid "Role Color"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1291
+msgid "Popup Arrow Color"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1295
+msgid "Taxonomy Order"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1296
+msgid "Taxonomy Order By"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1297
+msgid "Hide Empty Filters"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1298
+msgid "Hide filter options that have no members."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1299, ../includes/shortcode-builder/builder.php:2671
+msgid "Group"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1300
+msgid "Exclude Group"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1301
+msgid "Hide members in these groups."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1302
+msgid "Theme"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1303
+msgid "Font Size"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1304
+msgid "Font Weight"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1305
+msgid "Font Style"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1306, ../includes/shortcode-builder/builder.php:1353
+msgid "Shortcode Name"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1308
+msgid "Select the number of Team columns"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1309
+msgid "The design used to show your team. Designs marked Pro need GS Team Members Pro."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1310
+msgid "Show or Hide Team Member Name"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1311
+msgid "Show or Hide Team Member Designation"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1312
+msgid "Show or Hide Team Member Details"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1313
+msgid "Show or Hide Team Member Social Connections"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1314
+msgid "Show or Hide Team Member Paginations"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1315
+msgid "Show or Hide Next / Prev Member link at Single Team Template"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1316
+msgid "Show a search box that finds members by name as visitors type."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1317
+msgid "Show a search box that finds members by ZIP code as visitors type."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1318
+msgid "Show a search box that finds members by tag."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1319
+msgid "Show a search box that finds members by company as visitors type."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1320
+msgid "Show a dropdown to filter members by designation."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1321
+msgid "Show a dropdown to filter members by location."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1322
+msgid "Show a dropdown to filter members by language."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1323
+msgid "Show a dropdown to filter members by gender."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1324
+msgid "Show a dropdown to filter members by specialty."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1325
+msgid "Show a dropdown to filter members by your Extra One taxonomy."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1326
+msgid "Show a dropdown to filter members by your Extra Two taxonomy."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1327
+msgid "Show a dropdown to filter members by your Extra Three taxonomy."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1328
+msgid "Show a dropdown to filter members by your Extra Four taxonomy."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1329
+msgid "Show a dropdown to filter members by your Extra Five taxonomy."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1330
+msgid "Specify the target to load the Links, Default New Tab"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1331
+msgid "How many characters of the description to show before it is cut off. The default is 100."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1332
+msgid "Show the popup in one column, or with the photo and details side by side."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1333
+msgid "How many members to show. Use -1 to show all of them."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1334
+msgid "Show only members in these groups. Leave empty to show all."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1335
+msgid "Export Team Members"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1336
+msgid "Export Shortcodes"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1337
+msgid "Export Settings"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1339
+msgid "Enable Multi Select"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1340
+msgid "Let visitors pick more than one option in each filter dropdown."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1341
+msgid "Multi Select Ellipsis"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1342
+msgid "When several options are picked, shorten the list with '…' so it fits on one line."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1343
+msgid "Enable All Filter"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1344
+msgid "Show an All button first, so visitors can see every member again."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1345
+msgid "Enable Child Filters"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1346
+msgid "Also show child groups in the filter."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1347
+msgid "Enable Scroll Animation"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1348
+msgid "Animate members into view as visitors scroll to them."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1349
+msgid "All filter text"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1350
+msgid "The text on the All filter button. The default is All."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1351
+msgid "Reset Filters Button"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1352
+msgid "Show a button that clears every search and filter at once."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1354
+msgid "Save Shortcode"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1355
+msgid "Preview Shortcode"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1362
+msgid "Grid 1"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1368
+msgid "Grid 2"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1374
+msgid "Grid 3"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1380
+msgid "Grid 4"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1386
+msgid "Grid 5"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1392, ../includes/shortcode-builder/builder.php:1548
+msgid "Grid 6"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1398
+msgid "Circle 1"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1404
+msgid "Circle 2"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1410
+msgid "Circle 3"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1416
+msgid "Circle 4"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1422
+msgid "Circle 5"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1428
+msgid "Horizontal 1"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1434
+msgid "Horizontal 2"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1440
+msgid "Horizontal 3"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1446
+msgid "Horizontal 4"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1452
+msgid "Horizontal 5"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1458
+msgid "Flip 1"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1464
+msgid "Flip 2"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1470
+msgid "Flip 3"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1476
+msgid "Flip 4"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1482
+msgid "Flip 5"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1488
+msgid "Table 1"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1494
+msgid "Table 2"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1500
+msgid "Table 3"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1506
+msgid "Table 4"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1512
+msgid "Table 5"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1518
+msgid "List 1"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1524
+msgid "List 2"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1530
+msgid "List 3"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1536
+msgid "List 4"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1542
+msgid "List 5"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1554
+msgid "Grid 7"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1560
+msgid "Grid 8"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1566
+msgid "Grid 9"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1572
+msgid "Grid 10"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1578
+msgid "Grid 11"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1584
+msgid "Grid Popup"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1590
+msgid "Grid Single"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1596
+msgid "Grid Filter Single"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1602
+msgid "Grid Filter Popup"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1608
+msgid "Grid Slider"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1614
+msgid "Grid Filter - Selected Cats"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1620
+msgid "Grid Filter with vcard"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1626
+msgid "Grid Panel Slide"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1632
+msgid "Grid Drawer 1"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1638
+msgid "Grid Drawer 2"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1644
+msgid "Circle 6"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1650
+msgid "Horizontal 6"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1656
+msgid "Horizontal 7"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1662
+msgid "Horizontal 8"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1668
+msgid "Horizontal 9"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1674
+msgid "Flip"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1680
+msgid "Table 6 - Underline"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1686
+msgid "Table 7 - Box Border"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1692
+msgid "Table 8 - Odd Even"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1698
+msgid "Table 9 Filter"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1704
+msgid "Table 10 Filter Dense"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1710
+msgid "List 6"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1716
+msgid "List 7"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1722
+msgid "Group Filter 1"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1829
+msgid " (New)"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1810
+msgid " (Pro)"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1816
+msgid " (New - Pro)"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1854
+msgid "Normal Pagination"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1858
+msgid "Ajax Pagination"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1862
+msgid "Load More Button"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1866
+msgid "Load More on Scroll"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1889
+msgid "Single Page"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1893
+msgid "Popup"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1904
+msgid "Drawer"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1908
+msgid "Custom URL"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1929, ../includes/shortcode-builder/builder.php:1960, ../includes/shortcode-builder/builder.php:1991, ../includes/shortcode-builder/builder.php:2096, ../includes/shortcode-builder/builder.php:2134, ../includes/shortcode-builder/builder.php:2177, ../includes/shortcode-builder/builder.php:2878
+msgid "Style One"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1933, ../includes/shortcode-builder/builder.php:1964, ../includes/shortcode-builder/builder.php:1995, ../includes/shortcode-builder/builder.php:2100, ../includes/shortcode-builder/builder.php:2138, ../includes/shortcode-builder/builder.php:2181, ../includes/shortcode-builder/builder.php:2882
+msgid "Style Two"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:1937, ../includes/shortcode-builder/builder.php:1968, ../includes/shortcode-builder/builder.php:1999, ../includes/shortcode-builder/builder.php:2104, ../includes/shortcode-builder/builder.php:2142, ../includes/shortcode-builder/builder.php:2185, ../includes/shortcode-builder/builder.php:2886
+msgid "Style Three"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2003, ../includes/shortcode-builder/builder.php:2108, ../includes/shortcode-builder/builder.php:2146, ../includes/shortcode-builder/builder.php:2189, ../includes/shortcode-builder/builder.php:2890
+msgid "Style Four"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2007, ../includes/shortcode-builder/builder.php:2112, ../includes/shortcode-builder/builder.php:2150, ../includes/shortcode-builder/builder.php:2193, ../includes/shortcode-builder/builder.php:2894
+msgid "Style Five"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2041
+msgid "This design is part of Pro."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2042
+msgid "Get 46 more designs, including tables, flip cards, drawers and side panels."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2043
+msgid "Unlock Pro designs"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2047
+msgid "Turn your team page into a searchable staff directory."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2048
+msgid "Live search by name, company or ZIP, and filters by group, location, language and specialty."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2049
+msgid "Unlock staff directory"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2054
+msgid "Open profiles in a side panel or drawer so visitors never leave the team page. Available in Pro."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2055
+msgid "Unlock panel & drawer"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2060
+msgid "Load more members without reloading the page. Available in Pro."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2061
+msgid "Unlock AJAX pagination"
+msgstr ""
+
+#. translators: %s: name of the locked option, e.g. Style One.
+#: ../includes/shortcode-builder/builder.php:2066
+msgid "%s is part of Pro. Upgrade to GS Team Members Pro to use it."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2072
+msgid "Import your whole team from a CSV file instead of adding members one by one. Available in Pro."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2073
+msgid "Unlock CSV import"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2077
+msgid "More Taxonomies"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2078
+msgid "Filter your staff directory by language, location, gender, specialty and five taxonomies of your own."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2079
+msgid "Unlock more taxonomies"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2082
+msgid "This shortcode uses a Pro option. Choose a free option to save it, or upgrade to Pro."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2083
+msgid "The preview shows a free design until Pro is active. Plans from $49/year, 7-day refund."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2154
+msgid "Style Six"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2238
+msgid "Normal Filter"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2242
+msgid "Ajax Filter"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2248
+msgid "One"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2252, ../includes/shortcode-builder/builder.php:2258
+msgid "Two"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2262
+msgid "Three"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2268, ../includes/shortcode-builder/builder.php:2282, ../includes/integrations/elementor/widget-builder.php:469, ../includes/integrations/elementor/widget-builder.php:494
+msgid "Left"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2272, ../includes/integrations/elementor/widget-builder.php:473
+msgid "Center"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2276, ../includes/shortcode-builder/builder.php:2286, ../includes/integrations/elementor/widget-builder.php:477, ../includes/integrations/elementor/widget-builder.php:498
+msgid "Right"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2296
+msgid "Team ID"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2300
+msgid "Team Name"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2308
+msgid "Random"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2318
+msgid "Taxonomy ID"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2322
+msgid "Taxonomy Name"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2328
+msgid "DESC"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2332
+msgid "ASC"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2344, ../includes/shortcode-builder/builder.php:2392
+msgid "100 - Thin"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2348, ../includes/shortcode-builder/builder.php:2396
+msgid "200 - Extra Light"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2352, ../includes/shortcode-builder/builder.php:2400
+msgid "300 - Light"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2356, ../includes/shortcode-builder/builder.php:2404
+msgid "400 - Regular"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2360, ../includes/shortcode-builder/builder.php:2408
+msgid "500 - Medium"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2364, ../includes/shortcode-builder/builder.php:2412
+msgid "600 - Semi-Bold"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2368, ../includes/shortcode-builder/builder.php:2416
+msgid "700 - Bold"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2372, ../includes/shortcode-builder/builder.php:2420
+msgid "800 - Extra Bold"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2376, ../includes/shortcode-builder/builder.php:2424
+msgid "900 - Black"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2382, ../includes/shortcode-builder/builder.php:2430
+msgid "Normal"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2386, ../includes/shortcode-builder/builder.php:2434
+msgid "Italic"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2609
+msgid "Show All Designation"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2610
+msgid "Search By Name"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2611
+msgid "Search By Company"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2612
+msgid "Search By Zip"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2613
+msgid "Search By Tag"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2624
+msgid "Download vCard"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2625
+msgid "Reset Filters"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder.php:2626
+msgid "Prev"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2672
+msgid "Groups"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2678
+msgid "Tag"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2679
+msgid "Tags"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2686
+msgid "Languages"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2693
+msgid "Locations"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2700
+msgid "Genders"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2707
+msgid "Specialties"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2713, ../includes/shortcode-builder/builder.php:2714
+msgid "Extra 1"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2720, ../includes/shortcode-builder/builder.php:2721
+msgid "Extra 2"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2727, ../includes/shortcode-builder/builder.php:2728
+msgid "Extra 3"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2734, ../includes/shortcode-builder/builder.php:2735
+msgid "Extra 4"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2741, ../includes/shortcode-builder/builder.php:2742
+msgid "Extra 5"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2771
+msgid "1 Column"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2775
+msgid "2 Columns"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2779
+msgid "3 Columns"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2783
+msgid "4 Columns"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2787
+msgid "5 Columns"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2791
+msgid "6 Columns"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2802
+msgid "After Skills"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2806
+msgid "After Description"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2810
+msgid "After Meta Details"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2821, ../includes/shortcode-builder/builder.php:2931
+msgid "None"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2825
+msgid "Blur"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2829
+msgid "Brightness"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2833
+msgid "Contrast"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:2837
 msgid "Grayscale"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2630
+#: ../includes/shortcode-builder/builder.php:2841
 msgid "Hue Rotate"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2634
+#: ../includes/shortcode-builder/builder.php:2845
 msgid "Invert"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2638
+#: ../includes/shortcode-builder/builder.php:2849
 msgid "Opacity"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2642
+#: ../includes/shortcode-builder/builder.php:2853
 msgid "Saturate"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2646
+#: ../includes/shortcode-builder/builder.php:2857
 msgid "Sepia"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2767
+#: ../includes/shortcode-builder/builder.php:2978
 msgid "Preference saved"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2776
+#: ../includes/shortcode-builder/builder.php:2987
 msgid "No preference provided"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2847
+#: ../includes/shortcode-builder/builder.php:3058
 msgid "Taxonomy settings saved"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:2855
+#: ../includes/shortcode-builder/builder.php:3066
 msgid "No settings provided"
 msgstr ""
 
@@ -2543,8 +3193,12 @@ msgstr ""
 msgid "Demo Data"
 msgstr ""
 
-#: ../includes/shortcode-builder/page.php:30
-msgid "Import Export"
+#: ../includes/shortcode-builder/page.php:37, ../includes/welcome/welcome.php:50, ../includes/welcome/welcome.php:51
+msgid "Go Pro"
+msgstr ""
+
+#: ../includes/shortcode-builder/page.php:54, ../includes/welcome/view.php:134
+msgid "Pro trial"
 msgstr ""
 
 #: ../includes/shortcode-builder/preview.php:28
@@ -2575,6 +3229,314 @@ msgstr ""
 msgid "Terms are usually ordered alphabetically, but you can choose your own order by entering a number (1 for first, etc.) in this field."
 msgstr ""
 
+#: ../includes/welcome/view.php:67
+msgid "How do I add a team member?"
+msgstr ""
+
+#: ../includes/welcome/view.php:68
+msgid "Go to <b>GS Team &gt; Add New Member</b>. Enter the name as the title, add a short bio and job title, set the photo as the featured image, add social links and choose a group. Then publish."
+msgstr ""
+
+#. translators: %s: documentation link
+#: ../includes/welcome/view.php:71
+msgid "See %s for every field."
+msgstr ""
+
+#: ../includes/welcome/view.php:72
+msgid "Add a new member"
+msgstr ""
+
+#: ../includes/welcome/view.php:76
+msgid "How many team members can I add?"
+msgstr ""
+
+#: ../includes/welcome/view.php:77
+msgid "As many as you need. There is no limit in the free version."
+msgstr ""
+
+#: ../includes/welcome/view.php:80
+msgid "What size should profile photos be?"
+msgstr ""
+
+#: ../includes/welcome/view.php:81
+msgid "400 × 400 pixels works well. Use the same size and framing for everyone so the cards line up. WordPress creates smaller sizes automatically, and you can pick thumbnail, medium or large in the shortcode settings."
+msgstr ""
+
+#: ../includes/welcome/view.php:84
+msgid "Can each member have their own profile page?"
+msgstr ""
+
+#: ../includes/welcome/view.php:85
+msgid "Yes. Link members to a single profile page or open their details in a popup. Pro adds side panels, drawers and custom URLs."
+msgstr ""
+
+#: ../includes/welcome/view.php:88
+msgid "Can I group members by department?"
+msgstr ""
+
+#: ../includes/welcome/view.php:89
+msgid "Yes. Put members into groups such as Management, Sales or Support, then show one or several groups per shortcode or exclude groups you don't want."
+msgstr ""
+
+#: ../includes/welcome/view.php:92
+msgid "How do I show members in a custom order?"
+msgstr ""
+
+#: ../includes/welcome/view.php:93
+msgid "Go to <b>GS Team &gt; Sort Order</b>, drag members into the order you want, then set <b>Order By</b> to <b>Custom Order</b> in the shortcode's Query tab."
+msgstr ""
+
+#: ../includes/welcome/view.php:96
+msgid "Can I build a searchable staff directory?"
+msgstr ""
+
+#: ../includes/welcome/view.php:97
+msgid "Yes, with Pro. Filter layouts add live search by name, company or ZIP code, and filters by group, location, language, gender and specialty."
+msgstr ""
+
+#: ../includes/welcome/view.php:100
+msgid "Does it work with Elementor, Divi and other page builders?"
+msgstr ""
+
+#: ../includes/welcome/view.php:101
+msgid "Yes. It has Gutenberg blocks and native widgets or modules for Elementor, Divi (including Divi 5), WPBakery, Beaver Builder, Oxygen and the Newspaper theme. In Flatsome UX Builder or any other builder, paste the shortcode into an HTML or shortcode element."
+msgstr ""
+
+#: ../includes/welcome/view.php:104
+msgid "How do I use the shortcode in a theme template?"
+msgstr ""
+
+#: ../includes/welcome/view.php:105
+msgid "Use this code and replace 1 with your shortcode's ID:"
+msgstr ""
+
+#: ../includes/welcome/view.php:109
+msgid "How do I change the templates?"
+msgstr ""
+
+#: ../includes/welcome/view.php:110
+msgid "Copy any file from the plugin's <code>templates</code> folder to a <code>gs-team</code> folder in your child theme and edit it there."
+msgstr ""
+
+#. translators: %s: documentation link
+#: ../includes/welcome/view.php:113
+msgid "See %s for the full steps."
+msgstr ""
+
+#: ../includes/welcome/view.php:114
+msgid "Template override"
+msgstr ""
+
+#: ../includes/welcome/view.php:118
+msgid "Can I use it on a multilingual site?"
+msgstr ""
+
+#: ../includes/welcome/view.php:119
+msgid "Yes. Turn on multilingual mode under Preferences. It works with WPML and Loco Translate, and every front-end label can be renamed."
+msgstr ""
+
+#: ../includes/welcome/view.php:131, ../includes/welcome/welcome.php:44
+msgid "Welcome to GS Team Members"
+msgstr ""
+
+#: ../includes/welcome/view.php:141
+msgid "Welcome page sections"
+msgstr ""
+
+#: ../includes/welcome/view.php:145
+msgid "Overview"
+msgstr ""
+
+#: ../includes/welcome/view.php:149, ../includes/welcome/view.php:197
+msgid "Usage"
+msgstr ""
+
+#: ../includes/welcome/view.php:153, ../includes/welcome/view.php:235
+msgid "FAQ"
+msgstr ""
+
+#: ../includes/welcome/view.php:157, ../includes/welcome/view.php:261
+msgid "Reviews"
+msgstr ""
+
+#: ../includes/welcome/view.php:161, ../includes/welcome/view.php:287
+msgid "Changelog"
+msgstr ""
+
+#: ../includes/welcome/view.php:171
+msgid "Thanks for choosing GS Team Members"
+msgstr ""
+
+#: ../includes/welcome/view.php:172
+msgid "Put faces to your business with a team page visitors trust."
+msgstr ""
+
+#: ../includes/welcome/view.php:173
+msgid "Add each person once with their photo, job title, bio and social links, then show your team as a grid, circle, card, list or slider. Build each layout in the shortcode builder with a live preview, and drop it into any page or page builder."
+msgstr ""
+
+#: ../includes/welcome/view.php:175
+msgid "active installs"
+msgstr ""
+
+#: ../includes/welcome/view.php:176
+msgid "from %s reviews"
+msgstr ""
+
+#: ../includes/welcome/view.php:177
+msgid "designs included"
+msgstr ""
+
+#: ../includes/welcome/view.php:180
+msgid "Get started"
+msgstr ""
+
+#: ../includes/welcome/view.php:181
+msgid "Read the docs"
+msgstr ""
+
+#: ../includes/welcome/view.php:182
+msgid "See live demo"
+msgstr ""
+
+#: ../includes/welcome/view.php:188
+msgid "Play video"
+msgstr ""
+
+#: ../includes/welcome/view.php:188
+msgid "GS Team Members video tutorial"
+msgstr ""
+
+#: ../includes/welcome/view.php:189
+msgid "Import or delete the demo data"
+msgstr ""
+
+#: ../includes/welcome/view.php:190
+msgid "Video tutorial · GS Plugins Tutorials"
+msgstr ""
+
+#: ../includes/welcome/view.php:191
+msgid "Watch on YouTube"
+msgstr ""
+
+#: ../includes/welcome/view.php:198
+msgid "Your first team page in four steps"
+msgstr ""
+
+#: ../includes/welcome/view.php:199
+msgid "Everything lives under <b>GS Team</b> in your dashboard menu. Come back here anytime you need a refresher."
+msgstr ""
+
+#: ../includes/welcome/view.php:204
+msgid "Add your team"
+msgstr ""
+
+#. translators: %s: "GS Team → Add New Member" link
+#: ../includes/welcome/view.php:207
+msgid "Go to %s and add the name, photo, job title, bio and social links. Want to try things first? Use <b>Install Demo</b>."
+msgstr ""
+
+#: ../includes/welcome/view.php:208
+msgid "GS Team → Add New Member"
+msgstr ""
+
+#: ../includes/welcome/view.php:213
+msgid "Create a shortcode"
+msgstr ""
+
+#. translators: %s: "GS Team → Team Shortcode" link
+#: ../includes/welcome/view.php:216
+msgid "Open %s, click <b>Create New</b> and pick a design. The live preview updates as you change settings."
+msgstr ""
+
+#: ../includes/welcome/view.php:217
+msgid "GS Team → Team Shortcode"
+msgstr ""
+
+#: ../includes/welcome/view.php:222
+msgid "Fine-tune and save"
+msgstr ""
+
+#: ../includes/welcome/view.php:223
+msgid "Set columns per device in <b>General</b>, fonts and colors in <b>Style</b>, and groups and order in <b>Query</b>, then save to get a shortcode like <code>[gsteam id=1]</code>."
+msgstr ""
+
+#: ../includes/welcome/view.php:227
+msgid "Place it anywhere"
+msgstr ""
+
+#: ../includes/welcome/view.php:228
+msgid "Paste the shortcode into any page or post, or use the GS Team block, the Elementor widget or the Divi module."
+msgstr ""
+
+#: ../includes/welcome/view.php:236
+msgid "Before you write in to support"
+msgstr ""
+
+#: ../includes/welcome/view.php:237
+msgid "Answers to the questions we hear most often."
+msgstr ""
+
+#: ../includes/welcome/view.php:252
+msgid "Didn't find your answer?"
+msgstr ""
+
+#: ../includes/welcome/view.php:253
+msgid "The full documentation covers every setting, template override and page-builder integration."
+msgstr ""
+
+#: ../includes/welcome/view.php:255
+msgid "Open full documentation"
+msgstr ""
+
+#: ../includes/welcome/view.php:262
+msgid "Loved by thousands of WordPress users"
+msgstr ""
+
+#: ../includes/welcome/view.php:263
+msgid "Rated %1$s out of 5 from %2$s reviews on WordPress.org."
+msgstr ""
+
+#: ../includes/welcome/view.php:268
+msgid "5 out of 5 stars"
+msgstr ""
+
+#: ../includes/welcome/view.php:279
+msgid "Read all reviews on WordPress.org"
+msgstr ""
+
+#: ../includes/welcome/view.php:280
+msgid "Write a review"
+msgstr ""
+
+#: ../includes/welcome/view.php:281
+msgid "Request a feature"
+msgstr ""
+
+#: ../includes/welcome/view.php:288
+msgid "What's new in GS Team Members"
+msgstr ""
+
+#: ../includes/welcome/view.php:289
+msgid "The latest releases at a glance."
+msgstr ""
+
+#: ../includes/welcome/view.php:295
+msgid "Version %s"
+msgstr ""
+
+#: ../includes/welcome/view.php:297
+msgid "Latest"
+msgstr ""
+
+#: ../includes/welcome/view.php:319
+msgid "View full changelog"
+msgstr ""
+
+#: ../includes/welcome/welcome.php:44
+msgid "Welcome"
+msgstr ""
+
 #: ../includes/integrations/beaver/beaver-widget-team.php:12
 msgid "GS Plugins"
 msgstr ""
@@ -2596,24 +3558,48 @@ msgstr ""
 msgid "Failed to render shortcode: %s"
 msgstr ""
 
-#: ../includes/integrations/elementor/widget-builder.php:982
+#: ../includes/integrations/elementor/widget-builder.php:996
+msgid "More Typography"
+msgstr ""
+
+#: ../includes/integrations/elementor/widget-builder.php:1007
+msgid "Style these parts of each member card with GS Team Pro:"
+msgstr ""
+
+#: ../includes/integrations/elementor/widget-builder.php:1052
 msgid "Color"
 msgstr ""
 
-#: ../includes/integrations/elementor/widget-builder.php:997
+#: ../includes/integrations/elementor/widget-builder.php:1067
 msgid "Hover Color"
 msgstr ""
 
-#: ../includes/integrations/elementor/widget-builder.php:1270
+#: ../includes/integrations/elementor/widget-builder.php:1355
 msgid "On"
 msgstr ""
 
-#: ../includes/integrations/elementor/widget-builder.php:1271
+#: ../includes/integrations/elementor/widget-builder.php:1356
 msgid "Off"
 msgstr ""
 
-#: ../templates/partials/gs-team-layout-no-team-member.php:17
-msgid "No team member found"
+#: ../templates/partials/gs-team-layout-no-team-member.php:61
+msgid "No team members to show right now."
+msgstr ""
+
+#: ../templates/partials/gs-team-layout-no-team-member.php:44
+msgid "Add your team members, or install the demo data to try every design."
+msgstr ""
+
+#: ../templates/partials/gs-team-layout-no-team-member.php:38
+msgid "No team members match this team"
+msgstr ""
+
+#: ../templates/partials/gs-team-layout-no-team-member.php:39
+msgid "Check the Include and Exclude settings in the Query tab, or assign members to the groups and taxonomies you picked."
+msgstr ""
+
+#: ../templates/partials/gs-team-layout-no-team-member.php:54
+msgid "Only admins and editors see this message."
 msgstr ""
 
 #: ../templates/pro/gs-team-layout-table-box.php:33, ../templates/pro/gs-team-layout-table-odd-even.php:33, ../templates/pro/gs-team-layout-table.php:33, ../templates/pro/gs-team-table-five.php:29

@@ -393,6 +393,10 @@ class Import_Export {
             $shortcode_settings['include_extra_four']   = $this->replace_with_imported_terms($shortcode_settings['include_extra_four']);
             $shortcode_settings['include_extra_five']   = $this->replace_with_imported_terms($shortcode_settings['include_extra_five']);
 
+            foreach ( [ 'tag', 'exclude_tag', 'exclude_language', 'exclude_location', 'exclude_specialty', 'exclude_gender', 'exclude_extra_one', 'exclude_extra_two', 'exclude_extra_three', 'exclude_extra_four', 'exclude_extra_five' ] as $key ) {
+                $shortcode_settings[ $key ] = $this->replace_with_imported_terms( $shortcode_settings[ $key ] ?? '' );
+            }
+
             // Set the new shortcode settings
             $shortcode['shortcode_settings'] = json_encode($shortcode_settings);
             
@@ -570,8 +574,8 @@ class Import_Export {
 
         add_submenu_page(
             'edit.php?post_type=gs_team',
-            'Import & Export',
-            'Import & Export',
+            __( 'Export & Import', 'gsteam' ),
+            __( 'Export & Import', 'gsteam' ),
             'publish_pages',
             'gs-team-shortcode#/import-export',
             array($builder, 'view')

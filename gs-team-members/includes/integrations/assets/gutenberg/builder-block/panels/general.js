@@ -17,9 +17,27 @@ import {
 	hasAcf,
 	isOn,
 	isOneOf,
+	isProActive,
 	label as uiLabel,
+	taxonomySettings,
 	translate
 } from '../data';
+
+// Extra taxonomies (Pro). A filter toggle shows only when its taxonomy is turned on.
+const EXTRA_FILTERS = [ 'one', 'two', 'three', 'four', 'five' ].map( ( number ) => ( {
+	settingKey: 'gs_member_filter_by_extra_' + number,
+	enableKey: 'enable_extra_' + number + '_tax',
+	translationKey: 'filter-by-extra-' + number
+} ) );
+
+function enabledExtraFilters() {
+
+	if ( ! isProActive() ) return [];
+
+	const settings = taxonomySettings();
+
+	return EXTRA_FILTERS.filter( ( filter ) => 'on' === settings[ filter.enableKey ] );
+}
 
 import {
 	canShowFilterToggle,
@@ -101,7 +119,7 @@ export default function GeneralPanels( { attributes, setAttributes } ) {
 								{ ...field }
 								settingKey="gs_team_filter_type"
 								label={ translate( 'gs_team_filter_type', 'Filter Type' ) }
-								help={ translate( 'gs_team_filter_type__details' ) }
+								help={ translate( 'filter_type__details' ) }
 							/>
 							<ToggleField { ...field } settingKey="gs_member_srch_by_name" label={ translate( 'gs_member_srch_by_name', 'Search by Name' ) } />
 							<ToggleField { ...field } settingKey="gs_member_srch_by_zip" label={ translate( 'gs_member_srch_by_zip', 'Search by Zip' ) } />
@@ -112,6 +130,14 @@ export default function GeneralPanels( { attributes, setAttributes } ) {
 							<ToggleField { ...field } settingKey="gs_member_filter_by_language" label={ translate( 'gs_member_filter_by_language', 'Filter by Language' ) } />
 							<ToggleField { ...field } settingKey="gs_member_filter_by_gender" label={ translate( 'gs_member_filter_by_gender', 'Filter by Gender' ) } />
 							<ToggleField { ...field } settingKey="gs_member_filter_by_speciality" label={ translate( 'gs_member_filter_by_speciality', 'Filter by Specialty' ) } />
+							{ enabledExtraFilters().map( ( filter ) => (
+								<ToggleField
+									{ ...field }
+									key={ filter.settingKey }
+									settingKey={ filter.settingKey }
+									label={ translate( filter.translationKey ) }
+								/>
+							) ) }
 							<ToggleField { ...field } settingKey="gs_member_enable_clear_filters" label={ translate( 'gs_member_enable_clear_filters', 'Clear Filters' ) } />
 							<ToggleField { ...field } settingKey="gs_member_enable_multi_select" label={ translate( 'gs_member_enable_multi_select', 'Multi Select' ) } />
 							{ isOn( attributes.gs_member_enable_multi_select ) && (

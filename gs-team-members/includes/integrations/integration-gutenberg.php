@@ -72,6 +72,9 @@ class Integration_Gutenberg {
             'edit_link_text' => __( 'Edit', 'gsteam' ),
             'create_description_text' => __( 'Create new shortcode', 'gsteam' ),
             'create_link_text' => __( 'Create', 'gsteam' ),
+            'edit_button_text' => __( 'Edit shortcode', 'gsteam' ),
+            'create_button_text' => __( 'New shortcode', 'gsteam' ),
+            'empty_text' => __( 'No shortcodes yet. Create one to show your team here.', 'gsteam' ),
             'edit_link' => admin_url( "edit.php?post_type=gs_team&page=gs-team-shortcode#/shortcode/" ),
             'create_link' => admin_url( 'edit.php?post_type=gs_team&page=gs-team-shortcode#/shortcode' ),
             'gs_team_shortcodes' => array_values( (array) $this->get_shortcode_list() ),
@@ -107,36 +110,112 @@ class Integration_Gutenberg {
     public function get_block_css() {
 
         ob_start(); ?>
-    
+
         .gsteam-members--toolbar {
-            padding: 20px;
-            border: 1px solid #1f1f1f;
-            border-radius: 2px;
+            box-sizing: border-box;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px 14px;
+            margin: 0 0 16px;
+            padding: 12px 14px;
+            background: #f6f7fb;
+            border: 1px solid #dfe2ee;
+            border-radius: 10px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 13px;
+            line-height: 1.4;
+            color: #1d2327;
         }
 
-        .gsteam-members--toolbar label {
-            display: block;
-            margin-bottom: 6px;
-            margin-top: -6px;
+        .gsteam-members--toolbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: none;
         }
 
-        .gsteam-members--toolbar select {
-            width: 250px;
-            max-width: 100% !important;
-            line-height: 42px !important;
+        .gsteam-members--toolbar-brand svg {
+            width: 24px;
+            height: 24px;
+            flex: none;
         }
 
-        .gsteam-members--toolbar .gs-team-block--des {
-            margin: 10px 0 0;
-            font-size: 16px;
+        .gsteam-members--toolbar-brand label {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1d2327;
         }
 
-        .gsteam-members--toolbar .gs-team-block--des span {
-            display: block;
+        .gsteam-members--toolbar select.gsteam-members--toolbar-select {
+            box-sizing: border-box;
+            flex: 1 1 200px;
+            min-width: 160px;
+            max-width: 320px;
+            height: 34px;
+            margin: 0;
+            padding: 0 32px 0 10px;
+            background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2350575e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;
+            border: 1px solid #c9cdd9;
+            border-radius: 6px;
+            font-size: 13px;
+            line-height: 32px;
+            color: #1d2327;
+            -webkit-appearance: none;
+            appearance: none;
+            cursor: pointer;
         }
 
-        .gsteam-members--toolbar p.gs-team-block--des a {
-            margin-left: 4px;
+        .gsteam-members--toolbar select.gsteam-members--toolbar-select:focus {
+            border-color: #5e6be5;
+            box-shadow: 0 0 0 1px #5e6be5;
+            outline: none;
+        }
+
+        .gsteam-members--toolbar-empty {
+            color: #50575e;
+        }
+
+        .gsteam-members--toolbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-left: auto;
+        }
+
+        .gsteam-members--toolbar a.gsteam-members--toolbar-btn {
+            display: inline-flex;
+            align-items: center;
+            height: 32px;
+            padding: 0 12px;
+            background: #fff;
+            border: 1px solid #c9cdd9;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #1d2327;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .gsteam-members--toolbar a.gsteam-members--toolbar-btn:hover,
+        .gsteam-members--toolbar a.gsteam-members--toolbar-btn:focus {
+            border-color: #5e6be5;
+            color: #5e6be5;
+        }
+
+        .gsteam-members--toolbar a.gsteam-members--toolbar-btn.is-primary {
+            background: #5e6be5;
+            border-color: #5e6be5;
+            color: #fff;
+        }
+
+        .gsteam-members--toolbar a.gsteam-members--toolbar-btn.is-primary:hover,
+        .gsteam-members--toolbar a.gsteam-members--toolbar-btn.is-primary:focus {
+            background: #4b57d1;
+            border-color: #4b57d1;
+            color: #fff;
         }
 
         .gs-team-block--des span {
@@ -147,7 +226,7 @@ class Integration_Gutenberg {
         .gs-team-block--des a {
             margin-left: 4px;
         }
-    
+
         <?php return ob_get_clean();
     
     }

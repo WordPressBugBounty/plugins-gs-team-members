@@ -124,6 +124,12 @@ export default function StylePanels( { attributes, setAttributes } ) {
 					title={ translate( 'gs_tm_ribbon_typography', 'Ribbon Typography' ) }
 					premium={ premium }
 				/>
+				<TypographyField
+					{ ...field }
+					settingKey="gs_tm_readmore_typography"
+					title={ translate( 'gs-tm-readmore-typography', 'Read More Typography' ) }
+					premium={ premium }
+				/>
 
 			</PanelBody>
 

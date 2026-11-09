@@ -17,6 +17,7 @@ class Plugin {
     public $builder;
     public $integrations;
     public $fonts;
+    public $review;
 
     public static function get_instance() {
         
@@ -42,6 +43,7 @@ class Plugin {
         $this->builder           = new Builder();
         $this->integrations      = new Integrations();
         $this->fonts             = new Fonts();
+        $this->review            = new Review();
 
         new Bulk_Importer();
         new Column();
@@ -49,6 +51,8 @@ class Plugin {
         new Dummy_Data();
         new Import_Export();
         new Term_Order();
+        new Shortcode_Usage();
+        new Welcome();
 
         if (gtm_fs()->is_paying_or_trial()) {
             include_once GSTEAM_PLUGIN_DIR . 'includes/widgets.php';

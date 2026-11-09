@@ -39,6 +39,10 @@ class Cpt {
 			'parent_item_colon'  => __( 'Parent Teams:', 'gsteam' ),
 			'not_found'          => __( 'No Teams found.', 'gsteam' ),
 			'not_found_in_trash' => __( 'No Teams found in Trash.', 'gsteam' ),
+			'featured_image'        => __( 'Member Image', 'gsteam' ),
+			'set_featured_image'    => __( 'Set member image', 'gsteam' ),
+			'remove_featured_image' => __( 'Remove member image', 'gsteam' ),
+			'use_featured_image'    => __( 'Use as member image', 'gsteam' ),
 		);
 
 		$gs_teammembers_slug = getoption( 'gs_teammembers_slug', 'team-members' );
@@ -89,6 +93,9 @@ class Cpt {
 
 		if ( plugin()->builder->get_tax_option('enable_group_tax') !== 'on' ) return;
 
+		// Term pages (yoursite.com/<slug>/<term>) exist only when the archive is on.
+		$has_archive = plugin()->builder->get_tax_option('enable_group_tax_archive') === 'on';
+
 		$plural = plugin()->builder->get_tax_option('group_tax_plural_label');
 		$singular = plugin()->builder->get_tax_option('group_tax_label');
 
@@ -117,11 +124,12 @@ class Cpt {
 			'labels'                     => $labels,
 			'hierarchical'               => true,
 			'public'                     => true,
+			'publicly_queryable'         => $has_archive,
 			'show_ui'                    => true,
 			'show_admin_column'          => true,
 			'show_in_nav_menus'          => false,
 			'show_tagcloud'              => false,
-			'rewrite'                    => $rewrite,
+			'rewrite'                    => $has_archive ? $rewrite : false,
 		);
 		register_taxonomy( 'gs_team_group', array( 'gs_team' ), $args );
 
@@ -131,6 +139,9 @@ class Cpt {
 	function tag() {
 
 		if ( plugin()->builder->get_tax_option('enable_tag_tax') !== 'on' ) return;
+
+		// Term pages (yoursite.com/<slug>/<term>) exist only when the archive is on.
+		$has_archive = plugin()->builder->get_tax_option('enable_tag_tax_archive') === 'on';
 
 		$plural = plugin()->builder->get_tax_option('tag_tax_plural_label');
 		$singular = plugin()->builder->get_tax_option('tag_tax_label');
@@ -160,11 +171,12 @@ class Cpt {
 			'labels'                     => $labels,
 			'hierarchical'               => false,
 			'public'                     => true,
+			'publicly_queryable'         => $has_archive,
 			'show_ui'                    => true,
 			'show_admin_column'          => true,
 			'show_in_nav_menus'          => false,
 			'show_tagcloud'              => false,
-			'rewrite'                    => $rewrite,
+			'rewrite'                    => $has_archive ? $rewrite : false,
 		);
 		register_taxonomy( 'gs_team_tag', array( 'gs_team' ), $args );
 
@@ -174,6 +186,9 @@ class Cpt {
 	function language() {
 
 		if ( plugin()->builder->get_tax_option('enable_language_tax') !== 'on' ) return;
+
+		// Term pages (yoursite.com/<slug>/<term>) exist only when the archive is on.
+		$has_archive = plugin()->builder->get_tax_option('enable_language_tax_archive') === 'on';
 
 		$plural = plugin()->builder->get_tax_option('language_tax_plural_label');
 		$singular = plugin()->builder->get_tax_option('language_tax_label');
@@ -203,11 +218,12 @@ class Cpt {
 			'labels'                     => $labels,
 			'hierarchical'               => false,
 			'public'                     => true,
+			'publicly_queryable'         => $has_archive,
 			'show_ui'                    => true,
 			'show_admin_column'          => true,
 			'show_in_nav_menus'          => false,
 			'show_tagcloud'              => false,
-			'rewrite'                    => $rewrite,
+			'rewrite'                    => $has_archive ? $rewrite : false,
 		);
 		register_taxonomy( 'gs_team_language', array( 'gs_team' ), $args );
 
@@ -217,6 +233,9 @@ class Cpt {
 	function location() {
 
 		if ( plugin()->builder->get_tax_option('enable_location_tax') !== 'on' ) return;
+
+		// Term pages (yoursite.com/<slug>/<term>) exist only when the archive is on.
+		$has_archive = plugin()->builder->get_tax_option('enable_location_tax_archive') === 'on';
 
 		$plural = plugin()->builder->get_tax_option('location_tax_plural_label');
 		$singular = plugin()->builder->get_tax_option('location_tax_label');
@@ -246,11 +265,12 @@ class Cpt {
 			'labels'                     => $labels,
 			'hierarchical'               => false,
 			'public'                     => true,
+			'publicly_queryable'         => $has_archive,
 			'show_ui'                    => true,
 			'show_admin_column'          => true,
 			'show_in_nav_menus'          => false,
 			'show_tagcloud'              => false,
-			'rewrite'                    => $rewrite,
+			'rewrite'                    => $has_archive ? $rewrite : false,
 		);
 		register_taxonomy( 'gs_team_location', array( 'gs_team' ), $args );
 
@@ -260,6 +280,9 @@ class Cpt {
 	function gender() {
 
 		if ( plugin()->builder->get_tax_option('enable_gender_tax') !== 'on' ) return;
+
+		// Term pages (yoursite.com/<slug>/<term>) exist only when the archive is on.
+		$has_archive = plugin()->builder->get_tax_option('enable_gender_tax_archive') === 'on';
 
 		$plural = plugin()->builder->get_tax_option('gender_tax_plural_label');
 		$singular = plugin()->builder->get_tax_option('gender_tax_label');
@@ -289,11 +312,12 @@ class Cpt {
 			'labels'                     => $labels,
 			'hierarchical'               => false,
 			'public'                     => true,
+			'publicly_queryable'         => $has_archive,
 			'show_ui'                    => true,
 			'show_admin_column'          => true,
 			'show_in_nav_menus'          => false,
 			'show_tagcloud'              => false,
-			'rewrite'                    => $rewrite,
+			'rewrite'                    => $has_archive ? $rewrite : false,
 		);
 		register_taxonomy( 'gs_team_gender', array( 'gs_team' ), $args );
 
@@ -303,6 +327,9 @@ class Cpt {
 	function specialty() {
 
 		if ( plugin()->builder->get_tax_option('enable_specialty_tax') !== 'on' ) return;
+
+		// Term pages (yoursite.com/<slug>/<term>) exist only when the archive is on.
+		$has_archive = plugin()->builder->get_tax_option('enable_specialty_tax_archive') === 'on';
 
 		$plural = plugin()->builder->get_tax_option('specialty_tax_plural_label');
 		$singular = plugin()->builder->get_tax_option('specialty_tax_label');
@@ -332,11 +359,12 @@ class Cpt {
 			'labels'                     => $labels,
 			'hierarchical'               => false,
 			'public'                     => true,
+			'publicly_queryable'         => $has_archive,
 			'show_ui'                    => true,
 			'show_admin_column'          => true,
 			'show_in_nav_menus'          => false,
 			'show_tagcloud'              => false,
-			'rewrite'                    => $rewrite,
+			'rewrite'                    => $has_archive ? $rewrite : false,
 		);
 		register_taxonomy( 'gs_team_specialty', array( 'gs_team' ), $args );
 
@@ -346,6 +374,9 @@ class Cpt {
 	function extra_one() {
 
 		if ( plugin()->builder->get_tax_option('enable_extra_one_tax') !== 'on' ) return;
+
+		// Term pages (yoursite.com/<slug>/<term>) exist only when the archive is on.
+		$has_archive = plugin()->builder->get_tax_option('enable_extra_one_tax_archive') === 'on';
 
 		$plural = plugin()->builder->get_tax_option('extra_one_tax_plural_label');
 		$singular = plugin()->builder->get_tax_option('extra_one_tax_label');
@@ -375,11 +406,12 @@ class Cpt {
 			'labels'                     => $labels,
 			'hierarchical'               => true,
 			'public'                     => true,
+			'publicly_queryable'         => $has_archive,
 			'show_ui'                    => true,
 			'show_admin_column'          => true,
 			'show_in_nav_menus'          => false,
 			'show_tagcloud'              => false,
-			'rewrite'                    => $rewrite,
+			'rewrite'                    => $has_archive ? $rewrite : false,
 		);
 		register_taxonomy( 'gs_team_extra_one', array( 'gs_team' ), $args );
 
@@ -389,6 +421,9 @@ class Cpt {
 	function extra_two() {
 
 		if ( plugin()->builder->get_tax_option('enable_extra_two_tax') !== 'on' ) return;
+
+		// Term pages (yoursite.com/<slug>/<term>) exist only when the archive is on.
+		$has_archive = plugin()->builder->get_tax_option('enable_extra_two_tax_archive') === 'on';
 
 		$plural = plugin()->builder->get_tax_option('extra_two_tax_plural_label');
 		$singular = plugin()->builder->get_tax_option('extra_two_tax_label');
@@ -418,11 +453,12 @@ class Cpt {
 			'labels'                     => $labels,
 			'hierarchical'               => true,
 			'public'                     => true,
+			'publicly_queryable'         => $has_archive,
 			'show_ui'                    => true,
 			'show_admin_column'          => true,
 			'show_in_nav_menus'          => false,
 			'show_tagcloud'              => false,
-			'rewrite'                    => $rewrite,
+			'rewrite'                    => $has_archive ? $rewrite : false,
 		);
 		register_taxonomy( 'gs_team_extra_two', array( 'gs_team' ), $args );
 
@@ -432,6 +468,9 @@ class Cpt {
 	function extra_three() {
 
 		if ( plugin()->builder->get_tax_option('enable_extra_three_tax') !== 'on' ) return;
+
+		// Term pages (yoursite.com/<slug>/<term>) exist only when the archive is on.
+		$has_archive = plugin()->builder->get_tax_option('enable_extra_three_tax_archive') === 'on';
 
 		$plural = plugin()->builder->get_tax_option('extra_three_tax_plural_label');
 		$singular = plugin()->builder->get_tax_option('extra_three_tax_label');
@@ -461,11 +500,12 @@ class Cpt {
 			'labels'                     => $labels,
 			'hierarchical'               => true,
 			'public'                     => true,
+			'publicly_queryable'         => $has_archive,
 			'show_ui'                    => true,
 			'show_admin_column'          => true,
 			'show_in_nav_menus'          => false,
 			'show_tagcloud'              => false,
-			'rewrite'                    => $rewrite,
+			'rewrite'                    => $has_archive ? $rewrite : false,
 		);
 		register_taxonomy( 'gs_team_extra_three', array( 'gs_team' ), $args );
 
@@ -475,6 +515,9 @@ class Cpt {
 	function extra_four() {
 
 		if ( plugin()->builder->get_tax_option('enable_extra_four_tax') !== 'on' ) return;
+
+		// Term pages (yoursite.com/<slug>/<term>) exist only when the archive is on.
+		$has_archive = plugin()->builder->get_tax_option('enable_extra_four_tax_archive') === 'on';
 
 		$plural = plugin()->builder->get_tax_option('extra_four_tax_plural_label');
 		$singular = plugin()->builder->get_tax_option('extra_four_tax_label');
@@ -504,11 +547,12 @@ class Cpt {
 			'labels'                     => $labels,
 			'hierarchical'               => true,
 			'public'                     => true,
+			'publicly_queryable'         => $has_archive,
 			'show_ui'                    => true,
 			'show_admin_column'          => true,
 			'show_in_nav_menus'          => false,
 			'show_tagcloud'              => false,
-			'rewrite'                    => $rewrite,
+			'rewrite'                    => $has_archive ? $rewrite : false,
 		);
 		register_taxonomy( 'gs_team_extra_four', array( 'gs_team' ), $args );
 
@@ -518,6 +562,9 @@ class Cpt {
 	function extra_five() {
 
 		if ( plugin()->builder->get_tax_option('enable_extra_five_tax') !== 'on' ) return;
+
+		// Term pages (yoursite.com/<slug>/<term>) exist only when the archive is on.
+		$has_archive = plugin()->builder->get_tax_option('enable_extra_five_tax_archive') === 'on';
 
 		$plural = plugin()->builder->get_tax_option('extra_five_tax_plural_label');
 		$singular = plugin()->builder->get_tax_option('extra_five_tax_label');
@@ -547,11 +594,12 @@ class Cpt {
 			'labels'                     => $labels,
 			'hierarchical'               => true,
 			'public'                     => true,
+			'publicly_queryable'         => $has_archive,
 			'show_ui'                    => true,
 			'show_admin_column'          => true,
 			'show_in_nav_menus'          => false,
 			'show_tagcloud'              => false,
-			'rewrite'                    => $rewrite,
+			'rewrite'                    => $has_archive ? $rewrite : false,
 		);
 		register_taxonomy( 'gs_team_extra_five', array( 'gs_team' ), $args );
 

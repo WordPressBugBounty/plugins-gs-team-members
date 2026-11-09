@@ -333,20 +333,25 @@ if ( ! class_exists( 'Dummy_Data' ) ) {
 
         public function get_taxonomy_ids_by_slugs( $taxonomy_group, $taxonomy_slugs = [] ) {
 
-            $_terms = $this->get_dummy_terms();
-
-            if ( empty($_terms) ) return [];
-            
-            $_terms = wp_filter_object_list( $_terms, [ 'taxonomy' => $taxonomy_group ] );
+            $_terms = wp_filter_object_list( $this->get_dummy_terms(), [ 'taxonomy' => $taxonomy_group ] );
             $_terms = array_values( $_terms );      // reset the keys
-            
-            if ( empty($_terms) ) return [];
-            
+
             $term_ids = [];
-            
+
             foreach ( $taxonomy_slugs as $slug ) {
+
                 $key = array_search( $slug, array_column($_terms, 'slug') );
-                if ( $key !== false ) $term_ids[] = $_terms[$key]['term_id'];
+
+                if ( $key !== false ) {
+                    $term_ids[] = $_terms[$key]['term_id'];
+                    continue;
+                }
+
+                // A term loses its demo flag once a member using it is edited, so the
+                // remover keeps it and the importer can't recreate it. Reuse it by slug.
+                $term = get_term_by( 'slug', $slug, $taxonomy_group );
+                if ( $term ) $term_ids[] = $term->term_id;
+
             }
 
             return $term_ids;
@@ -359,12 +364,18 @@ if ( ! class_exists( 'Dummy_Data' ) ) {
             
             if ( empty($attachments) ) return '';
             
-            $attachments = wp_filter_object_list( $attachments, [ 'post_name' => $filename ] );
-            if ( empty($attachments) ) return '';
-            
-            $attachments = array_values( $attachments );
-            
-            return $attachments[0]->ID;
+            // WordPress adds -1, -2 ... when an older copy of the file is still in uploads.
+            $pattern = '/^' . preg_quote( $filename, '/' ) . '(-\d+)?$/';
+
+            foreach ( $attachments as $attachment ) {
+                if ( $attachment->post_name === $filename ) return $attachment->ID;
+            }
+
+            foreach ( $attachments as $attachment ) {
+                if ( preg_match( $pattern, $attachment->post_name ) ) return $attachment->ID;
+            }
+
+            return '';
 
         }
 
@@ -408,7 +419,7 @@ if ( ! class_exists( 'Dummy_Data' ) ) {
                 'post_date' => '2020-08-10 07:01:44',
                 'tax_input' => $this->get_tax_inputs([
                     "gs_team_group" => ['apps-development', 'graphic-design'],
-                    "gs_team_tag" => ['agency', 'freelancer'],
+                    "gs_team_tag" => ['full-stack', 'agency'],
                     "gs_team_language" => ['english', 'german'],
                     "gs_team_location" => ['london', 'paris', 'sweden'],
                     "gs_team_gender" => ['male'],
@@ -446,7 +457,7 @@ if ( ! class_exists( 'Dummy_Data' ) ) {
                 'post_date' => '2020-08-11 07:01:44',
                 'tax_input' => $this->get_tax_inputs([
                     "gs_team_group" => ['content-creation', 'marketing'],
-                    "gs_team_tag" => ['fashion-design', 'interior-design'],
+                    "gs_team_tag" => ['creative', 'freelancer'],
                     "gs_team_language" => ['french', 'german'],
                     "gs_team_location" => ['london', 'new-zealand', 'usa'],
                     "gs_team_gender" => ['male'],
@@ -484,7 +495,7 @@ if ( ! class_exists( 'Dummy_Data' ) ) {
                 'post_date' => '2020-08-12 07:01:44',
                 'tax_input' => $this->get_tax_inputs([
                     "gs_team_group" => ['apps-development', 'content-creation'],
-                    "gs_team_tag" => ['creative', 'programmer'],
+                    "gs_team_tag" => ['content-creation', 'agency'],
                     "gs_team_language" => ['english', 'german'],
                     "gs_team_location" => ['australia', 'london'],
                     "gs_team_gender" => ['male'],
@@ -522,7 +533,7 @@ if ( ! class_exists( 'Dummy_Data' ) ) {
                 'post_date' => '2020-08-13 07:01:44',
                 'tax_input' => $this->get_tax_inputs([
                     "gs_team_group" => ['apps-development', 'content-creation'],
-                    "gs_team_tag" => ['content-creation', 'iso-developer'],
+                    "gs_team_tag" => ['ui-ux', 'creative'],
                     "gs_team_language" => ['german', 'spanish'],
                     "gs_team_location" => ['australia', 'paris', 'rome'],
                     "gs_team_gender" => ['male'],
@@ -560,7 +571,7 @@ if ( ! class_exists( 'Dummy_Data' ) ) {
                 'post_date' => '2020-08-14 07:01:44',
                 'tax_input' => $this->get_tax_inputs([
                     "gs_team_group" => ['web-development', 'graphic-design'],
-                    "gs_team_tag" => ['back-end', 'full-stack'],
+                    "gs_team_tag" => ['content-creation', 'freelancer'],
                     "gs_team_language" => ['french', 'spanish'],
                     "gs_team_location" => ['paris', 'rome'],
                     "gs_team_gender" => ['male'],
@@ -598,7 +609,7 @@ if ( ! class_exists( 'Dummy_Data' ) ) {
                 'post_date' => '2020-08-15 07:01:44',
                 'tax_input' => $this->get_tax_inputs([
                     "gs_team_group" => ['apps-development', 'marketing'],
-                    "gs_team_tag" => ['graphic-design', 'ui-ux'],
+                    "gs_team_tag" => ['full-stack', 'ui-ux'],
                     "gs_team_language" => ['english', 'german'],
                     "gs_team_location" => ['germany', 'london', 'new-zealand'],
                     "gs_team_gender" => ['male'],
@@ -807,11 +818,6 @@ if ( ! class_exists( 'Dummy_Data' ) ) {
                     "group" => "gs_team_specialty",
                 ],
                 [
-                    "name" => "Graphic Design",
-                    "slug" => "graphic-design",
-                    "group" => "gs_team_tag",
-                ],
-                [
                     "name" => "Agency",
                     "slug" => "agency",
                     "group" => "gs_team_tag",
@@ -832,11 +838,6 @@ if ( ! class_exists( 'Dummy_Data' ) ) {
                     "group" => "gs_team_specialty",
                 ],
                 [
-                    "name" => "Interior Design",
-                    "slug" => "interior-design",
-                    "group" => "gs_team_tag",
-                ],
-                [
                     "name" => "Male",
                     "slug" => "male",
                     "group" => "gs_team_gender",
@@ -855,11 +856,6 @@ if ( ! class_exists( 'Dummy_Data' ) ) {
                     "name" => "Web Development",
                     "slug" => "web-development",
                     "group" => "gs_team_specialty",
-                ],
-                [
-                    "name" => "Fashion Design",
-                    "slug" => "fashion-design",
-                    "group" => "gs_team_tag",
                 ],
                 [
                     "name" => "Female",
@@ -907,11 +903,6 @@ if ( ! class_exists( 'Dummy_Data' ) ) {
                     "group" => "gs_team_specialty",
                 ],
                 [
-                    "name" => "ISO Developer",
-                    "slug" => "iso-developer",
-                    "group" => "gs_team_tag",
-                ],
-                [
                     "name" => "Apps Development",
                     "slug" => "apps-development",
                     "group" => "gs_team_group",
@@ -925,16 +916,6 @@ if ( ! class_exists( 'Dummy_Data' ) ) {
                     "name" => "4G Expert",
                     "slug" => "4g-expert",
                     "group" => "gs_team_specialty",
-                ],
-                [
-                    "name" => "Back End",
-                    "slug" => "back-end",
-                    "group" => "gs_team_tag",
-                ],
-                [
-                    "name" => "Programmer",
-                    "slug" => "programmer",
-                    "group" => "gs_team_tag",
                 ],
                 [
                     "name" => "Graphic Design",

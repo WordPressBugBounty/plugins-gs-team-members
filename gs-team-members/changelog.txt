@@ -1,0 +1,646 @@
+﻿= Version 2.5.9 - Dec 30, 2024 =
+* [Fixed]: Demo Data Import Issues.
+* [Fixed]: Bulk Import Taxonomy Issue.
+* [Fixed]: Import Export Issues.
+
+= Version 2.5.8 - Dec 18, 2024 =
+* [Added]: Ignore Base Permalink Prefix Option.
+* [Updated]: Freemius SDK 2.10.1
+
+= Version 2.5.7 - Dec 17, 2024 =
+* [Fixed]: Exclude Group Issue.
+
+= Version 2.5.6 - Nov 25, 2024 =
+* [Added]: Equal height support for the Horizontal Three Theme.
+* [Fixed]: Excerpt Length Issue.
+* [Fixed]: Import Export Issue.
+
+= Version 2.5.5 - Oct 24, 2024 =
+* [Fixed]: Horizontal Theme Columns Issue with Filter.
+* [Updated]: Freemius SDK 2.9.0
+
+= Version 2.5.4 - Oct 20, 2024 =
+* [Added]: Filter hook for customizing single page styles.
+* [Added]: Lazy loading support for carousel images, optimized for the *Hub WordPress Theme*.
+* [Fixed]: Taxonomies empty labels issue.
+
+= Version 2.5.3 - Sep 30, 2024 =
+* [Added]: Permissions for the **Editor role** to access Sorting and Shortcode-related menus.
+
+= Version 2.5.2 - Sep 19, 2024 =
+* [Added]: 2 Meta Fields for **CC** and **BCC** Emails.
+* [Added]: Support for CC and BCC Emails in Single Page, Popup, Drawer, and Panel views.
+* [Fixed]: Image display issue when image linking is enabled.
+
+= Version 2.5.1 - Sep 05, 2024 =
+* [Fixed]: Filter Issue.
+
+= Version 2.5.0 - Sep 05, 2024 =
+* [Added]: 5 additional taxonomies.
+* [Added]: Filter hook for term queries.
+* [Added]: Multilingual support for taxonomy labels.
+* [Added]: Extra taxonomies in detail view sections.
+* [Added]: **Taxonomies** & **Preferences** menu.
+* [Improved]: Sorting options for **members**, **groups**, and **filter fields** on the **Sort Order** page.
+
+= Version 2.4.1 - July 29, 2024 =
+* [Added]: New Meta Field: Custom Page Link.
+* [Added]: New Tab Open For External URL.
+* [Added]: Archive Page Title Change Option. Applicable for Breadcrumbs.
+* [Added]: Image Linking Option at Theme Grid 6 & other Grid Templates.
+* [Updated]: Doc link & texts at Sorting area.
+
+= Version 2.4.0 - July 16, 2024 =
+* [Added]: Import/Export Functionality.
+* [Added]: Translation/Text Change Option for **Follow Me On** & **Skills**.
+* [Fixed]: Dropdown Selection Issue When Option Is Not Found.
+* [Fixed]: Display Issue With *Carousel* and *Filters* Settings in *Grid Style Six* Theme.
+* [Fixed]: Term Order.
+* [Fixed]: Wrong Class Names.
+* [Fixed]: *Next* and *Prev* Texts at the *Preference*.
+* [Fixed]: Menu Items Separation Border.
+* [Updated]: UX for the Sorting Page.
+* [Updated]: Shortcodes JSON file.
+
+= Version 2.3.9 [13th Jul 24] =
+* [Added]: Prefix to Taxonomies.
+* [Fixed]: Popup Navigation Icons.
+* [Updated]: Templates and Files with Taxonomies Prefix.
+* [Updated]: Arrange Taxonomy Columns.
+* [Removed]: Name Link From Drawer Title.
+
+= Version 2.3.8 [4th Jul 24] =
+* [Added]: Auto Import on Plugin Activation.
+* [Fixed]: Filter Theme Conflict with Specialty & Gender Attributes.
+* [Updated]: Plugin Icon.
+* [Updated]: Social Icons Upgrader.
+* [Updated]: Demo Data.
+
+= Version 2.3.7 [1st Jul 24] =
+* [Fixed]: Unicode Character Encoding Format (UTF-8) Issue.
+* [Fixed]: PHP Fatal Error (2.3.6).
+* [Updated]: Hide Empty Filters.
+
+= Version 2.3.6 [25th Jun 24] =
+* [Updated]: Fontawesome 5 for Social & Brand Icons.
+* [Fixed]: X/Twitter Icon Color Issue.
+* [Fixed]: Capitalize the Icon Names.
+
+= Version 2.3.5 [6th Jun 24] =
+* [Added]: Image Filter Effects for Both Normal And Hover States.
+
+= Version 2.3.4 [12th May 24] =
+* [Added]: Auto Scrolling Support on the Popup.
+* [Added]: FixHight Support for the Circle Three Theme.
+* [Fixed]: Gutenberg Block Disappears Issue when No Shortcode is Available.
+* [Fixed]: Demo Import Notice Issue.
+* [Fixed]: Admin Notice Appears Issue.
+
+= Version 2.3.3 [16th Apr 24] =
+* [Added]: Custom Name Support for Member_Name Function.
+* [Added]: Bulk Import Support for Tags, Company Website, Zip Code fields.
+* [Updated]: Freemius Pro Condition.
+
+= Version 2.3.2 [1st Apr 24] =
+* Hot Fixes.
+
+= Version 2.3.1 [31st Mar 24] =
+* [Added]: Grid 6 Teamplate.
+
+= Version 2.3.0 [18th Mar 24] =
+* [Added]: Field to input Custom Archive Page link at Preference.
+* [Added]: Tags Taxonomy.
+* [Added]: Search by Tags on the Filter Theme.
+* [Added]: On/Off Control for **Search by Tags**.
+* [Added]: Translation/Text Change Option for **Search by Tags**.
+
+= Version 2.2.9 [13th Mar 24] =
+* [Added]: Company Website Meta Field.
+* [Fixed]: Blade Theme Magnific Popup Disappear Issue.
+
+= Version 2.2.8 [20th Feb 24] =
+* [Added]: Search by Company on the Filter Theme.
+* [Added]: Translation/Text Change Option for **Search by Company** & **Zip Code**
+* [Added]: Image Linking Option at Theme Grid 3.
+
+= Version 2.2.7 [28th Jan 24] =
+* [Added]: Filter Hook for Terms.
+* [Fixed]: Jetpack Feature Image Hidden Issue.
+* [Updated]: Freemius SDK 2.6.2
+
+= Version 2.2.6 [13th Jan 24] =
+* [Added]: Excerpt Support.
+
+= Version 2.2.5 [6th Dec 23] =
+* [Added]: TagDiv Builder (Newspaper Theme) Support.
+* [Fixed]: Free & Pro Conflict.
+* [Fixed]: Shortcode ID Issue.
+* [Fixed]: Router Link.
+* [Updated]: Builder PHP file.
+* [Updated]: Freemius SDK 2.6.1
+* [Updated]: JS Compression Disabled.
+
+= Version 2.2.4 [22nd Nov 23] =
+* [Fixed]: Oxygen Builder CSS Issue.
+* [Fixed]: Preferance CSS Loading Issue On Editor.
+* [Fixed]: Archive Page Posts Order Conflict.
+* [Fixed]: get_team_terms Static Method Called non-Statically.
+* [Fixed]: Dropdown Selection Problem at Filter Style 1 & 15.
+* [Fixed]: Popup Name Link Issue.
+* [Fixed]: Prev Next Pagination Links.
+* [Fixed]: Shortcode Security Issue.
+* [Fixed]: Panel 6 Overlap On Firefox.
+* [Fixed]: Ribbon Issue on Popup Style 4.
+* [Fixed]: Popup Next Prev Issue When Multiple Popup Is Used In Same Page.
+* [Fixed]: Oxygen Icon.
+* [Fixed]: get_shortcode_by_id.
+* [Updated]: Team Asset Generator.
+* [Updated]: bootstrap-grid.min.css.
+* [Updated]: Freemius SDK 2.6.0
+* [Updated]: dummy-data.php.
+* [Removed]: Empty SCSS.
+
+= Version 2.2.3 [21st Oct 23] =
+* [Added]: Beaver Builder Integration.
+* [Added]: Oxygen Builder Integration.
+* [Added]: Namespaces to the Templates.
+* [Added]: Disable Google Fonts Feature.
+* [Added]: Carousel Next, Prev Translation support.
+* [Added]: Toggle Show/Hide Ribbon Control.
+* [Fixed]: Tab Link Issue.
+* [Fixed]: Name Conflict.
+* [Fixed]: Caching Issue on Some Cases.
+* [Fixed]: Social Icons SVG Issue.
+* [Fixed]: load_acf_fields Function.
+* [Fixed]: word-break Issue.
+* [Fixed]: Custom CSS on Force Load.
+* [Fixed]: Hide Empty ACF Fields.
+* [Fixed]: Single Page Next Prev Button.
+* [Fixed]: Ribbon Long Text Issue.
+* [Fixed]: Team Single Page Design Issue.
+* [Fixed]: Assets Generator Restructure.
+* [Fixed]: Admin Notice Issue.
+* [Improved]: Code & Structures.
+* [Updated]: Team POT file.
+
+= Version 2.2.2 [6th Jul 23] =
+* [Updated]: Freemius SDK to the latest version.
+
+= Version 2.2.1 [22nd Jun 23] =
+* [Added]: Icons for Bandcamp, Map Maker & Map Pin.
+
+= Version 2.2.0 [21st Jun 23] =
+* [Added]: Image linking Option at Theme Grid 4.
+* [Updated]: Freemius SDK
+
+= Version 2.1.9 [17th Jun 23] =
+* [Added]: Compatibility with Loco Translate.
+* [Fixed]: Team Shortcode.
+* [Improved]: Caching Mechanism.
+
+= Version 2.1.8 [3rd Jun 23] =
+* [Fixed]: Carousel Nav.
+* [Fixed]: Other Languages support like Japanese, and Chinese in the Bulk Upload Feature.
+
+= Version 2.1.7 [10th May 23] =
+* [Fixed]: Undefined Variable Errors.
+* [Fixed]: Nav Missing Issue on the Grid Slider Theme.
+* [Updated]: Freemius SDK
+
+= Version 2.1.6 [2nd May 23] =
+* [Added]: Linked Image in the Circle theme.
+
+= Version 2.1.5 [30th Apr 23] =
+* [Added]: New Theme named Grid 10.
+* [Added]: New Popup Style.
+
+= Version 2.1.4 [9th Apr 23] =
+* [Updated]: Freemius SDK 2.5.6
+
+= Version 2.1.3 [13th Mar 23] =
+* [Fixed]: Popup Template.
+* [Fixed]: Blank Template Issues at preview.
+
+= Version 2.1.2 [26th Jan 23] =
+* [Fixed]: HTTP Before Emails/Envelop Icon.
+* [Fixed]: Single Loop Item at the Popup Template, which breaks Circle Grid theme.
+
+= Version 2.1.1 [11th Jan 23] =
+* [Added]: Firefox Support For Grid CSS.
+* [Fixed]: Block Names.
+* [Fixed]: Plugins Pro page's slug link.
+* [Fixed]: Drawer Layout Break Issue on Firefox.
+* [Fixed]: OnClick Scrolling Issue Fixed for Old Themes.
+* [Fixed]: Grid Panel Slide JS Error Issue.
+* [Fixed]: Single Page Layout.
+* [Updated]: Grid CSS.
+* [Updated]: Placeholder Image.
+* [Improved]: Old Theme Style improvements.
+
+= Version 2.1.0 [2nd Jan 23] =
+* [Added]: Child Theme Template Overwrite Support.
+* [Updated]: Help, Free & Pro common pages.
+* [Updated]: Template Loader.
+* [Updated]: Blocks Title Display.
+* [Updated]: POT.
+
+= Version 2.0.9 [22nd Dec 22] =
+* [Fixed]: Empty Thumbnail for the Events Plugin Conflict issue.
+* [Fixed]: Shortcode Cache Purge.
+* [Fixed]: Isotope Image Size.
+* [Fixed]: Freemius free/pro Conflict.
+* [Fixed]: wp_cache_delete.
+* [Updated]: FreemiusWordPress.php
+
+= Version 2.0.8 [13th Dec 22] =
+* [Added]: Block Theme for the Single Member.
+* [Added]: Filter Hook In The Options.
+* [Fixed]: Grid 7, 8 Drawer, and Panel Theme Issues.
+* [Fixed]: Gray Theme Height Issue.
+* [Fixed]: Multiple Panel Issue on the Same Page.
+* [Fixed]: Social Icon broken/missing Issues.
+* [Fixed]: Formatting issues on the Single & Popup.
+* [Fixed]: Blockquote.
+* [Fixed]: Single 2 Description Color.
+* [Fixed]: Elementor Shortcode ID Mismatch Issue.
+* [Fixed]: Vcard Colon Issue.
+* [Fixed]: Single Page Broken Issue on Block Theme.
+* [Improved]: The Builders Experience.
+* [Updated]: Freemius SDK.
+* [Updated]: Layout Filter 4.
+
+= Version 2.0.7 [12th Nov 22] =
+* [Added]: Shortcode & HTML Content Support for Popup, Drawer, Panel & Single Template.
+* [Added]: HTML Support for Widgets.
+* [Added]: Ability to Change the Sort of Categories (Filter Theme).
+* [Added]: Ability to Control the Visibility of the Empty Groups.
+* [Fixed]: Description Scroll & Formatting Issues.
+* [Fixed]: Group Sort Pages Dimming Issue.
+* [Improved]: Theme Names & Order.
+
+= Version 2.0.6 [2nd Nov 22] =
+* [Added]: Bootstrap Columns Prefix.
+* [Fixed]: Popup Various issues.
+* [Fixed]: Description Disappear Issue in Popup.
+* [Fixed]: Panel Issues.
+* [Fixed]: Multiple Drawer Conflict Issue.
+* [Improved]: Compatibility with the Uncode & Avada Themes.
+
+= Version 2.0.5 [27th Oct 22] =
+* [Fixed]: gs_tm_theme21 Search Bar Issue.
+* [Fixed]: Bulk Importer Issue.
+
+= Version 2.0.4 [17th Oct 22] =
+* [Added]: Support for the Details Control in List Templates.
+* [Added]: Ability to Link Phone & Email in the Templates.
+* [Fixed]: Social Links Title Conditional Rendering.
+* [Fixed]: Skills Title Conditional Rendering.
+* [Fixed]: Content Width Issue.
+* [Updated]: POT file.
+
+= Version 2.0.3 [13th Oct 22] =
+* Hot Fixes.
+
+= Version 2.0.2 [12th Oct 22] =
+* [Added]: Pro Guard to Filter Popup, Panel & Drawer.
+
+= Version 2.0.1 [12th Oct 22] =
+* [Added]: Template Hooks In The New Themes.
+* [Added]: New Meta Field: Zip Code.
+* [Added]: Ability to Member Searching By Zip Code.
+* [Added]: Ribbon to the Pro Plugin Info.
+* [Added]: Assets Purge on Activation & Version Update.
+* [Fixed]: Panel Theme Display Issue.
+* [Fixed]: Pro Plugins List Page.
+* [Fixed]: Fatal Issue With Default Popup.
+* [Updated]: Freemius SDK to 2.4.5
+
+= Version 2.0.0 [11th Oct 22] =
+* [Added]: Carousel Dots Style.
+* [Added]: Progress Bar.
+* [Added]: Panel Next Prev Functionality.
+* [Fixed]: Popup Styles.
+* [Fixed]: Magnific Popup Arrows.
+* [Fixed]: Skills Layout.
+* [Fixed]: SVG Shape Size Issue.
+* [Fixed]: Shortcode Custom CSS.
+* [Fixed]: Grid Issue with New Themes.
+* [Fixed]: Next Prev Buttons in Single Pages.
+* [Fixed]: Bulk Import Issue.
+* [Fixed]: Responsive Design Issues.
+* [Fixed]: Single & Archive Pages Icon Issue.
+* [Fixed]: Popup Responsive.
+* [Fixed]: Drawer Theme Issues.
+* [Fixed]: Color Fields Default and Reset Values.
+* [Fixed]: Layout Breaking Issue for HTML Tags/Content.
+* [Fixed]: Elementor Editor Disappear Issue.
+* [Fixed]: Compatibility Issue with Old Shortcodes.
+* [Updated]: Asset Generator File.
+* [Updated]: POT file.
+* [Updated]: Security Issues.
+* [Updated]: Skills Layout.
+* [Improved]: Style Controls.
+* [Improved]: Filter Layouts & Filter Bar Styles.
+* [Improved]: Compatibility with the Latest Elementor Builder.
+* [Improved]: Bulk Importer Error Message.
+* [Removed]: Row Actions.
+* [Removed]: Default Styles From Shortcode.
+* [Removed]: Duplicate Query.
+
+= Version 1.11.1 [8th May 22] =
+* [Added]: Location, Specialty, Language and Gender-wise Query Options.
+* [Removed]: Empty Designations from the Query (Filter Theme).
+
+= Version 1.11.0 [12th Mar 22] =
+* [Updated]: Freemius SDK.
+* [Improved]: Compatibility with ACF.
+* [Improved]: Enabled ACF native filters for fields rendering.
+
+= Version 1.10.18 [22nd September 21] =
+* [Fixed]: Freemius Script Dependency.
+* [Updated]: gsteam.pot file.
+
+= Version 1.10.17 [15th September 21] =
+* [Added]: Ribbon support at Filter Grid to Single Theme.
+* [Fixed]: Select Field Syncing Issue.
+* [Fixed]: Select Field Two way Binding for Group issue.
+* [Fixed]: The warning - Cannot Modify Header information.
+* [Fixed]: List Template Container Issue.
+* [Fixed]: 2 Columns Issue at Mobile.
+* [Fixed]: Select Field Dropdown Issue on Firefox.
+* [Fixed]: Popup 2 Columns Issue on Firefox.
+
+= Version 1.10.16 [22nd August 21] =
+* [Added]: Exclude Jetpack Lazy Load Option.
+* [Added]: Upgrader for 1.10.16 version / Exclude category issue.
+* [Fixed]: Select Fields bug.
+* [Fixed]: Few layouts and spacing issues.
+* [Fixed]: vCard Theme's image link.
+* [Removed]: Extra space between label & : (colon)
+* [Improved]: Hide ACF fields when no value present.
+* [Improved]: Shortcode Builder / Editor Preview.
+* [Improved]: Filter Layouts / Selected Categories.
+* [Updated]: Demo data updated
+
+= Version 1.10.15 [14th August 21] =
+* [Added]: Bulk Importer from CSV.
+* [Added]: Advanced Custom Fields (ACF) Support.
+* [Added]: New theme - Table Filter: Dense.
+* [Added]: Added Scroll Animation control in Editor
+* [Added]: Default Thumbnail Size.
+* [Fixed]: Excluding Category issue.
+* [Fixed]: Including / Excluding issue.
+* [Fixed]: Child Category Filter option at Filter2 Theme.
+* [Fixed]: 2 columns issue on mobile at Gray theme.
+* [Fixed]: Avada Theme issue.
+* [Updated]: Select Component.
+* [Removed]: Scroll Animation from Gutenberg Editor.
+* [Improved]: get_team_groups function.
+* [Improved]: Fetching Shortcode Attributes from one single Function.
+
+= Version 1.10.14 [3rd June 21] =
+* [Added]: Enable / Disable Child Category Filter Option.
+* [Added]: Group Filter Ability.
+* [Added]: Other Plugin's Shortcode Capability in Popup.
+* [Added]: Support & Compatibility Issue with Many addon like “Ultimate Addons for Gutenberg” plugin.
+* [Fixed]: Sort (Custom Order) conflict with other plugins.
+* [Fixed]: Many Fixes for Divi Builder CSS.
+* [Fixed]: PHP Error: in_array() expects parameter 2 to be array, null given.
+* [Fixed]: "Linked Type" Popup Issue in Free Mode.
+* [Fixed]: Texts Overlap Issue in Gutenberg Editor.
+* [Fixed]: Grid Layout Broken issue on Firefox.
+* [Fixed]: Isotope Console Errors.
+
+= Version 1.10.12 [29th April 21] =
+* [Fixed]: Terms Order conflict with other plugins.
+
+= Version 1.10.11 [10th March 21] =
+* [Updated]: Freemius Config.
+* [Updated]: Mix file.
+* [Removed]: jQuery.noConflict()
+
+= Version 1.10.10 [9th March 21] =
+* [Updated]: Freemius SDK.
+* [Updated]: POT file.
+* [Updated]: Freemius logics.
+* [Added]: Enable / disable Multilingual mode to translate strings.
+
+= Version 1.10.9 [7th March 21] =
+* [Fixed]: Hot fix for database table issue.
+* [Improved]: Compatibility with Multilingual.
+
+= Version 1.10.8 [7th March 21] =
+* [Added]: New Columns support like - Single, 5 & 6 Columns.
+* [Added]: Responsive column customization in all possible templates.
+* [Added]: RTL Support.
+* [Fixed]: Popup Member Name color override issue.
+* [Fixed]: Many templates bugs.
+* [Improved]: Responsive Layouts.
+* [Improved]: Slider Responsive Breakpoints.
+* [Updated]: Scripts for jQuery 3.
+* [Updated]: Pagination style.
+* [Updated]: Popup controls logics.
+* [Optimized]: CSS & JS.
+
+= Version 1.10.7 [17th February 21] =
+* [Fixed]: Repeated Designation Issue.
+* [Added]: New Theme – Group Filter.
+* [Added]: Conditional Fields for New Layout.
+* [Updated]: Webpack Packages.
+* [Added]: Group Terms Sorting Feature.
+* [Added]: Set First Item as Default Filter.
+* [Removed]: Excluded Group from Filter Templates.
+* [Added]: Control to enable / disable "All" filter in the Filter Templates.
+* [Added]: Capability of changing "All" text.
+* [Fixed]: Child Theme Template Overwrite Issue.
+* [Fixed]: Terms Invalid forEach Error.
+* [Fixed]: Display Empty Groups in the Query groups.
+* [Fixed]: Term Sorting Database Error.
+* [Fixed]: Popup role color override issue when widget role color edited.
+* [Fixed]: Multiple Themes compability.
+* [Added]: Display only current items in popup instead of all items in filter layouts.
+
+= Version 1.10.6 [29th November 20] =
+* [Added]: Reset Filters Button. Enable Reset all filters button in filter themes, Default is Off.
+* [Fixed]: Image unbalanced sizes.
+
+= Version 1.10.5 [22nd November 20] =
+* [Updated]: Freemius SDK.
+* [Added]: Multi-select dropdown. Applicable for Filter Theme.
+* [Added]: Enable / disable multi selection on the filters, Default is Off.
+* [Added]: Enable / disable multi selected values in ellipsis mode, Default is Off.
+* [Added]: Exclude Group feature.
+* [Fixed]: ERROR notification at the dashboard.
+* [Fixed]: Free trial menu issue.
+* [Fixed]: Single page template shortcode rendering.
+* [Fixed]: Empty search_filter html when no filter enabled.
+* [Fixed]: Image size transition issue.
+* [Fixed]: Image height issue.
+
+= Version 1.10.4 [9th November 20] =
+* [Added]: Search & Taxonomy fileds switch on / off to show or hide. Applicable for Filter Theme.
+* [Added]: Member Name Link / unlink option. Applicable for Filter Theme.
+* [Added]: Filter Fields Column option. 2 or 3 columns. Applicable for Filter Theme.
+* [Improved]: All fields (Name & Taxonomies) in SEARCH.
+
+= Version 1.10.3 [3rd November 20] =
+* [Added]: Animation to Magnific Popup.
+* [Added]: More styling controls.
+* [Added]: New Theme - vCard.
+* [Added]: New Meta field to add link. Applicable for vCard Theme.
+* [Added]: New Input field at Preferences to replace vCard Text.
+* [Added]: All fields (Name & Taxonomies) in SEARCH. Applicable for Filter Theme.
+* [Added]: SEARCH switch on / off. Default off. Applicable for Filter Theme.
+* [Fixed]: Popup Z-Index issue in Divi Builder.
+* [Fixed]: Wrong translation strings.
+* [Fixed]: Custom style issue with Divi Builder.
+* [Fixed]: Elementor Table issue on gs_tm_theme21 Theme.
+* [Improved]: Compatibility with more themes.
+
+= Version 1.10.2 [8th September 20] =
+* [Updated]: Template & notification for free users.
+
+= Version 1.10.1 [6th September 20] =
+* [Updated]: Rewritten the plugin.
+* [Added]: Import / delete dummy data.
+* [Added]: Edit, Clone / Duplicate, Delete Shortcode.
+* [Added]: Override Templates.
+* [Added]: URL flush. After install the plugin / updating slug, Single Member may NOT found with 404 error. Now it'll flush the URL.
+* [Added]: Performance Improvements.
+* [Added]: Page Builder Support for Gutenberg, Elementor, WPBakery, and Divi Builders.
+* [Added]: Translations done for static strings.
+* [Added]: Old Shortcode support.
+* [Added]: Ribbon at single template.
+* [Added]: Multiple Popup, Slider & Filter support.
+* [Added]: New Input fields to replace preferred texts for 'More' & 'Read On' text.
+* [Updated]: Cleanup & Optimize assets.
+* [Updated]: Organize files in the folder.
+* [Updated]: Template Names.
+* [Fixed]: jQuery sort error in console.
+* [Fixed]: Admin old CSS & JS files loading in every page.
+* [Fixed]: Security lacking for custom sort AJAX action.
+* [Fixed]: PHP 5.5 issue with data importing.
+* [Fixed]: Archive and single template loader issue.
+* [Fixed]: Multiple Isotope issue in JS.
+
+= Version 1.9.14 [28th April 20] =
+* [Added]: "Search by name" filter on theme Drawer (theme13, drawer2)  & Panel Slide (theme19).
+* [Updated]: Sort Order including Group Taxonomy name.
+
+= Version 1.9.13 [13th April 20] =
+* [Fixed]: Phone format on Table Filter.
+* [Updated]: Unlocked Style Settings Tab for lite version.
+
+= Version 1.9.12 [9th April 20] =
+* [Added]: New Theme: Filter Grid to Single (gs_tm_theme22).
+* [Added]: New Theme: Flip (gs_tm_theme23).
+* [Fixed]: Meta fields Markup and Style.
+
+= Version 1.9.11 [4th April 20] =
+* [Added]: Bootstrap table JS.
+* [Added]: CSS for FA icons.
+* [Added]: Latest WP version Compatibility.
+
+= Version 1.9.10 [1st April 20] =
+* [Added]: Localization / Language Settings in Option.
+* [Added]: New theme - Table & Filter.
+
+= Version 1.9.9 [24th Mar 20] =
+* [Added]: Upgrade Bootstrap 3 to 4.
+* [Added]: 4 Taxonomy Location / City, Gender, Language, Specialty
+* [Added]: 5 Meta Fields Company, Land Phone, Cell Phone, Email & Address
+
+*Note: Output added at THEME 8: POPUP, THEME 09: FILTER, THEME 12: Selected Categories FILTER, THEME 19: PANEL SLIDE
+
+= Version 1.9.8 [23rd Feb 20] =
+* [Added]: Option for Popup Column.
+* [Added]: Shortcode attribute for Popup Column.
+* [Added]: Popup Column added on Popup 1, Filter 1, and Filter 2 theme.
+
+= Version 1.9.7 [16th Feb 20] =
+* [Fixed]: Conflict with Elementor Pro.
+
+= Version 1.9.6 [9th Feb 20] =
+* [Fixed]: Meta Field error issues.
+
+= Version 1.9.5 [23rd Oct 19] =
+* [Fixed]: Domain name changed & fixed all URLs.
+* [Fixed]: Admin CSS for Options & Help page.
+* [Fixed]: Default value at theme option. Changed from theme1 to gs_tm_theme1. Thanks a ton to **Gabriele Serra** for the concern regarding bug:)
+* [Added]: New Contributors.
+* [Fixed]: Modified markup to fix broken layout ( @ theme8, theme9 & theme12 ) Changed P to Div.
+
+= version 1.9.4 =
+* [Added]: Freemius Affiliate Option Added.
+
+= version 1.9.3 =
+* [Added]: Updated Freemius SDK 2.3.0
+* [Fixed]: Theme Div Issue 
+	* Theme Grid 1
+	* Circle 1 (Hover),
+	* Horizontal 1 (Square Right Info),
+	* Horizontal 2 (Square Left Info),
+	* Horizontal 3 (Circle Right Info),
+	* Horizontal 4 (Circle Left Info),
+	* Filter 1 (Hover & Pop),
+	* Filter 2 (Selected Cats) - Pro,
+	* Grid 3 (Static),
+	* Grid 2 (Tooltip) - Pro,
+	* Slider 1 (Hover),
+	* Gray 1 (Square)
+* [Fixed]: Fix conflict with Avada Theme.
+* [Added]: Elementor Support.
+
+= version 1.9.2 =
+* [Fixed]: Security fix.
+
+= version 1.9.1 =
+* [Fixed]: Free trial issue.
+* [Added]: Free trial menu
+
+= version 1.9 =
+* [Added]: 4 themes at free version ( Horizontal 1 to 4 ). Now 6 themes are available in the Lite version.
+* [Added]: Group at the free version.
+* [Added]: 14 days free trial of the PRO version.
+* [Added]: CSS for Divi theme border issue.
+* [Added]: wpautop function for formatting @ theme8, theme9 & theme12
+* [Fixed]: Popup conflict with Divi theme ( fixed @ theme8, theme9 & theme12 ).
+* [Removed]: cbp-so-section class & ID from Filter theme ( theme9 & theme12 ).
+
+= version 1.8 =
+* [Added]: Freemius.
+
+= version 1.7 =
+* [Added]: Help tab added with Video.
+* [Added]: Minor CSS.
+
+= version 1.6 =
+* [Fixed]: Name & Designation style. @mohsinworld now you can change to five-star :) For your info, also added the Email option.
+
+= version 1.5 =
+* [Added]: Repeatable Social Media meta box
+* [Added]: Thumbnail image size note added at admin
+* [Added]: Version option to select old/new versions for repeatable social links. Default - Old Version
+* [Removed]: RangeSlider JS & CSS file from admin
+* [Removed]: Editor Height for Post Type
+
+= version 1.4 =
+* Added Box sizing to Bootstrap columns
+* Added Box sizing to .gs_tm_theme1 .single-mem-desc-social, .gs_tm_theme2 .single-mem-desc-social
+* Added Line Height for Theme 1 & 2
+* Modified Column structure from col-xs-6 to col-xs-12 for Theme 1 & 2
+* Fixed Vertically & Horizontally centered Social icons
+
+= version 1.3 =
+* Removed wildcard (*) css from custom Bootstrap.
+* Added margin
+
+= version 1.0.2 =
+* Fixed padding issue for Bootstrap-based theme.
+
+= version 1.0.1 =
+* Added Jquery-ui & set dependency.
+* Added Metabox screen & priority.
+
+= version 1.0 =
+* Initial release

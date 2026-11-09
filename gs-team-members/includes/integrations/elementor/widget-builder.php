@@ -355,11 +355,14 @@ class Elementor_Widget_Builder extends Widget_Base {
 		$this->add_on_off_control( 'gs_member_filter_by_language', 'filter-by-language', [ 'conditions' => $filter_by_conditions, 'description' => $this->t( 'filter-by-language--des' ) ] );
 		$this->add_on_off_control( 'gs_member_filter_by_gender', 'filter-by-gender', [ 'conditions' => $filter_by_conditions, 'description' => $this->t( 'filter-by-gender--des' ) ] );
 		$this->add_on_off_control( 'gs_member_filter_by_speciality', 'filter-by-speciality', [ 'conditions' => $filter_by_conditions, 'description' => $this->t( 'filter-by-speciality--des' ) ] );
-		$this->add_on_off_control( 'gs_member_filter_by_extra_one', 'filter-by-extra-one', [ 'conditions' => $filter_by_conditions, 'description' => $this->t( 'filter-by-extra-one--des' ) ] );
-		$this->add_on_off_control( 'gs_member_filter_by_extra_two', 'filter-by-extra-two', [ 'conditions' => $filter_by_conditions, 'description' => $this->t( 'filter-by-extra-two--des' ) ] );
-		$this->add_on_off_control( 'gs_member_filter_by_extra_three', 'filter-by-extra-three', [ 'conditions' => $filter_by_conditions, 'description' => $this->t( 'filter-by-extra-three--des' ) ] );
-		$this->add_on_off_control( 'gs_member_filter_by_extra_four', 'filter-by-extra-four', [ 'conditions' => $filter_by_conditions, 'description' => $this->t( 'filter-by-extra-four--des' ) ] );
-		$this->add_on_off_control( 'gs_member_filter_by_extra_five', 'filter-by-extra-five', [ 'conditions' => $filter_by_conditions, 'description' => $this->t( 'filter-by-extra-five--des' ) ] );
+		// Extra filters only make sense when that extra taxonomy is turned on (Pro).
+		if ( gtm_fs()->is_paying_or_trial() ) {
+			foreach ( [ 'one', 'two', 'three', 'four', 'five' ] as $number ) {
+				if ( plugin()->builder->get_tax_option( 'enable_extra_' . $number . '_tax' ) !== 'on' ) continue;
+
+				$this->add_on_off_control( 'gs_member_filter_by_extra_' . $number, 'filter-by-extra-' . $number, [ 'conditions' => $filter_by_conditions, 'description' => $this->t( 'filter-by-extra-' . $number . '--des' ) ] );
+			}
+		}
 
 		$this->add_on_off_control( 'gs_member_enable_clear_filters', 'enable-clear-filters', [ 'conditions' => $filter_by_conditions ] );
 		$this->add_on_off_control( 'gs_member_enable_multi_select', 'enable-multi-select', [ 'conditions' => $filter_by_conditions ] );
@@ -491,10 +494,6 @@ class Elementor_Widget_Builder extends Widget_Base {
 						'title' => __( 'Left', 'gsteam' ),
 						'icon'  => 'eicon-h-align-left',
 					],
-					'center' => [
-						'title' => __( 'Center', 'gsteam' ),
-						'icon'  => 'eicon-h-align-center',
-					],
 					'right'  => [
 						'title' => __( 'Right', 'gsteam' ),
 						'icon'  => 'eicon-h-align-right',
@@ -560,19 +559,49 @@ class Elementor_Widget_Builder extends Widget_Base {
 		$this->add_select_control( 'taxonomy_order', 'taxonomy-order', $options['order'] );
 		$this->add_on_off_control( 'taxonomy_hide_empty', 'taxonomy_hide_empty' );
 
-		$this->add_select2_multiple_control( 'group', 'group', $options['group'], [
-			'description' => $this->t( 'select-specific-team-group-to' ),
-		] );
-		$this->add_select2_multiple_control( 'exclude_group', 'exclude_group', $options['exclude_group'] );
-		$this->add_select2_multiple_control( 'language', 'language', $options['language'] );
-		$this->add_select2_multiple_control( 'location', 'location', $options['location'] );
-		$this->add_select2_multiple_control( 'specialty', 'specialty', $options['specialty'] );
-		$this->add_select2_multiple_control( 'gender', 'gender', $options['gender'] );
-		$this->add_select2_multiple_control( 'include_extra_one', 'include_extra_one', $options['extra_one'] );
-		$this->add_select2_multiple_control( 'include_extra_two', 'include_extra_two', $options['extra_two'] );
-		$this->add_select2_multiple_control( 'include_extra_three', 'include_extra_three', $options['extra_three'] );
-		$this->add_select2_multiple_control( 'include_extra_four', 'include_extra_four', $options['extra_four'] );
-		$this->add_select2_multiple_control( 'include_extra_five', 'include_extra_five', $options['extra_five'] );
+		// Include / Exclude tabs, like the shortcode builder's Query tab.
+		$builder        = plugin()->builder;
+		$is_pro         = gtm_fs()->is_paying_or_trial();
+		$free_taxonomies = [ 'gs_team_group', 'gs_team_tag' ];
+		$query_terms    = [];
+
+		foreach ( \GSTEAM\Shortcode::taxonomy_query_keys() as $taxonomy => $keys ) {
+
+			$slug = str_replace( 'gs_team_', '', $taxonomy );
+
+			if ( ! $is_pro && ! in_array( $taxonomy, $free_taxonomies, true ) ) continue;
+			if ( $builder->get_tax_option( 'enable_' . $slug . '_tax' ) !== 'on' ) continue;
+
+			$options_key = in_array( $slug, [ 'extra_one', 'extra_two', 'extra_three', 'extra_four', 'extra_five' ], true ) ? $slug : $keys['include'];
+
+			$query_terms[] = [
+				'keys'    => $keys,
+				'label'   => $builder->get_tax_option( $slug . '_tax_label' ),
+				'plural'  => strtolower( $builder->get_tax_option( $slug . '_tax_plural_label' ) ),
+				'options' => isset( $options[ $options_key ] ) ? $options[ $options_key ] : [],
+			];
+		}
+
+		if ( ! empty( $query_terms ) ) {
+
+			$this->start_controls_tabs( 'gs_team_query_terms_tabs' );
+
+			foreach ( [ 'include', 'exclude' ] as $mode ) {
+
+				$this->start_controls_tab( 'gs_team_query_' . $mode . '_tab', [ 'label' => $this->t( 'query-' . $mode ) ] );
+
+				foreach ( $query_terms as $term ) {
+					$this->add_select2_multiple_control( $term['keys'][ $mode ], $term['keys'][ $mode ], $term['options'], [
+						'label'       => $term['label'],
+						'description' => str_replace( '%s', $term['plural'], $this->t( 'query-' . $mode . '--note' ) ),
+					] );
+				}
+
+				$this->end_controls_tab();
+			}
+
+			$this->end_controls_tabs();
+		}
 
 		$this->end_controls_section();
 
@@ -777,6 +806,9 @@ class Elementor_Widget_Builder extends Widget_Base {
 			$this->register_typography_style_section( 'gs_tm_details_typography', 'gs-tm-details-typography' );
 			$this->register_typography_style_section( 'gs_tm_info_typography', 'gs-tm-info-typography' );
 			$this->register_typography_style_section( 'gs_tm_ribbon_typography', 'gs-tm-ribbon-typography' );
+			$this->register_typography_style_section( 'gs_tm_readmore_typography', 'gs-tm-readmore-typography' );
+		} else {
+			$this->register_pro_typography_prompt();
 		}
 
 		$carousel_active = $this->get_carousel_active_conditions();
@@ -946,6 +978,44 @@ class Elementor_Widget_Builder extends Widget_Base {
 
 	}
 
+	/**
+	 * Free version: list the Pro typography sections with an upgrade link, like the Gutenberg block does.
+	 */
+	protected function register_pro_typography_prompt() {
+
+		$labels = [];
+
+		foreach ( [ 'gs-tm-role-typography', 'gs-tm-details-typography', 'gs-tm-info-typography', 'gs-tm-ribbon-typography', 'gs-tm-readmore-typography' ] as $key ) {
+			$label = $this->t( $key );
+			if ( $label ) $labels[] = '<li style="margin:0 0 4px;">' . esc_html( $label ) . '</li>';
+		}
+
+		$this->start_controls_section(
+			'gs_tm_pro_typography_section',
+			[
+				'label' => __( 'More Typography', 'gsteam' ) . ' ' . self::get_pro_suffix(),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_control(
+			'gs_tm_pro_typography_notice',
+			[
+				'type' => Controls_Manager::RAW_HTML,
+				'raw'  => sprintf(
+					'<div style="line-height:1.6;"><p style="margin:0 0 8px;">%s</p><ul style="margin:0 0 12px;padding-left:16px;list-style:disc;">%s</ul><a href="%s" target="_blank" rel="noopener" class="elementor-button" style="background:#5e6be5;color:#fff;">%s</a></div>',
+					esc_html__( 'Style these parts of each member card with GS Team Pro:', 'gsteam' ),
+					implode( '', $labels ),
+					esc_url( pricing_url( 'elementor-builder' ) ),
+					esc_html__( 'Upgrade to Pro', 'gsteam' )
+				),
+			]
+		);
+
+		$this->end_controls_section();
+
+	}
+
 	protected function register_typography_style_section( $group_name, $label_key ) {
 
 		$selector = $this->get_typography_selector( $group_name );
@@ -1024,6 +1094,7 @@ class Elementor_Widget_Builder extends Widget_Base {
 			'gs_tm_details_typography' => $area . ' .single-member-div .gs-member-desc',
 			'gs_tm_info_typography'    => $area . ' .single-member-div .gs-member-contact, ' . $area . ' .single-member-div .gs-member-address',
 			'gs_tm_ribbon_typography'  => $area . ' .single-member-div .gs_team_ribbon',
+			'gs_tm_readmore_typography' => $area . ' .single-member-div .gs-member-desc .gs-member-read-more',
 		];
 
 		return isset( $map[ $group_name ] ) ? $map[ $group_name ] : $area;
@@ -1040,6 +1111,7 @@ class Elementor_Widget_Builder extends Widget_Base {
 			'gs_tm_details_typography' => $area . ' .single-member-div .gs-member-desc:hover, ' . $area . ' .single-member-div .single-member:hover .gs-member-desc',
 			'gs_tm_info_typography'    => $area . ' .single-member-div .gs-member-contact:hover, ' . $area . ' .single-member-div .single-member:hover .gs-member-contact',
 			'gs_tm_ribbon_typography'  => $area . ' .single-member-div .gs_team_ribbon:hover, ' . $area . ' .single-member-div .single-member:hover .gs_team_ribbon',
+			'gs_tm_readmore_typography' => $area . ' .single-member-div .gs-member-desc .gs-member-read-more:hover, ' . $area . ' .single-member-div .single-member:hover .gs-member-desc .gs-member-read-more',
 		];
 
 		return isset( $map[ $group_name ] ) ? $map[ $group_name ] : $area;
@@ -1071,10 +1143,22 @@ class Elementor_Widget_Builder extends Widget_Base {
 			'gs_tm_details_typography',
 			'gs_tm_info_typography',
 			'gs_tm_ribbon_typography',
+			'gs_tm_readmore_typography',
 		];
 		$multi     = [
 			'group',
 			'exclude_group',
+			'tag',
+			'exclude_tag',
+			'exclude_language',
+			'exclude_location',
+			'exclude_specialty',
+			'exclude_gender',
+			'exclude_extra_one',
+			'exclude_extra_two',
+			'exclude_extra_three',
+			'exclude_extra_four',
+			'exclude_extra_five',
 			'location',
 			'specialty',
 			'language',
@@ -1117,6 +1201,7 @@ class Elementor_Widget_Builder extends Widget_Base {
 			$shortcode['gs_tm_details_typography'] = $this->convert_typography( $elementor_settings, 'gs_tm_details_typography' );
 			$shortcode['gs_tm_info_typography']    = $this->convert_typography( $elementor_settings, 'gs_tm_info_typography' );
 			$shortcode['gs_tm_ribbon_typography']  = $this->convert_typography( $elementor_settings, 'gs_tm_ribbon_typography' );
+			$shortcode['gs_tm_readmore_typography'] = $this->convert_typography( $elementor_settings, 'gs_tm_readmore_typography' );
 		}
 
 		$shortcode['visibility_settings'] = $this->convert_visibility_settings( $elementor_settings, $shortcode );
@@ -1379,17 +1464,30 @@ class Elementor_Widget_Builder extends Widget_Base {
 	protected function to_select_options( $items ) {
 
 		$options = [];
+		$locked  = ! gtm_fs()->is_paying_or_trial();
 
 		foreach ( (array) $items as $item ) {
 			if ( ! is_array( $item ) || ! isset( $item['value'] ) ) {
 				continue;
 			}
 
-			$options[ $item['value'] ] = isset( $item['label'] ) ? $item['label'] : $item['value'];
+			$label = isset( $item['label'] ) ? $item['label'] : $item['value'];
+
+			// Pro choices fall back to a free one when Pro is not active, so mark them.
+			// The editor script disables options carrying this suffix.
+			if ( $locked && ! empty( $item['pro'] ) && ! preg_match( '/Pro\)$/', $label ) ) {
+				$label .= ' ' . self::get_pro_suffix();
+			}
+
+			$options[ $item['value'] ] = $label;
 		}
 
 		return $options;
 
+	}
+
+	public static function get_pro_suffix() {
+		return '(' . __( 'Pro', 'gsteam' ) . ')';
 	}
 
 	protected function t( $key ) {

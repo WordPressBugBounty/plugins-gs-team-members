@@ -99,6 +99,9 @@ class Sortable {
 		if ( $hook != 'gs_team_page_sort_gs_team' ) return;
 
 		plugin()->scripts->wp_enqueue_style('gs-team-sort');
+
+		// WordPress's page transition fades the previous page over this one on reload.
+		wp_dequeue_style( 'wp-view-transitions-admin' );
 		plugin()->scripts->wp_enqueue_script('gs-team-sort');
 
 		if ( $this->is_pro() ) {
@@ -205,37 +208,132 @@ class Sortable {
 	 * Sortable Callback
 	 */
 	public function gs_team_sortable_callback() {
-		
-		$object_type = isset($_GET['object_type']) ? $_GET['object_type'] : 'gs_team';
+
+		$object_type = isset($_GET['object_type']) ? sanitize_key( $_GET['object_type'] ) : 'gs_team';
+
+		// With nothing to sort, the upgrade prompt would only block the Add button.
+		$has_items = $object_type !== 'gs_team' || $this->has_members();
+		$locked    = ! $this->is_pro() && $has_items;
+
+		if ( $locked ) $this->pro_prompt();
 
 		?>
 
-		<div class="gs-plugins--sort-page">
+		<div class="wrap">
 
-			<div class="gs-plugins--sort-links">
-				<a class="<?php echo $object_type === 'gs_team' ? 'gs-sort-active' : ''; ?>" href="<?php echo esc_url( $this->get_url_with_object_type('gs_team') ); ?>">Team Members</a>
-				<a class="<?php echo $object_type === 'gs_team_filters' ? 'gs-sort-active' : ''; ?>" href="<?php echo esc_url( $this->get_url_with_object_type('gs_team_filters') ); ?>">Team Filters</a>
-			</div>
+			<div class="gs-plugins--sort-page">
 
-			<div class="gs-plugins--sort-content">
+				<div class="gs-plugins--sort-links">
+					<a class="<?php echo $object_type === 'gs_team' ? 'gs-sort-active' : ''; ?>" href="<?php echo esc_url( $this->get_url_with_object_type('gs_team') ); ?>"><?php esc_html_e( 'Team Members', 'gsteam' ); ?></a>
+					<a class="<?php echo $object_type === 'gs_team_filters' ? 'gs-sort-active' : ''; ?>" href="<?php echo esc_url( $this->get_url_with_object_type('gs_team_filters') ); ?>"><?php esc_html_e( 'Team Filters', 'gsteam' ); ?></a>
+				</div>
 
-				<!-- <h2>Sort Order <img src="<?php // bloginfo('url'); ?>/wp-admin/images/loading.gif" id="loading-animation" /></h2> -->
-				
-				<?php if ($object_type === 'gs_team') : ?>
+				<div class="gs-plugins--sort-content<?php echo $locked ? ' gs-team-sort--locked' : ''; ?>"<?php echo $locked ? ' inert' : ''; ?>>
 
-					<?php $this->sort_team_members(); ?>
+					<?php if ( $object_type === 'gs_team_filters' ) : ?>
 
-				<?php elseif ($object_type === 'gs_team_filters') : ?>
+						<?php $this->sort_team_filters(); ?>
 
-					<?php $this->sort_team_filters(); ?>
+					<?php else : ?>
 
-				<?php endif; ?>
+						<?php $this->sort_team_members(); ?>
+
+					<?php endif; ?>
+
+				</div>
+
 			</div>
 
 		</div>
 
 		<?php
+	}
 
+	/**
+	 * Whether there are any team members to sort
+	 */
+	private function has_members() {
+		return ( new \WP_Query( 'post_type=gs_team&post_status=any&posts_per_page=1&fields=ids' ) )->have_posts();
+	}
+
+	/**
+	 * Upgrade prompt shown over the page for free users
+	 */
+	private function pro_prompt() {
+		?>
+
+		<div class="gs-team-sort-pro" role="note">
+			<div class="gs-team-sort-pro--card">
+				<span class="gs-team-sort-pro--icon" aria-hidden="true"><span class="dashicons dashicons-lock"></span></span>
+				<p><strong><?php esc_html_e( 'Drag members and filters into any order.', 'gsteam' ); ?></strong> <?php esc_html_e( 'Custom order is part of Pro.', 'gsteam' ); ?></p>
+				<a class="button button-primary" href="<?php echo esc_url( pricing_url( 'sort-order' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Unlock custom order', 'gsteam' ); ?></a>
+			</div>
+		</div>
+
+		<?php
+	}
+
+	/**
+	 * Page title with the saving spinner
+	 */
+	private function page_title( $title, $subtitle ) {
+		?>
+
+		<h2 class="gs-plugin-title"><span><?php echo esc_html( $title ); ?></span> <img src="<?php echo esc_url( GSTEAM_PLUGIN_URI . '/assets/img/loader.svg' ); ?>" id="loading-animation" alt="" /></h2>
+		<p class="gs-plugin-subtitle"><?php echo esc_html( $subtitle ); ?></p>
+
+		<?php
+	}
+
+	/**
+	 * Note shown when there is nothing to sort
+	 */
+	private function empty_note( $title, $text, $actions ) {
+		?>
+
+		<div class="gs-team-sort-empty">
+			<span class="gs-team-sort-empty--icon" aria-hidden="true"><span class="dashicons dashicons-sort"></span></span>
+			<h3><?php echo esc_html( $title ); ?></h3>
+			<p><?php echo esc_html( $text ); ?></p>
+			<div class="gs-team-sort-empty--actions">
+				<?php foreach ( $actions as $index => $action ) : ?>
+					<a class="button<?php echo 0 === $index ? ' button-primary' : ''; ?>" href="<?php echo esc_url( $action['url'] ); ?>"><?php echo esc_html( $action['label'] ); ?></a>
+				<?php endforeach; ?>
+			</div>
+		</div>
+
+		<?php
+	}
+
+	/**
+	 * Side panel: a title, a line of text, optional steps and the help links
+	 */
+	private function side_panel( $title, $text, $steps, $docs_url ) {
+		?>
+
+		<div class="gs-team-sort--side">
+			<div class="gs-team-sort--side-content">
+
+				<h3><?php echo esc_html( $title ); ?></h3>
+				<p><?php echo esc_html( $text ); ?></p>
+
+				<?php if ( ! empty( $steps ) ) : ?>
+					<ol>
+						<?php foreach ( $steps as $step ) : ?>
+							<li><?php echo wp_kses_post( $step ); ?></li>
+						<?php endforeach; ?>
+					</ol>
+				<?php endif; ?>
+
+				<div class="gs-team-sort--side-links">
+					<a href="<?php echo esc_url( $docs_url ); ?>" target="_blank" rel="noopener"><span class="dashicons dashicons-book-alt" aria-hidden="true"></span><?php esc_html_e( 'Documentation', 'gsteam' ); ?></a>
+					<a href="https://www.gsplugins.com/contact/" target="_blank" rel="noopener"><span class="dashicons dashicons-format-chat" aria-hidden="true"></span><?php esc_html_e( 'Contact Support', 'gsteam' ); ?></a>
+				</div>
+
+			</div>
+		</div>
+
+		<?php
 	}
 
 	/**
@@ -243,94 +341,89 @@ class Sortable {
 	 */
 	public function sort_team_members() {
 
-
 		$sortable = new \WP_Query('post_type=gs_team&posts_per_page=-1&orderby=menu_order&order=ASC');
 
-		if (!$this->is_pro()) : ?>
+		$strong = function( $text ) {
+			return '<strong>' . esc_html( $text ) . '</strong>';
+		};
 
-			<div class="gs-team-disable--term-pages">
-				<div class="gs-team-disable--term-inner">
-					<div class="gs-team-disable--term-message"><a href="<?php echo esc_url( pricing_url( 'sort-order' ) ); ?>">Upgrade to PRO</a></div>
-				</div>
-			</div>
+		/* translators: 1: setting name, 2: value to choose. */
+		$set_text = __( 'Set %1$s to %2$s.', 'gsteam' );
 
-		<?php endif; ?>
+		$this->page_title(
+			__( 'Custom Order for Members', 'gsteam' ),
+			__( 'Drag the members into the order you want. It saves automatically.', 'gsteam' )
+		);
 
-		<div class="gs-team--sort-wrap <?php echo $this->is_pro() ? 'sort--wrap-active' : ''; ?>">
+		?>
 
-			<div style="display: flex; width: 100%; max-width: 1280px; gap: 40px; flex-wrap: wrap;">
+		<div class="gs-team-sort--wrap">
 
-				<div class="gsteam-sort--left-area" style="flex: 1 0 auto; width: 670px;">
+			<div class="gs-team-sort--area">
 
-					<h3><?php esc_html_e('Step 1: Drag & Drop to rearrange Members', 'gsteam'); ?><img src="<?php // bloginfo('url'); ?>/wp-admin/images/loading.gif" id="loading-animation" /></h3>
+				<?php if ( $sortable->have_posts() ) : ?>
 
-					<?php if ($sortable->have_posts()) : ?>
+					<ul id="sortable-list">
+						<?php while ( $sortable->have_posts() ) :
 
-						<ul id="sortable-list">
-							<?php while ($sortable->have_posts()) :
+							$sortable->the_post();
+							$term_obj_list = get_the_terms( get_the_ID(), 'gs_team_group' );
+							$terms_string  = '';
 
-								$sortable->the_post();
-								$term_obj_list = get_the_terms(get_the_ID(), 'gs_team_group');
-								$terms_string = '';
+							if ( is_array( $term_obj_list ) || is_object( $term_obj_list ) ) {
+								$terms_string = join( '</span><span>', wp_list_pluck( $term_obj_list, 'name' ) );
+							}
 
-								if (is_array($term_obj_list) || is_object($term_obj_list)) {
-									$terms_string = join('</span><span>', wp_list_pluck($term_obj_list, 'name'));
-								}
+							if ( ! empty( $terms_string ) ) $terms_string = '<span>' . $terms_string . '</span>';
 
-								if (!empty($terms_string)) $terms_string = '<span>' . $terms_string . '</span>';
+							$designation = get_post_meta( get_the_ID(), '_gs_des', true );
 
 							?>
 
-								<li id="<?php the_id(); ?>">
-									<div class="sortable-content sortable-icon"><i class="fas fa-arrows-alt" aria-hidden="true"></i></div>
-									<div class="sortable-content sortable-thumbnail"><span><?php member_thumbnail('thumbnail', true); ?></span></div>
-									<div class="sortable-content sortable-title"><?php the_title(); ?></div>
-									<div class="sortable-content sortable-group"><?php echo wp_kses_post($terms_string); ?></div>
-								</li>
+							<li id="<?php the_ID(); ?>">
+								<div class="sortable-content sortable-icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M28 14c0 0.266-0.109 0.516-0.297 0.703l-4 4c-0.187 0.187-0.438 0.297-0.703 0.297-0.547 0-1-0.453-1-1v-2h-6v6h2c0.547 0 1 0.453 1 1 0 0.266-0.109 0.516-0.297 0.703l-4 4c-0.187 0.187-0.438 0.297-0.703 0.297s-0.516-0.109-0.703-0.297l-4-4c-0.187-0.187-0.297-0.438-0.297-0.703 0-0.547 0.453-1 1-1h2v-6h-6v2c0 0.547-0.453 1-1 1-0.266 0-0.516-0.109-0.703-0.297l-4-4c-0.187-0.187-0.297-0.438-0.297-0.703s0.109-0.516 0.297-0.703l4-4c0.187-0.187 0.438-0.297 0.703-0.297 0.547 0 1 0.453 1 1v2h6v-6h-2c-0.547 0-1-0.453-1-1 0-0.266 0.109-0.516 0.297-0.703l4-4c0.187-0.187 0.438-0.297 0.703-0.297s0.516 0.109 0.703 0.297l4 4c0.187 0.187 0.297 0.438 0.297 0.703 0 0.547-0.453 1-1 1h-2v6h6v-2c0-0.547 0.453-1 1-1 0.266 0 0.516 0.109 0.703 0.297l4 4c0.187 0.187 0.297 0.438 0.297 0.703z"/></svg></div>
+								<div class="sortable-content sortable-thumbnail"><span><?php member_thumbnail( 'thumbnail', true ); ?></span></div>
+								<div class="sortable-content sortable-title">
+									<?php the_title(); ?>
+									<?php if ( get_post_status() !== 'publish' ) : ?><em class="sortable-status"><?php echo esc_html( get_post_status_object( get_post_status() )->label ); ?></em><?php endif; ?>
+									<?php if ( $designation ) : ?><small><?php echo esc_html( $designation ); ?></small><?php endif; ?>
+								</div>
+								<div class="sortable-content sortable-group"><?php echo wp_kses_post( $terms_string ); ?></div>
+							</li>
 
-							<?php endwhile; ?>
-						</ul>
+						<?php endwhile; wp_reset_postdata(); ?>
+					</ul>
 
-					<?php else : ?>
+				<?php else : ?>
 
-						<div class="notice notice-warning" style="margin-top: 30px;">
-							<h3><?php _e('No Team Member Found!', 'gsteam'); ?></h3>
-							<p style="font-size: 14px;"><?php _e('We didn\'t find any team member.</br>Please add some team members to sort them.', 'gsteam'); ?></p>
-							<a href="<?php echo admin_url('post-new.php?post_type=gs_team'); ?>" style="margin-top: 10px; margin-bottom: 20px;" class="button button-primary button-large"><?php _e('Add Member', 'gsteam'); ?></a>
-						</div>
+					<?php $this->empty_note(
+						__( 'No team members yet', 'gsteam' ),
+						__( 'Add your team members first, then drag them into the order you want.', 'gsteam' ),
+						[
+							[ 'label' => __( 'Add New Member', 'gsteam' ), 'url' => admin_url( 'post-new.php?post_type=gs_team' ) ],
+							[ 'label' => __( 'Install Demo Data', 'gsteam' ), 'url' => admin_url( 'edit.php?post_type=gs_team&page=gs-team-shortcode#/demo-data' ) ],
+						]
+					); ?>
 
-					<?php endif; ?>
-
-				</div>
-
-				<div class="gsteam-sort--right-area">
-					
-					<h3><?php esc_html_e('Step 2: Query Settings for Members', 'gsteam'); ?></h3>
-
-					<div style="background: #fff; border-radius: 6px; padding: 30px; box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.12); font-size: 1.3em; line-height: 1.6; margin-top: 30px">
-						
-						<ol style="list-style: numeric; padding-left: 20px; margin: 0">
-							<li>Create or Edit a Shortcode From <strong>GS Team > Team Shortcode</strong>.</li>
-							<li>Then proceed to the 3rd tab labeled <strong>Query Settings</strong>.</li>
-							<li>Set <strong>Order by</strong> to <strong>Custom Order</strong>.</li>
-							<li>Set <strong>Order</strong> to <strong>ASC</strong>.</li>
-						</ol>
-	
-						<ul style="list-style: circle; padding-left: 20px; margin-top: 20px">
-							<li>Follow <a href="https://docs.gsplugins.com/gs-team-members/manage-gs-team-member/sort-order/" target="_blank">Documentation</a> to learn more.</li>
-							<li><a href="https://www.gsplugins.com/contact/" target="_blank">Contact us</a> for support.</li>
-						</ul>
-
-					</div>
-
-				</div>
+				<?php endif; ?>
 
 			</div>
 
-		</div><!-- #wrap -->
+			<?php $this->side_panel(
+				__( 'Query Settings for Members', 'gsteam' ),
+				__( 'Turn on your custom order in a shortcode.', 'gsteam' ),
+				[
+					sprintf( __( 'Create or edit a shortcode from %s.', 'gsteam' ), $strong( __( 'GS Team > Team Shortcode', 'gsteam' ) ) ),
+					sprintf( __( 'Open the %s tab.', 'gsteam' ), $strong( __( 'Query', 'gsteam' ) ) ),
+					sprintf( $set_text, $strong( __( 'Order By', 'gsteam' ) ), $strong( __( 'Custom Order', 'gsteam' ) ) ),
+					sprintf( $set_text, $strong( __( 'Order', 'gsteam' ) ), $strong( 'ASC' ) ),
+				],
+				'https://docs.gsplugins.com/gs-team-members/manage-gs-team-member/sort-order/'
+			); ?>
+
+		</div>
 
 		<?php
-
 	}
 
 	/**
@@ -387,48 +480,40 @@ class Sortable {
 	 */
 	public function sort_team_filters() {
 
-		if (!$this->is_pro()) : ?>
-
-			<div class="gs-team-disable--term-pages">
-				<div class="gs-team-disable--term-inner">
-					<div class="gs-team-disable--term-message"><a href="<?php echo esc_url( pricing_url( 'sort-order' ) ); ?>">Upgrade to PRO</a></div>
-				</div>
-			</div>
-
-		<?php endif;
-
 		$filters = self::get_team_filters();
+
+		$this->page_title(
+			__( 'Custom Order for Filters', 'gsteam' ),
+			__( 'Drag the search and filter fields into the order you want. It saves automatically.', 'gsteam' )
+		);
 
 		?>
 
-		<div class="gs-team--sort-wrap <?php echo $this->is_pro() ? 'sort--wrap-active' : ''; ?>">
+		<div class="gs-team-sort--wrap">
 
-			<div style="display: flex; width: 100%; max-width: 1280px; gap: 40px; flex-wrap: wrap;">
+			<div class="gs-team-sort--area">
 
-				<div class="gsteam-sort--left-area" style="flex: 1 0 auto; width: 570px;">
+				<ul id="sortable-list">
+					<?php foreach ( $filters as $filter => $filter_title ) : ?>
 
-					<h3><?php esc_html_e('Filter Orders', 'gsteam'); ?><img src="<?php bloginfo('url'); ?>/wp-admin/images/loading.gif" id="loading-animation" /></h3>
+						<li id="<?php echo esc_attr( $filter ); ?>">
+							<div class="sortable-content sortable-icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M28 14c0 0.266-0.109 0.516-0.297 0.703l-4 4c-0.187 0.187-0.438 0.297-0.703 0.297-0.547 0-1-0.453-1-1v-2h-6v6h2c0.547 0 1 0.453 1 1 0 0.266-0.109 0.516-0.297 0.703l-4 4c-0.187 0.187-0.438 0.297-0.703 0.297s-0.516-0.109-0.703-0.297l-4-4c-0.187-0.187-0.297-0.438-0.297-0.703 0-0.547 0.453-1 1-1h2v-6h-6v2c0 0.547-0.453 1-1 1-0.266 0-0.516-0.109-0.703-0.297l-4-4c-0.187-0.187-0.297-0.438-0.297-0.703s0.109-0.516 0.297-0.703l4-4c0.187-0.187 0.438-0.297 0.703-0.297 0.547 0 1 0.453 1 1v2h6v-6h-2c-0.547 0-1-0.453-1-1 0-0.266 0.109-0.516 0.297-0.703l4-4c0.187-0.187 0.438-0.297 0.703-0.297s0.516 0.109 0.703 0.297l4 4c0.187 0.187 0.297 0.438 0.297 0.703 0 0.547-0.453 1-1 1h-2v6h6v-2c0-0.547 0.453-1 1-1 0.266 0 0.516 0.109 0.703 0.297l4 4c0.187 0.187 0.297 0.438 0.297 0.703z"/></svg></div>
+							<div class="sortable-content sortable-title"><?php echo esc_html( $filter_title ); ?></div>
+						</li>
 
-					<?php if (!empty($filters)) : ?>
-
-						<ul id="sortable-list" style="max-width: 600px;">
-							<?php foreach ($filters as $filter => $filter_title) : ?>
-
-								<li id="<?php echo esc_attr($filter); ?>">
-									<div class="sortable-content sortable-icon"><i class="fas fa-arrows-alt" aria-hidden="true"></i></div>
-									<div class="sortable-content sortable-title"><?php echo esc_html($filter_title); ?></div>
-								</li>
-
-							<?php endforeach; ?>
-						</ul>
-
-					<?php endif; ?>
-
-				</div>
+					<?php endforeach; ?>
+				</ul>
 
 			</div>
 
-		</div><!-- #wrap -->
+			<?php $this->side_panel(
+				__( 'Where This Order Is Used', 'gsteam' ),
+				__( 'Every filter design shows its search and filter fields in this order. No shortcode change is needed.', 'gsteam' ),
+				[],
+				'https://docs.gsplugins.com/gs-team-members/manage-gs-team-member/sort-order/'
+			); ?>
+
+		</div>
 
 		<?php
 	}

@@ -167,6 +167,28 @@ if ( ! class_exists( 'Builder' ) ) {
 
         }
 
+        /**
+         * Freemius checkout links for each plan on the Go Pro page, so people can buy
+         * without leaving the dashboard. Keyed by billing cycle, then licence count.
+         */
+        public function get_checkout_urls() {
+
+            // The "GS Team - PRO" plan in Freemius.
+            $plan_id = apply_filters( 'gs_team_pro_plan_id', 3669 );
+            $urls    = [];
+
+            foreach ( [ 'annual', 'lifetime' ] as $cycle ) {
+                foreach ( [ '1', '5', 'unlimited' ] as $licenses ) {
+                    $urls[ $cycle ][ $licenses ] = gtm_fs()->checkout_url( $cycle, false, [
+                        'plan_id'  => $plan_id,
+                        'licenses' => $licenses,
+                    ] );
+                }
+            }
+
+            return $urls;
+        }
+
         public function register_sub_menu() {
 
             add_submenu_page( 
@@ -245,6 +267,14 @@ if ( ! class_exists( 'Builder' ) ) {
             $data['panel_style_visibility_fields']  = $this->get_panel_style_visibility_fields();
             $data['drawer_style_visibility_fields'] = $this->get_drawer_style_visibility_fields();
             $data['fonts_data']                     = $this->get_fonts_list();
+            $data['pro_prompts']                    = $this->get_pro_prompts();
+            $data['go_pro']                         = [
+                'pricing_url' => pricing_url( 'go-pro' ),
+                'bundles_url' => tracked_url( 'https://www.gsplugins.com/bundles/', 'go-pro-bundles' ),
+                'demo_url'    => tracked_url( 'https://team.gsplugins.com/', 'go-pro-demo' ),
+                'trial_url'   => gtm_fs()->get_trial_url(),
+                'checkout'    => $this->get_checkout_urls(),
+            ];
 
             $data['demo_data'] = [
                 'team_data'      => wp_validate_boolean( get_option('gsteam_dummy_team_data_created') ),
@@ -778,60 +808,149 @@ if ( ! class_exists( 'Builder' ) ) {
                 'hover_image_filter' => __( 'Image Filter on Hover', 'gsteam' ),
 
                 'location'  => __('Location', 'gsteam'),
-                'location--details'  => __('Select specific team location to show that specific location members', 'gsteam'),
-
+                'location--details'  => __('Show only members in these locations. Leave empty to show all.', 'gsteam'),
                 'specialty'  => __('Specialty', 'gsteam'),
-                'specialty--details'  => __('Select specific team specialty to show that specific specialty members', 'gsteam'),
-
+                'specialty--details'  => __('Show only members with these specialties. Leave empty to show all.', 'gsteam'),
                 'language'  => __('Language', 'gsteam'),
-                'language--details'  => __('Select specific team language to show that specific language members', 'gsteam'),
-
+                'language--details'  => __('Show only members with these languages. Leave empty to show all.', 'gsteam'),
                 'gender'  => __('Gender', 'gsteam'),
-                'gender--details'  => __('Select specific team gender to show that specific gender members', 'gsteam'),
-
+                'gender--details'  => __('Show only members with these genders. Leave empty to show all.', 'gsteam'),
                 'include_extra_one'  => __('Extra One', 'gsteam'),
-                'include_extra_one--details'  => __('Select specific team extra one to show that specific extra one members', 'gsteam'),
-
+                'include_extra_one--details'  => __('Show only members with these Extra One terms. Leave empty to show all.', 'gsteam'),
                 'include_extra_two'  => __('Extra Two', 'gsteam'),
-                'include_extra_two--details'  => __('Select specific team extra two to show that specific extra two members', 'gsteam'),
-
+                'include_extra_two--details'  => __('Show only members with these Extra Two terms. Leave empty to show all.', 'gsteam'),
                 'include_extra_three'  => __('Extra Three', 'gsteam'),
-                'include_extra_three--details'  => __('Select specific team extra three to show that specific extra three members', 'gsteam'),
-
+                'include_extra_three--details'  => __('Show only members with these Extra Three terms. Leave empty to show all.', 'gsteam'),
                 'include_extra_four'  => __('Extra Four', 'gsteam'),
-                'include_extra_four--details'  => __('Select specific team extra four to show that specific extra four members', 'gsteam'),
-
+                'include_extra_four--details'  => __('Show only members with these Extra Four terms. Leave empty to show all.', 'gsteam'),
                 'include_extra_five'  => __('Extra Five', 'gsteam'),
-                'include_extra_five--details'  => __('Select specific team extra five to show that specific extra five members', 'gsteam'),
-
+                'include_extra_five--details'  => __('Show only members with these Extra Five terms. Leave empty to show all.', 'gsteam'),
                 'install-demo-data' => __('Install Demo Data', 'gsteam'),
                 'install-demo-data-description' => __('Quick start with GS Plugins by installing the demo data', 'gsteam'),
 
                 'export-data' => __('Export Data', 'gsteam'),
-                'export-data--description' => __('Export GS Team Plugins data', 'gsteam'),
+                'export-data--description' => __('Export GS Team Members data to use in other sites', 'gsteam'),
 
                 'import-data' => __('Import Data', 'gsteam'),
-                'import-data--description' => __('Import GS Team Plugins data', 'gsteam'),
+                'import-data--description' => __('Import GS Team Members data from other sites', 'gsteam'),
+                'import-choose-file' => __('Choose a .zip file or drop it here', 'gsteam'),
 
                 'bulk-import' => __('Bulk Import', 'gsteam'),
-                'bulk-import-description' => __('Add team members faster by GS Bulk Import feature', 'gsteam'),
+                'bulk-import-description' => __('Add your whole team at once from a CSV file.', 'gsteam'),
+                'bulk-choose-file' => __('Choose a .csv file or drop it here', 'gsteam'),
+                'bulk-reading' => __('Reading the file…', 'gsteam'),
+                'bulk-empty' => __('No members found in this file.', 'gsteam'),
+                'bulk-format-title' => __('CSV Format', 'gsteam'),
+                'bulk-format-desc' => __('Start from the sample file so the columns match.', 'gsteam'),
+                'bulk-format-columns' => __('A header row and exactly 30 columns, as in the sample', 'gsteam'),
+                'bulk-format-name' => __('Name is required; leave other cells empty if unused', 'gsteam'),
+                'bulk-format-image' => __('Image and flip image take a Media Library ID', 'gsteam'),
+                'bulk-format-lists' => __('Separate several terms with commas; socials are icon|link and skills are skill|percent', 'gsteam'),
+                'bulk-sample' => __('Download Sample CSV', 'gsteam'),
+                'bulk-guide' => __('Read the bulk import guide', 'gsteam'),
+                'bulk-found' => __('%d members found', 'gsteam'),
+                'bulk-review-desc' => __('Check the list, then start the import.', 'gsteam'),
+                'bulk-done-desc' => __('Import finished. Choose another file to add more members.', 'gsteam'),
+                'bulk-start' => __('Start Importing', 'gsteam'),
+                'bulk-choose-another' => __('Choose Another File', 'gsteam'),
 
                 'preference' => __('Preference', 'gsteam'),
                 'save-preference' => __('Save Preference', 'gsteam'),
                 'save-settings' => __('Save Settings', 'gsteam'),
                 'team-members-slug' => __('Team Members Slug', 'gsteam'),
-                'team-members-slug-details' => __('Customize Team Members Post Type Slug, by default it is set to team-members', 'gsteam'),
+                'team-members-slug-details' => __('The part of the address before each member\'s name, such as yoursite.com/team-members/jane. The default is team-members.', 'gsteam'),
                 'replace-custom-slug' => __('Ignore Base Permalink Prefix', 'gsteam'),
-                'replace-custom-slug-details' => __('Enable this option to use a custom structure without the base prefix.', 'gsteam'),
+                'replace-custom-slug-details' => __('Leave out your permalink prefix (such as /blog/) from member page addresses.', 'gsteam'),
 
                 'archive-page-slug' => __('Archive Page Slug', 'gsteam'),
-                'archive-page-slug-details' => __('Set Custom Archive Page Slug, now it is set to', 'gsteam') . ' ' . get_post_type_archive_link( 'gs_team' ),
+                'archive-page-slug-details' => __('The address of the page that lists all members. It is now', 'gsteam') . ' ' . get_post_type_archive_link( 'gs_team' ),
 
                 'archive-page-title' => __('Archive Page Title', 'gsteam'),
-                'archive-page-title-details' => __('Set Custom Archive Page Title, now it is set to', 'gsteam') . ' ' . gs_get_post_type_archive_title(),
+                'archive-page-title-details' => __('The heading of the page that lists all members. It is now', 'gsteam') . ' ' . gs_get_post_type_archive_title(),
 
                 'taxonomies-page' => __('Taxonomies', 'gsteam'),
                 'taxonomies-page--des' => __('Global settings for Taxonomies', 'gsteam'),
+                'pref-card-pages' => __('Member Pages', 'gsteam'),
+                'pref-card-pages--desc' => __('Set up each member\'s own page and the team archive.', 'gsteam'),
+                'pref-card-contact' => __('Contact Links', 'gsteam'),
+                'pref-card-contact--desc' => __('Make phone numbers and emails clickable.', 'gsteam'),
+                'pref-card-speed' => __('Speed & Search', 'gsteam'),
+                'pref-card-speed--desc' => __('Control fonts, image loading and what search looks at.', 'gsteam'),
+                'pref-card-acf' => __('Advanced Custom Fields', 'gsteam'),
+                'pref-card-acf--desc' => __('Show your ACF fields on member profiles.', 'gsteam'),
+                'pref-card-labels' => __('Labels', 'gsteam'),
+                'pref-card-labels--desc' => __('Change the text visitors see on your team pages.', 'gsteam'),
+                'pref-card-css' => __('Custom CSS', 'gsteam'),
+                'pref-card-css--desc' => __('Add your own CSS to style the team on your site.', 'gsteam'),
+                'custom-css--details' => __('Loads with the team styles on every page that shows your team. To style one team only, start your rules with #gs_team_area_ and the shortcode ID, such as #gs_team_area_3.', 'gsteam'),
+                'demo-all-desc' => __('Import the team members and shortcodes together to see every layout in action.', 'gsteam'),
+                'demo-import-all' => __('Import All', 'gsteam'),
+                'demo-all-imported' => __('All imported', 'gsteam'),
+                'demo-remove-all' => __('Remove All', 'gsteam'),
+                'demo-import' => __('Import', 'gsteam'),
+                'demo-imported' => __('Imported', 'gsteam'),
+                'demo-remove' => __('Remove', 'gsteam'),
+                'demo-members-title' => __('Demo Team Members', 'gsteam'),
+                'demo-members-desc' => __('Sample members with their photos and details.', 'gsteam'),
+                'demo-members-count' => __('6 team members', 'gsteam'),
+                'demo-members-photos' => __('12 photos, including hover images', 'gsteam'),
+                'demo-members-taxonomies' => __('Groups and tags', 'gsteam'),
+                'demo-members-taxonomies-pro' => __('Groups, tags, languages, locations, genders and specialties', 'gsteam'),
+                'demo-shortcodes-title' => __('Premade Shortcodes', 'gsteam'),
+                'demo-shortcodes-desc' => __('Ready-made layouts to try or copy.', 'gsteam'),
+                'demo-shortcodes-count' => __('5 premade shortcodes', 'gsteam'),
+                'demo-shortcodes-layouts' => __('Grid, circle, slider and filter layouts', 'gsteam'),
+                'shortcode_name__note' => __('A name to find this shortcode in your list. Visitors don\'t see it.', 'gsteam'),
+                'gs_team_filter_columns__note' => __('How many search and filter fields sit side by side in each row.', 'gsteam'),
+                'gs_tm_filter_cat_pos__note' => __('Align the filter buttons to the left, centre or right.', 'gsteam'),
+                'panel__note' => __('The side the member details panel slides in from: left or right.', 'gsteam'),
+                'show_acf_fields__note' => __('Show your Advanced Custom Fields in member details.', 'gsteam'),
+                'acf_fields_position__note' => __('Where the Advanced Custom Fields appear in member details.', 'gsteam'),
+                'columns__note' => __('How many members show in each row. Use the device button to set desktop, tablet and phone separately.', 'gsteam'),
+                'gs_slider_nav_color__note' => __('Colour of the carousel arrow icons.', 'gsteam'),
+                'gs_slider_nav_bg_color__note' => __('Background colour of the carousel arrows.', 'gsteam'),
+                'gs_slider_nav_hover_color__note' => __('Arrow icon colour when a visitor hovers over it.', 'gsteam'),
+                'gs_slider_nav_hover_bg_color__note' => __('Arrow background colour when a visitor hovers over it.', 'gsteam'),
+                'gs_slider_dot_color__note' => __('Colour of the carousel dots.', 'gsteam'),
+                'gs_slider_dot_hover_color__note' => __('Colour of the dot for the slide being shown.', 'gsteam'),
+                'filter_style__note' => __('The design of the filter buttons.', 'gsteam'),
+                'filter_text_color__note' => __('Text colour of the filter buttons.', 'gsteam'),
+                'filter_active_text_color__note' => __('Text colour of the selected filter button.', 'gsteam'),
+                'filter_bg_color__note' => __('Background colour of the filter buttons.', 'gsteam'),
+                'filter_active_bg_color__note' => __('Background colour of the selected filter button.', 'gsteam'),
+                'filter_border_color__note' => __('Border colour of the filter buttons.', 'gsteam'),
+                'filter_active_border_color__note' => __('Border colour of the selected filter button.', 'gsteam'),
+                'image_filter__note' => __('An effect on member photos, such as grayscale, blur or sepia.', 'gsteam'),
+                'hover_image_filter__note' => __('The photo effect while a visitor hovers over it. Pair with Image Filter, e.g. grayscale that turns to colour on hover.', 'gsteam'),
+                'description_link_color__note' => __('Colour of links inside member descriptions.', 'gsteam'),
+                'info_icon_color__note' => __('Colour of the contact icons, such as phone and email.', 'gsteam'),
+                'tm_bg_color__note' => __('Background colour of each member card.', 'gsteam'),
+                'tm_bg_color_hover__note' => __('Background colour of each member card when a visitor hovers over it.', 'gsteam'),
+                'gs_tm_info_background__note' => __('Background colour behind each member\'s name and role.', 'gsteam'),
+                'gs_tm_mname_background__note' => __('Background colour behind member names.', 'gsteam'),
+                'gs_tm_tooltip_background__note' => __('Background colour of the tooltip with member details.', 'gsteam'),
+                'gs_tm_hover_icon_background__note' => __('Background colour of the icon shown when a visitor hovers over a photo.', 'gsteam'),
+                'gs_tm_ribon_color__note' => __('Background colour of member ribbons, such as Top Rated.', 'gsteam'),
+                'gs_tm_arrow_color__note' => __('Colour of the previous and next arrows in the popup.', 'gsteam'),
+                'orderby__note' => __('How members are sorted: Custom Order (set in GS Team > Sort Order), name, ID, date or random.', 'gsteam'),
+                'order__note' => __('ASC goes A to Z and oldest first. DESC goes Z to A and newest first.', 'gsteam'),
+                'taxonomy_orderby__note' => __('How filter options are sorted: Custom Order (set in GS Team > Sort Order), name or ID.', 'gsteam'),
+                'taxonomy_order__note' => __('ASC goes A to Z. DESC goes Z to A.', 'gsteam'),
+                'query-include' => __('Include', 'gsteam'),
+                'query-exclude' => __('Exclude', 'gsteam'),
+                'query-include--intro' => __('Show only members with the terms you pick. Leave a field empty to skip it.', 'gsteam'),
+                'query-exclude--intro' => __('Hide members with the terms you pick, even if they are included.', 'gsteam'),
+                /* translators: %s: taxonomy name in plural, e.g. groups. */
+                'query-include--note' => __('Show only members with these %s. Leave empty to show all.', 'gsteam'),
+                /* translators: %s: taxonomy name in plural, e.g. groups. */
+                'query-exclude--note' => __('Hide members with these %s.', 'gsteam'),
+                'tax-group-desc' => __('Group members by team or department, so you can show or filter them by group.', 'gsteam'),
+                'tax-tag-desc' => __('Label members with tags to keep them organized.', 'gsteam'),
+                'tax-language-desc' => __('Tag members by the languages they speak, for directory filters.', 'gsteam'),
+                'tax-location-desc' => __('Tag members by office or city, for directory filters.', 'gsteam'),
+                'tax-gender-desc' => __('Tag members by gender, for directory filters.', 'gsteam'),
+                'tax-specialty-desc' => __('Tag members by area of expertise, for directory filters.', 'gsteam'),
+                'tax-extra-desc' => __('An extra way to group and filter your members.', 'gsteam'),
 
                 'taxonomy_group' => $this->get_tax_option( 'group_tax_plural_label' ),
                 'taxonomy_tag' => $this->get_tax_option( 'tag_tax_plural_label' ),
@@ -847,33 +966,33 @@ if ( ! class_exists( 'Builder' ) ) {
 
                 // Extra One Taxonomy Settings
                 'enable_extra_tax' => __('Enable Taxonomy', 'gsteam'),
-                'enable_extra_tax--details' => __('Enable Taxonomy for team members', 'gsteam'),
+                'enable_extra_tax--details' => __('Turn on to use this taxonomy. It gets its own menu under GS Team and a box on the member edit screen.', 'gsteam'),
                 'extra_tax_label' => __('Taxonomy Label', 'gsteam'),
-                'extra_tax_label--details' => __('Set Taxonomy Label', 'gsteam'),
+                'extra_tax_label--details' => __('The name for one item, such as Group. Used on admin screens like Add New Group.', 'gsteam'),
                 'extra_tax_plural_label' => __('Taxonomy Plural Label', 'gsteam'),
-                'extra_tax_plural_label--details' => __('Set Taxonomy Plural Label', 'gsteam'),
+                'extra_tax_plural_label--details' => __('The name for several items, such as Groups. Used for the menu item and this card\'s title.', 'gsteam'),
                 'enable_extra_tax_archive' => __('Enable Taxonomy Archive', 'gsteam'),
-                'enable_extra_tax_archive--details' => __('Enable Taxonomy Archive', 'gsteam'),
+                'enable_extra_tax_archive--details' => __('Give each term its own public page that lists its members. Turn off if you only use this taxonomy for filters.', 'gsteam'),
                 'extra_tax_archive_slug' => __('Taxonomy Archive Slug', 'gsteam'),
-                'extra_tax_archive_slug--details' => __('Set Taxonomy Archive Slug', 'gsteam'),
+                'extra_tax_archive_slug--details' => __('The part of the address before the term\'s name, such as yoursite.com/gs-team-group/design.', 'gsteam'),
 
                 'disable-google-fonts' => __('Disable Google Fonts', 'gsteam'),
-                'disable-google-fonts-details' => __('Disable Google Fonts Loading', 'gsteam'),
+                'disable-google-fonts-details' => __('Stop loading Google Fonts and use your theme\'s fonts instead. Turn on if your theme already loads fonts or for privacy rules.', 'gsteam'),
                 
                 'show-acf-fields' => __('Display ACF Fields', 'gsteam'),
-                'show-acf-fields-details' => __('Display ACF fields in the single pages', 'gsteam'),
+                'show-acf-fields-details' => __('Show your Advanced Custom Fields on each member\'s own page.', 'gsteam'),
                 
                 'disable_lazy_load' => __('Disable Lazy Load', 'gsteam'),
-                'disable_lazy_load-details' => __('Disable Lazy Load for team member images', 'gsteam'),
+                'disable_lazy_load-details' => __('Turn on if member photos load late or not at all with your lazy loading plugin.', 'gsteam'),
                 
                 'lazy_load_class' => __('Lazy Load Class', 'gsteam'),
-                'lazy_load_class-details' => __('Add class to disable lazy loading, multiple classes should be separated by space', 'gsteam'),
+                'lazy_load_class-details' => __('The class your lazy loading plugin uses to skip an image. Separate several classes with a space. The default is skip-lazy.', 'gsteam'),
 
                 'acf-fields-position' => __('ACF Fields Position', 'gsteam'),
-                'acf-fields-position-details' => __('Position to display ACF fields', 'gsteam'),
+                'acf-fields-position-details' => __('Where the ACF fields appear on the member\'s page.', 'gsteam'),
                 
                 'enable-multilingual' => __('Enable Multilingual', 'gsteam'),
-                'enable-multilingual--details' => __('Enable Multilingual mode to translate below strings using any Multilingual plugin like wpml or loco translate.', 'gsteam'),
+                'enable-multilingual--details' => __('Turn on to translate these labels with a plugin such as WPML or Loco Translate. The fields below are hidden while it is on.', 'gsteam'),
                 
                 'pref-filter-designation-text' => __('Filter Designation Text', 'gsteam'),
 
@@ -898,102 +1017,85 @@ if ( ! class_exists( 'Builder' ) ) {
                 'pref-more' => __('More', 'gsteam'),
                 'custom-css' => __('Custom CSS', 'gsteam'),
                 
-                'pref-filter-designation-text-details' => __('Replace with preferred text for Designation', 'gsteam'),
-                'pref-serach-text-details' => __('Replace with preferred text for Search', 'gsteam'),
-                'gs_teamfliter_company-text-details' => __('Replace with preferred text for Company Search', 'gsteam'),
-                'gs_teamfliter_zip-text-details' => __('Replace with preferred text for Zip Search', 'gsteam'),
-                'gs_teamfliter_tag-text-details' => __('Replace with preferred text for Tag Search', 'gsteam'),
-                'pref-company-details' => __('Replace with preferred text for Company', 'gsteam'),
-                'pref-address-details' => __('Replace with preferred text for Address', 'gsteam'),
-                'pref-land-phone-details' => __('Replace with preferred text for Land Phone', 'gsteam'),
-                'pref-cell-phone-details' => __('Replace with preferred text for Cell Phone', 'gsteam'),
-                'pref-email-details' => __('Replace with preferred text for Email', 'gsteam'),
+                'pref-filter-designation-text-details' => __('Text for the "all designations" option in the designation filter.', 'gsteam'),
+                'pref-serach-text-details' => __('Text for the name search box placeholder.', 'gsteam'),
+                'gs_teamfliter_company-text-details' => __('Text for the company search box placeholder.', 'gsteam'),
+                'gs_teamfliter_zip-text-details' => __('Text for the ZIP search box placeholder.', 'gsteam'),
+                'gs_teamfliter_tag-text-details' => __('Text for the tag search box placeholder.', 'gsteam'),
+                'pref-company-details' => __('Text for the Company label.', 'gsteam'),
+                'pref-address-details' => __('Text for the Address label.', 'gsteam'),
+                'pref-land-phone-details' => __('Text for the Land Phone label.', 'gsteam'),
+                'pref-cell-phone-details' => __('Text for the Cell Phone label.', 'gsteam'),
+                'pref-email-details' => __('Text for the Email label.', 'gsteam'),
                 'pref-location-details' => __('Replace with preferred text for Location', 'gsteam'),
                 'pref-language-details' => __('Replace with preferred text for Language', 'gsteam'),
                 'pref-specialty-details' => __('Replace with preferred text for Specialty', 'gsteam'),
                 'pref-gender-details' => __('Replace with preferred text for Gender', 'gsteam'),
-                'pref-read-on-details' => __('Replace with preferred text for Read On', 'gsteam'),
-                'pref-zip_code-text-details' => __('Replace with preferred text for Zip Code', 'gsteam'),
-                'pref-follow_me_on-text-details' => __('Replace with preferred text for Follow Me On', 'gsteam'),
-                'pref-skills-text-details' => __('Replace with preferred text for Skills', 'gsteam'),
-                'pref-more-details' => __('Replace with preferred text for More', 'gsteam'),
-                'pref-search-all-fields-details' => __('Enable searching through all fields', 'gsteam'),
+                'pref-read-on-details' => __('Text for the Read On link text.', 'gsteam'),
+                'pref-zip_code-text-details' => __('Text for the Zip Code label.', 'gsteam'),
+                'pref-follow_me_on-text-details' => __('Text for the heading above social links.', 'gsteam'),
+                'pref-skills-text-details' => __('Text for the heading above skill bars.', 'gsteam'),
+                'pref-more-details' => __('Text for the More link text.', 'gsteam'),
+                'pref-search-all-fields-details' => __('Search also matches member details and taxonomies, not just names.', 'gsteam'),
 
                 'vcard-txt' => __('vCard Text', 'gsteam'),
-                'vcard-txt-details' => __('Replace with preferred text for vCard Text', 'gsteam'),
+                'vcard-txt-details' => __('Text for the vCard download button text.', 'gsteam'),
 
                 'enable-breadcumb' => __('Enable Breadcumb', 'gsteam'),
-                'enable-breadcumb--details' => __('Enable Breadcumb for Single page', 'gsteam'),
+                'enable-breadcumb--details' => __('Show a breadcrumb trail at the top of each member\'s own page.', 'gsteam'),
 
                 'land-phone-link' => __('Link Land Phone', 'gsteam'),
-                'land-phone-link--details' => __('Enable link for land phone number', 'gsteam'),
+                'land-phone-link--details' => __('Make land phone numbers clickable, so visitors can call with one tap.', 'gsteam'),
 
                 'cell-phone-link' => __('Link Cell Phone', 'gsteam'),
-                'cell-phone-link--details' => __('Enable link for cell phone number', 'gsteam'),
+                'cell-phone-link--details' => __('Make cell phone numbers clickable, so visitors can call with one tap.', 'gsteam'),
 
                 'email-link' => __('Link Email', 'gsteam'),
-                'email-link--details' => __('Enable link for Email', 'gsteam'),
+                'email-link--details' => __('Make email addresses clickable, so they open the visitor\'s email app.', 'gsteam'),
 
                 'reset-filters' => __('Reset Filters Text', 'gsteam'),
-                'reset-filters-details' => __('Replace with preferred text for Reset Filters button text', 'gsteam'),
+                'reset-filters-details' => __('Text for the Reset Filters button text.', 'gsteam'),
 
                 'prev' => __('Prev Text', 'gsteam'),
-                'prev-details' => __('Replace with preferred text for carousel Prev text', 'gsteam'),
+                'prev-details' => __('Text for the Prev button text in carousels.', 'gsteam'),
 
                 'next' => __('Next Text', 'gsteam'),
-                'next-details' => __('Replace with preferred text for carousel Next text', 'gsteam'),
+                'next-details' => __('Text for the Next button text in carousels.', 'gsteam'),
 
                 'filter_enabled' => __('Enable Filter', 'gsteam'),
-                'filter_enabled__details' => __('Enable filter for this theme, it may not available for certain theme', 'gsteam'),
-
+                'filter_enabled__details' => __('Add filter buttons above the members so visitors can show one group at a time. Not every design supports it.', 'gsteam'),
                 'filter_type' => __('Filter Type', 'gsteam'),
-                'filter_type__details' => __('Select filter type', 'gsteam'),
-
+                'filter_type__details' => __('Normal Filter shows or hides the members already on the page. Ajax Filter loads matching members from the server, so it works with pagination.', 'gsteam'),
                 'gs_member_pagination' => __('Enable Pagination', 'gsteam'),
-                'gs_member_pagination__details' => __('Enable paginations like number pagination, load more button, On scroll load etc.', 'gsteam'),
-
+                'gs_member_pagination__details' => __('Split a long team into pages, or load more members as visitors ask for them.', 'gsteam'),
                 'pagination_type' => __('Pagination Type', 'gsteam'),
-                'pagination_type__details' => __('Select pagination type.', 'gsteam'),
-
+                'pagination_type__details' => __('Page numbers, page numbers without reloading (AJAX), a Load More button, or loading more as visitors scroll.', 'gsteam'),
                 'initial_items'     => __('Initial Items', 'gsteam'),
-                'initial_items__details'    => __('Set initial number of items that shows on page load (before users interaction)', 'gsteam'),
-
+                'initial_items__details'    => __('How many members show when the page first loads.', 'gsteam'),
                 'load_per_click' => __('Per Click', 'gsteam'),
-                'load_per_click__details' => __('Load members per button click', 'gsteam'),
-
+                'load_per_click__details' => __('How many more members load each time the button is clicked.', 'gsteam'),
                 'team_per_page' => __('Per Page', 'gsteam'),
-                'team_per_page__details' => __('Display members per page', 'gsteam'),
-
+                'team_per_page__details' => __('How many members show on each page.', 'gsteam'),
                 'per_load' => __('Per Load', 'gsteam'),
-                'per_load__details' => __('Display members per load', 'gsteam'),
-
+                'per_load__details' => __('How many more members load each time visitors scroll to the end.', 'gsteam'),
                 'load_button_text' => __('Button Text', 'gsteam'),
-                'load_button_text__details' => __('Load more button text', 'gsteam'),
-
+                'load_button_text__details' => __('The text on the Load More button.', 'gsteam'),
                 'carousel_enabled' => __('Enable Carousel', 'gsteam'),
-                'carousel_enabled__details' => __('Enable carousel for this theme, it may not available for certain theme', 'gsteam'),
-
+                'carousel_enabled__details' => __('Show members in a sliding carousel instead of a grid. Not every design supports it.', 'gsteam'),
                 'carousel_autoplay' => __('Autoplay', 'gsteam'),
-                'carousel_autoplay__details' => __('Enable automatic sliding of carousel items', 'gsteam'),
-
+                'carousel_autoplay__details' => __('Move to the next members automatically.', 'gsteam'),
                 'carousel_autoplay_hover_pause' => __('Pause on Hover', 'gsteam'),
-                'carousel_autoplay_hover_pause__details' => __('Pause autoplay when mouse hovers over the carousel', 'gsteam'),
-
+                'carousel_autoplay_hover_pause__details' => __('Pause autoplay while a visitor\'s mouse is over the carousel.', 'gsteam'),
                 'carousel_loop' => __('Infinite Loop', 'gsteam'),
-                'carousel_loop__details' => __('Enable infinite loop for the carousel', 'gsteam'),
-
+                'carousel_loop__details' => __('Go back to the first member after the last one, without stopping.', 'gsteam'),
                 'carousel_autoplay_speed' => __('Autoplay Speed', 'gsteam'),
-                'carousel_autoplay_speed__details' => __('Slide transition speed in milliseconds', 'gsteam'),
-
+                'carousel_autoplay_speed__details' => __('How long one slide takes to move, in milliseconds (1000 = 1 second).', 'gsteam'),
                 'carousel_autoplay_timeout' => __('Autoplay Timeout', 'gsteam'),
-                'carousel_autoplay_timeout__details' => __('Delay between automatic slides in milliseconds', 'gsteam'),
-
+                'carousel_autoplay_timeout__details' => __('How long each slide stays before the next one, in milliseconds (1000 = 1 second).', 'gsteam'),
                 'carousel_items_to_scroll' => __('Items to Scroll', 'gsteam'),
-                'carousel_items_to_scroll__details' => __('Number of members to move forward or backward on each slide', 'gsteam'),
-
+                'carousel_items_to_scroll__details' => __('How many members move on each slide.', 'gsteam'),
                 'carousel_navs_enabled' => __('Enable Carousel Navs', 'gsteam'),
-                'carousel_navs_enabled__details' => __('Enable carousel navs for this theme, it may not available for certain theme', 'gsteam'),
-
+                'carousel_navs_enabled__details' => __('Show previous and next arrows on the carousel.', 'gsteam'),
                 'gs_slider_nav_bg_color' => __('Nav BG Color', 'gsteam'),
                 'gs_slider_nav_color' => __('Nav Color', 'gsteam'),
                 'gs_slider_nav_hover_bg_color' => __('Nav Hover BG Color', 'gsteam'),
@@ -1002,29 +1104,22 @@ if ( ! class_exists( 'Builder' ) ) {
                 'gs_slider_dot_hover_color' => __('Dots Active Color', 'gsteam'),
 
                 'carousel_dots_enabled' => __('Enable Carousel Dots', 'gsteam'),
-                'carousel_dots_enabled__details' => __('Enable carousel dots for this theme, it may not available for certain theme', 'gsteam'),
-
+                'carousel_dots_enabled__details' => __('Show dots under the carousel, one for each slide.', 'gsteam'),
                 'carousel_navs_style' => __('Carousel Navs Style', 'gsteam'),
-                'carousel_navs_style__details' => __('Select carousel navs style, this is available for certain theme', 'gsteam'),
-
+                'carousel_navs_style__details' => __('The design of the carousel arrows.', 'gsteam'),
                 'carousel_dots_style' => __('Carousel Dots Style', 'gsteam'),
-                'carousel_dots_style__details' => __('Select carousel dots style, this is available for certain theme', 'gsteam'),
-
+                'carousel_dots_style__details' => __('The design of the carousel dots.', 'gsteam'),
                 'carousel_navs' => __('Carousel Navs Style', 'gsteam'),
                 'carousel_navs__details' => __('Select carousel navs style, this is available for certain theme', 'gsteam'),
 
                 'filter_enabled' => __('Enable Filter', 'gsteam'),
-                'filter_enabled__details' => __('Enable filter for this theme, it may not available for certain theme', 'gsteam'),
-
+                'filter_enabled__details' => __('Add filter buttons above the members so visitors can show one group at a time. Not every design supports it.', 'gsteam'),
                 'drawer_style' => __('Drawer Style', 'gsteam'),
-                'drawer_style__details' => __('Select drawer style, this is available for certain theme', 'gsteam'),
-
+                'drawer_style__details' => __('The design of the drawer that shows member details.', 'gsteam'),
                 'panel_style' => __('Panel Style', 'gsteam'),
-                'panel_style__details' => __('Select panel style, this is available for certain theme', 'gsteam'),
-
+                'panel_style__details' => __('The design of the side panel that shows member details.', 'gsteam'),
                 'popup_style' => __('Popup Style', 'gsteam'),
-                'popup_style__details' => __('Select popup style, this is available for certain theme', 'gsteam'),
-
+                'popup_style__details' => __('The design of the popup that shows member details.', 'gsteam'),
                 'filter_style' => __('Filter Style', 'gsteam'),
                 'filter_text_color' => __('Filter Color', 'gsteam'),
                 'filter_bg_color' => __('Filter BG Color', 'gsteam'),
@@ -1039,6 +1134,19 @@ if ( ! class_exists( 'Builder' ) ) {
                 'all-shortcodes-for-gs-team-member' => __('All shortcodes for GS Team Member', 'gsteam'),
                 'create-shortcode' => __('Create Shortcode', 'gsteam'),
                 'create-new-shortcode' => __('Create New Shortcode', 'gsteam'),
+                'search-shortcodes' => __('Search shortcodes', 'gsteam'),
+                'page-previous' => __('Previous', 'gsteam'),
+                'page-next' => __('Next', 'gsteam'),
+                'used-on' => __('Used On', 'gsteam'),
+                'usage-none' => __('Not found', 'gsteam'),
+                'usage-checking' => __('Checking...', 'gsteam'),
+                'usage-more' => __('+%s more', 'gsteam'),
+                'usage-less' => __('Show less', 'gsteam'),
+                'no-shortcodes-match' => __('No shortcodes match your search.', 'gsteam'),
+                'showing-shortcodes' => __('Showing %1$s to %2$s of %3$s', 'gsteam'),
+                'selected-shortcodes' => __('%s selected', 'gsteam'),
+                'copy' => __('Copy', 'gsteam'),
+                'copied' => __('Copied', 'gsteam'),
                 'name' => __('Name', 'gsteam'),
                 'action' => __('Action', 'gsteam'),
                 'actions' => __('Actions', 'gsteam'),
@@ -1091,11 +1199,11 @@ if ( ! class_exists( 'Builder' ) ) {
                 'visibility-member-acf-fields' => __('ACF Fields', 'gsteam'),
                 'visibility-member-vcard' => __('vCard', 'gsteam'),
                 'link_preview_image'   => __( 'Link Image', 'gsteam' ),
-                'preview_enabled__details'   => __( 'Link Image', 'gsteam' ),
+                'preview_enabled__details'   => __('Make the member photo a link too, not just the name. When off, the photo shows a hover overlay instead.', 'gsteam'),
                 'enable_featuring'   => __( 'Enable Featuring', 'gsteam' ),
-                'enable_featuring__details'   => __( 'Enable to prioritize featured members on the top', 'gsteam' ),
+                'enable_featuring__details'   => __('Show members marked Featured before the others.', 'gsteam'),
                 'featured_badge'   => __( 'Featured Badge', 'gsteam' ),
-                'featured_badge__details'   => __( 'Enable to display a badge for the featured members', 'gsteam' ),
+                'featured_badge__details'   => __('Show a Featured badge on featured members.', 'gsteam'),
                 'columns' => __('Columns', 'gsteam'),
                 'columns_desktop' => __('Desktop Slides', 'gsteam'),
                 'columns_desktop_details' => __('Enter the slides number for desktop', 'gsteam'),
@@ -1108,12 +1216,11 @@ if ( ! class_exists( 'Builder' ) ) {
                 'style-theming' => __('Style & Theming', 'gsteam'),
                 'member-name' => __('Member Name', 'gsteam'),
                 'gs_member_name_is_linked' => __('Link Team Members', 'gsteam'),
-                'gs_member_name_is_linked__details' => __('Add links to the Member\'s name, description & image to display popup or to single member page', 'gsteam'),
+                'gs_member_name_is_linked__details' => __('Let visitors open more about each member by clicking their name or photo.', 'gsteam'),
                 'gs_member_thumbnail_sizes' => __('Thumbnail Sizes', 'gsteam'),
-                'gs_member_thumbnail_sizes_details' => __('Select a thumbnail size', 'gsteam'),
+                'gs_member_thumbnail_sizes_details' => __('The image size used for member photos. Larger sizes look sharper but load slower.', 'gsteam'),
                 'gs_member_link_type' => __('Link Type', 'gsteam'),
-                'gs_member_link_type__details' => __('Choose the link type of team members', 'gsteam'),
-                
+                'gs_member_link_type__details' => __('Where member links open: the design\'s default, the member\'s own page, or a popup. Pro adds a side panel, a drawer and a custom URL.', 'gsteam'),
                 'member-designation' => __('Member Designation', 'gsteam'),
                 'member-details' => __('Member Details', 'gsteam'),
                 'social-connection' => __('Social Connection', 'gsteam'),
@@ -1121,8 +1228,8 @@ if ( ! class_exists( 'Builder' ) ) {
                 'pagination' => __('Pagination', 'gsteam'),
                 'single_page_style' => __('Single Page Style', 'gsteam'),
                 'single_link_type' => __('Single Link Type', 'gsteam'),
-                'single_page_style__details' => __('Style for all single page', 'gsteam'),
-                'single_link_type__details' => __('Set the default link type for link behaviour', 'gsteam'),
+                'single_page_style__details' => __('The layout of every member\'s own page.', 'gsteam'),
+                'single_link_type__details' => __('Where a member\'s name links when it has no link of its own, such as an empty Custom URL. Choose None to show no link.', 'gsteam'),
                 'next-prev-member' => __('Next / Prev Member', 'gsteam'),
                 'instant-search-by-name' => __('Search by Name', 'gsteam'),
                 'gs-member-srch-by-zip' => __('Search by Zip', 'gsteam'),
@@ -1141,12 +1248,12 @@ if ( ! class_exists( 'Builder' ) ) {
                 'gs_team_filter_columns' => __('Filter Columns', 'gsteam'),
                 'social-link-target' => __('Social Link Target', 'gsteam'),
                 'gs-desc-allow-html' => __('Allow HTML for Details', 'gsteam'),
-                'gs-desc-allow-html--help' => __('Enable/Disable HTML content for the single team member descript, this will load whole content from the post type.', 'gsteam'),
+                'gs-desc-allow-html--help' => __('Show each member\'s full description with its formatting, such as links and lists. When off, a plain-text excerpt is shown.', 'gsteam'),
                 'details-control' => __('Details Control', 'gsteam'),
                 'gs-desc-scroll-contrl' => __('Description Scroll Control', 'gsteam'),
-                'gs-desc-scroll-contrl--help' => __('Enable/Disable scrollbar for description on popup, drawer & panel, useful when description has large content.', 'gsteam'),
+                'gs-desc-scroll-contrl--help' => __('Add a scrollbar to long descriptions in popups, drawers and panels.', 'gsteam'),
                 'gs-max-scroll-height' => __('Scroll Height', 'gsteam'),
-                'gs-max-scroll-height--help' => __('Set the maximum height of the description, if content exceds the height, scrollbar will appear.', 'gsteam'),
+                'gs-max-scroll-height--help' => __('The tallest a description can be before the scrollbar appears, in pixels.', 'gsteam'),
                 'popup-column' => __('Popup Column', 'gsteam'),
                 'filter-category-position' => __('Filter Category Position', 'gsteam'),
                 'panel' => __('Panel', 'gsteam'),
@@ -1156,17 +1263,17 @@ if ( ! class_exists( 'Builder' ) ) {
                 'name-color' => __('Name Color', 'gsteam'),
                 'name-bg-color' => __('Name BG Color', 'gsteam'),
                 'gs-tm-name-typography' => __('Name Typography', 'gsteam'),
-                'gs-tm-name-typography--help' => __('Set the typography of member name.', 'gsteam'),
+                'gs-tm-name-typography--help' => __('Font, size, weight and colour of member names.', 'gsteam'),
                 'gs-tm-role-typography' => __('Role Typography', 'gsteam'),
-                'gs-tm-role-typography--help' => __('Set the typography of member role / designation.', 'gsteam'),
+                'gs-tm-role-typography--help' => __('Font, size, weight and colour of member roles (designations).', 'gsteam'),
                 'gs-tm-details-typography' => __('Details Typography', 'gsteam'),
-                'gs-tm-details-typography--help' => __('Set the typography of member details / description.', 'gsteam'),
+                'gs-tm-details-typography--help' => __('Font, size, weight and colour of member descriptions.', 'gsteam'),
                 'gs-tm-info-typography' => __('Info Typography', 'gsteam'),
-                'gs-tm-info-typography--help' => __('Set the typography of member info / contact.', 'gsteam'),
+                'gs-tm-info-typography--help' => __('Font, size, weight and colour of contact details.', 'gsteam'),
                 'gs-tm-ribbon-typography' => __('Ribbon Typography', 'gsteam'),
-                'gs-tm-ribbon-typography--help' => __('Set the typography of member ribbon.', 'gsteam'),
+                'gs-tm-ribbon-typography--help' => __('Font, size, weight and colour of member ribbons.', 'gsteam'),
                 'gs-tm-readmore-typography' => __('Read More Typography', 'gsteam'),
-                'gs-tm-readmore-typography--help' => __('Set the typography of the More / Read More link in member details.', 'gsteam'),
+                'gs-tm-readmore-typography--help' => __('Font, size, weight and colour of the More and Read More links.', 'gsteam'),
                 'tm-bg-color' => __('Item BG Color', 'gsteam'),
                 'tm-bg-color-hover' => __('Item Hover BG Color', 'gsteam'),
                 'description-color' => __('Description Color', 'gsteam'),
@@ -1188,11 +1295,10 @@ if ( ! class_exists( 'Builder' ) ) {
                 'taxonomy-order' => __('Taxonomy Order', 'gsteam'),
                 'taxonomy-order-by' => __('Taxonomy Order By', 'gsteam'),
                 'taxonomy_hide_empty' => __('Hide Empty Filters', 'gsteam'),
-                'taxonomy_hide_empty__details' => __('Enable to hide the empty filters', 'gsteam'),
+                'taxonomy_hide_empty__details' => __('Hide filter options that have no members.', 'gsteam'),
                 'group' => __('Group', 'gsteam'),
                 'exclude_group' => __('Exclude Group', 'gsteam'),
-                'exclude_group__help' => __('Select a specific team group to hide that specific group members', 'gsteam'),
-
+                'exclude_group__help' => __('Hide members in these groups.', 'gsteam'),
                 'theme' => __('Theme', 'gsteam'),
                 'font-size' => __('Font Size', 'gsteam'),
                 'font-weight' => __('Font Weight', 'gsteam'),
@@ -1200,57 +1306,50 @@ if ( ! class_exists( 'Builder' ) ) {
                 'shortcode-name' => __('Shortcode Name', 'gsteam'),
 
                 'select-number-of-team-columns' => __('Select the number of Team columns', 'gsteam'),
-                'select-preffered-style-theme' => __('Select the preferred Style & Theme', 'gsteam'),
+                'select-preffered-style-theme' => __('The design used to show your team. Designs marked Pro need GS Team Members Pro.', 'gsteam'),
                 'show-or-hide-team-member-name' => __('Show or Hide Team Member Name', 'gsteam'),
                 'show-or-hide-team-member-designation' => __('Show or Hide Team Member Designation', 'gsteam'),
                 'show-or-hide-team-member-details' => __('Show or Hide Team Member Details', 'gsteam'),
                 'show-or-hide-team-member-social-connections' => __('Show or Hide Team Member Social Connections', 'gsteam'),
                 'show-or-hide-team-member-paginations' => __('Show or Hide Team Member Paginations', 'gsteam'),
                 'show-or-hide-next-prev-member-link-at-single-team-template' => __('Show or Hide Next / Prev Member link at Single Team Template', 'gsteam'),
-                'show-or-hide-instant-search-applicable-for-theme-9' => __('Show or Hide Instant Search', 'gsteam'),
-                'gs-member-srch-by-zip--details' => __('Show or Hide by Instant Zip Search', 'gsteam'),
-                'gs-member-srch-by-tag--details' => __('Show or Hide by Instant Tag Search', 'gsteam'),
-                'gs-member-srch-by-company--details' => __('Show or Hide Instant Company Search', 'gsteam'),
-                'filter-by-designation--des' => __('Show or Hide Filter by Designation', 'gsteam'),
-                'filter-by-location--des' => __('Show or Hide Filter by Location', 'gsteam'),
-                'filter-by-language--des' => __('Show or Hide Filter by Language', 'gsteam'),
-                'filter-by-gender--des' => __('Show or Hide Filter by Gender', 'gsteam'),
-                'filter-by-speciality--des' => __('Show or Hide Filter by Specialty', 'gsteam'),
-                'filter-by-extra-one--des' => __('Show or Hide Filter by Extra One', 'gsteam'),
-                'filter-by-extra-two--des' => __('Show or Hide Filter by Extra Two', 'gsteam'),
-                'filter-by-extra-three--des' => __('Show or Hide Filter by Extra Three', 'gsteam'),
-                'filter-by-extra-four--des' => __('Show or Hide Filter by Extra Four', 'gsteam'),
-                'filter-by-extra-five--des' => __('Show or Hide Filter by Extra Five', 'gsteam'),
+                'show-or-hide-instant-search-applicable-for-theme-9' => __('Show a search box that finds members by name as visitors type.', 'gsteam'),
+                'gs-member-srch-by-zip--details' => __('Show a search box that finds members by ZIP code as visitors type.', 'gsteam'),
+                'gs-member-srch-by-tag--details' => __('Show a search box that finds members by tag.', 'gsteam'),
+                'gs-member-srch-by-company--details' => __('Show a search box that finds members by company as visitors type.', 'gsteam'),
+                'filter-by-designation--des' => __('Show a dropdown to filter members by designation.', 'gsteam'),
+                'filter-by-location--des' => __('Show a dropdown to filter members by location.', 'gsteam'),
+                'filter-by-language--des' => __('Show a dropdown to filter members by language.', 'gsteam'),
+                'filter-by-gender--des' => __('Show a dropdown to filter members by gender.', 'gsteam'),
+                'filter-by-speciality--des' => __('Show a dropdown to filter members by specialty.', 'gsteam'),
+                'filter-by-extra-one--des' => __('Show a dropdown to filter members by your Extra One taxonomy.', 'gsteam'),
+                'filter-by-extra-two--des' => __('Show a dropdown to filter members by your Extra Two taxonomy.', 'gsteam'),
+                'filter-by-extra-three--des' => __('Show a dropdown to filter members by your Extra Three taxonomy.', 'gsteam'),
+                'filter-by-extra-four--des' => __('Show a dropdown to filter members by your Extra Four taxonomy.', 'gsteam'),
+                'filter-by-extra-five--des' => __('Show a dropdown to filter members by your Extra Five taxonomy.', 'gsteam'),
                 'specify-target-to-load-the-links' => __('Specify the target to load the Links, Default New Tab', 'gsteam'),
-                'define-maximum-number-of-characters' => __('Define the maximum number of characters in Member details. Default 100', 'gsteam'),
-                'set-column-for-popup' => __('Set column for popup', 'gsteam'),
-                'set-max-team-numbers-you-want-to-show' => __('Set max team numbers you want to show, set -1 for all members', 'gsteam'),
-                'select-specific-team-group-to' => __('Select a specific team group to show that specific group members', 'gsteam'),
-
+                'define-maximum-number-of-characters' => __('How many characters of the description to show before it is cut off. The default is 100.', 'gsteam'),
+                'set-column-for-popup' => __('Show the popup in one column, or with the photo and details side by side.', 'gsteam'),
+                'set-max-team-numbers-you-want-to-show' => __('How many members to show. Use -1 to show all of them.', 'gsteam'),
+                'select-specific-team-group-to' => __('Show only members in these groups. Leave empty to show all.', 'gsteam'),
                 'export-team-members-data' => __('Export Team Members', 'gsteam'),
                 'export-shortcodes-data' => __('Export Shortcodes', 'gsteam'),
                 'export-settings-data' => __('Export Settings', 'gsteam'),
 
                 'enable-multi-select' => __('Enable Multi Select', 'gsteam'),
-                'enable-multi-select--help' => __('Enable multi-selection on the filters, Default is Off', 'gsteam'),
+                'enable-multi-select--help' => __('Let visitors pick more than one option in each filter dropdown.', 'gsteam'),
                 'multi-select-ellipsis' => __('Multi Select Ellipsis', 'gsteam'),
-                'multi-select-ellipsis--help' => __('Show multi-selected values in ellipsis mode, Default is Off', 'gsteam'),
-
+                'multi-select-ellipsis--help' => __('When several options are picked, shorten the list with \'…\' so it fits on one line.', 'gsteam'),
                 'filter-all-enabled' => __('Enable All Filter', 'gsteam'),
-                'filter-all-enabled--help' => __('Enable All filter in the filter templates, Default is On', 'gsteam'),
-
+                'filter-all-enabled--help' => __('Show an All button first, so visitors can see every member again.', 'gsteam'),
                 'enable-child-cats' => __('Enable Child Filters', 'gsteam'),
-                'enable-child-cats--help' => __('Enable child group filters, Default is Off', 'gsteam'),
-
+                'enable-child-cats--help' => __('Also show child groups in the filter.', 'gsteam'),
                 'enable-scroll-animation' => __('Enable Scroll Animation', 'gsteam'),
-                'enable-scroll-animation--help' => __('Enable scroll animation, Default is On', 'gsteam'),
-
+                'enable-scroll-animation--help' => __('Animate members into view as visitors scroll to them.', 'gsteam'),
                 'fitler-all-text' => __('All filter text', 'gsteam'),
-                'fitler-all-text--help' => __('All filter text for filter templates, Default is All', 'gsteam'),
-
+                'fitler-all-text--help' => __('The text on the All filter button. The default is All.', 'gsteam'),
                 'enable-clear-filters' => __('Reset Filters Button', 'gsteam'),
-                'enable-clear-filters--help' => __('Enable Reset all filters button in filter themes, Default is Off ', 'gsteam'),
-
+                'enable-clear-filters--help' => __('Show a button that clears every search and filter at once.', 'gsteam'),
                 'shortcode-name' => __('Shortcode Name', 'gsteam'),
                 'save-shortcode' => __('Save Shortcode', 'gsteam'),
                 'preview-shortcode' => __('Preview Shortcode', 'gsteam')
@@ -1658,7 +1757,52 @@ if ( ! class_exists( 'Builder' ) ) {
             return wp_list_filter( $themes, [ 'type' => 'pro' ] );
         }
 
+        /**
+         * Sort key for a design: its family first, then its number, so the list reads
+         * Grid 1, Grid 2 … then Circle 1, Circle 2 … and so on.
+         */
+        public static function theme_sort_key( $theme ) {
+
+            $label  = $theme['label'];
+            $groups = [
+                '/^Grid \d/'                          => 1,
+                '/^Grid (Popup|Slider|Single|Panel|Drawer)/' => 2,
+                '/^Circle/'                           => 3,
+                '/^Horizontal/'                       => 4,
+                '/^List/'                             => 5,
+                '/^Flip/'                             => 6,
+                '/^Table/'                            => 7,
+                '/Filter/'                            => 8,
+            ];
+
+            $group = 9;
+            foreach ( $groups as $pattern => $index ) {
+                if ( preg_match( $pattern, $label ) ) { $group = $index; break; }
+            }
+
+            // Table 9 and 10 are filter tables but read best next to the other tables.
+            if ( preg_match( '/^Table/', $label ) ) $group = 7;
+
+            $number = preg_match( '/(\d+)/', $label, $match ) ? (int) $match[1] : 999;
+
+            // Grid designs with a built-in behaviour, simplest first.
+            if ( $group === 2 ) {
+                foreach ( [ 'Popup' => 100, 'Slider' => 200, 'Single' => 300, 'Panel' => 400, 'Drawer' => 500 ] as $word => $base ) {
+                    if ( strpos( $label, $word ) !== false ) { $number = $base + ( $number === 999 ? 0 : $number ); break; }
+                }
+            }
+
+            return sprintf( '%02d-%04d-%s', $group, $number, strtolower( $label ) );
+        }
+
         public static function get_formated_themes( $themes ) {
+
+            // Free users see every free design first, then the Pro ones; both in family order.
+            $is_free = ! gtm_fs()->is_paying_or_trial();
+            usort( $themes, function( $a, $b ) use ( $is_free ) {
+                if ( $is_free && $a['type'] !== $b['type'] ) return $a['type'] === 'free' ? -1 : 1;
+                return strcmp( self::theme_sort_key( $a ), self::theme_sort_key( $b ) );
+            });
 
             if ( ! gtm_fs()->is_paying_or_trial() ) {
 
@@ -1677,8 +1821,7 @@ if ( ! class_exists( 'Builder' ) ) {
                 $_themes = wp_list_filter( $themes, [ 'type' => 'pro' ] );
                 $_themes = self::add_pro_to_options( $_themes );
 
-                $_themes = shortcode_atts( $themes, $_themes );
-                $themes = wp_list_sort( $_themes, 'type', 'ASC' );
+                $themes = shortcode_atts( $themes, $_themes );
 
             } else {
 
@@ -1882,6 +2025,66 @@ if ( ! class_exists( 'Builder' ) ) {
             }, $options );
         }
 
+        /**
+         * Upgrade prompts shown in the builder when a free user picks a Pro option.
+         * Empty when Pro is active, so the builder shows no prompts.
+         *
+         * @since  2.8.5
+         * @return array Prompts keyed by place, plus the filter design values.
+         */
+        public function get_pro_prompts() {
+
+            if ( gtm_fs()->is_paying_or_trial() ) return [];
+
+            return [
+                'theme' => [
+                    'title'  => __( 'This design is part of Pro.', 'gsteam' ),
+                    'text'   => __( 'Get 46 more designs, including tables, flip cards, drawers and side panels.', 'gsteam' ),
+                    'button' => __( 'Unlock Pro designs', 'gsteam' ),
+                    'url'    => pricing_url( 'shortcode-builder' )
+                ],
+                'filter' => [
+                    'title'  => __( 'Turn your team page into a searchable staff directory.', 'gsteam' ),
+                    'text'   => __( 'Live search by name, company or ZIP, and filters by group, location, language and specialty.', 'gsteam' ),
+                    'button' => __( 'Unlock staff directory', 'gsteam' ),
+                    'url'    => pricing_url( 'shortcode-builder' )
+                ],
+                'link_type' => [
+                    'title'  => '',
+                    'text'   => __( 'Open profiles in a side panel or drawer so visitors never leave the team page. Available in Pro.', 'gsteam' ),
+                    'button' => __( 'Unlock panel & drawer', 'gsteam' ),
+                    'url'    => pricing_url( 'shortcode-builder' )
+                ],
+                'pagination' => [
+                    'title'  => '',
+                    'text'   => __( 'Load more members without reloading the page. Available in Pro.', 'gsteam' ),
+                    'button' => __( 'Unlock AJAX pagination', 'gsteam' ),
+                    'url'    => pricing_url( 'shortcode-builder' )
+                ],
+                'option' => [
+                    /* translators: %s: name of the locked option, e.g. Style One. */
+                    'text'   => __( '%s is part of Pro. Upgrade to GS Team Members Pro to use it.', 'gsteam' ),
+                    'button' => __( 'See Pro plans', 'gsteam' ),
+                    'url'    => pricing_url( 'shortcode-builder' )
+                ],
+                'bulk_import' => [
+                    'title'  => '',
+                    'text'   => __( 'Import your whole team from a CSV file instead of adding members one by one. Available in Pro.', 'gsteam' ),
+                    'button' => __( 'Unlock CSV import', 'gsteam' ),
+                    'url'    => pricing_url( 'bulk-import' )
+                ],
+                'taxonomies' => [
+                    'title'  => __( 'More Taxonomies', 'gsteam' ),
+                    'text'   => __( 'Filter your staff directory by language, location, gender, specialty and five taxonomies of your own.', 'gsteam' ),
+                    'button' => __( 'Unlock more taxonomies', 'gsteam' ),
+                    'url'    => pricing_url( 'taxonomy-page' )
+                ],
+                'save_blocked'  => __( 'This shortcode uses a Pro option. Choose a free option to save it, or upgrade to Pro.', 'gsteam' ),
+                'pricing_note'  => __( 'The preview shows a free design until Pro is active. Plans from $49/year, 7-day refund.', 'gsteam' ),
+                'filter_themes' => [ 'gs_tm_theme9', 'gs_tm_theme12', 'gs_tm_theme21', 'gs_tm_theme21_dense', 'gs_tm_theme22', 'gs_tm_theme24', 'gs_tm_theme25' ]
+            ];
+        }
+
         public function get_panel_styles() {
 
             $styles = [
@@ -2009,6 +2212,7 @@ if ( ! class_exists( 'Builder' ) ) {
                 'gender' => self::get_team_terms('gs_team_gender'),
                 'group' => self::get_team_terms('gs_team_group'),
                 'exclude_group' => self::get_team_terms('gs_team_group'),
+                'tag' => self::get_team_terms('gs_team_tag'),
                 'extra_one' => self::get_team_terms('gs_team_extra_one'),
                 'extra_two' => self::get_team_terms('gs_team_extra_two'),
                 'extra_three' => self::get_team_terms('gs_team_extra_three'),
@@ -2077,10 +2281,6 @@ if ( ! class_exists( 'Builder' ) ) {
                     [
                         'label' => __( 'Left', 'gsteam' ),
                         'value' => 'left'
-                    ],
-                    [
-                        'label' => __( 'Center', 'gsteam' ),
-                        'value' => 'center'
                     ],
                     [
                         'label' => __( 'Right', 'gsteam' ),
@@ -2253,6 +2453,17 @@ if ( ! class_exists( 'Builder' ) ) {
                 'gs_team_cols_mobile'             => '12',
                 'group'                           => '',
                 'exclude_group'                   => '',
+                'tag'                             => '',
+                'exclude_tag'                     => '',
+                'exclude_language'                => '',
+                'exclude_location'                => '',
+                'exclude_specialty'               => '',
+                'exclude_gender'                  => '',
+                'exclude_extra_one'               => '',
+                'exclude_extra_two'               => '',
+                'exclude_extra_three'             => '',
+                'exclude_extra_four'              => '',
+                'exclude_extra_five'              => '',
                 'panel'                           => 'right',
                 'gs_teammembers_pop_clm'          => 'two',
                 'gs_member_connect'               => 'on',

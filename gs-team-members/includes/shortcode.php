@@ -302,93 +302,30 @@ class Shortcode {
 		    $args['gs_team_featured_priority_sort'] = true;
 		}
 	
-		if ( !empty($group) ) {
-			$args['tax_query'][] = [
-				'taxonomy' => 'gs_team_group',
-				'field'    => 'term_id',
-				'terms'    => explode( ',', $group ),
-			];
-		}
-	
-		if ( !empty($exclude_group) ) {
-			$args['tax_query'][] = [
-				'taxonomy' => 'gs_team_group',
-				'field'    => 'term_id',
-				'terms'    => explode( ',', $exclude_group ),
-				'operator' => 'NOT IN',
-			];
-		}
-	
-		if ( !empty($location) ) {
-			$args['tax_query'][] = [
-				'taxonomy' => 'gs_team_location',
-				'field'    => 'term_id',
-				'terms'    => explode( ',', $location ),
-			];
-		}
-	
-		if ( !empty($specialty) ) {
-			$args['tax_query'][] = [
-				'taxonomy' => 'gs_team_specialty',
-				'field'    => 'term_id',
-				'terms'    => explode( ',', $specialty ),
-			];
-		}
-	
-		if ( !empty($language) ) {
-			$args['tax_query'][] = [
-				'taxonomy' => 'gs_team_language',
-				'field'    => 'term_id',
-				'terms'    => explode( ',', $language ),
-			];
-		}
-	
-		if ( !empty($gender) ) {
-			$args['tax_query'][] = [
-				'taxonomy' => 'gs_team_gender',
-				'field'    => 'term_id',
-				'terms'    => explode( ',', $gender ),
-			];
-		}
-	
-		if ( !empty($include_extra_one) ) {
-			$args['tax_query'][] = [
-				'taxonomy' => 'gs_team_extra_one',
-				'field'    => 'term_id',
-				'terms'    => explode( ',', $include_extra_one ),
-			];
-		}
-	
-		if ( !empty($include_extra_two) ) {
-			$args['tax_query'][] = [
-				'taxonomy' => 'gs_team_extra_two',
-				'field'    => 'term_id',
-				'terms'    => explode( ',', $include_extra_two ),
-			];
-		}
-	
-		if ( !empty($include_extra_three) ) {
-			$args['tax_query'][] = [
-				'taxonomy' => 'gs_team_extra_three',
-				'field'    => 'term_id',
-				'terms'    => explode( ',', $include_extra_three ),
-			];
-		}
-	
-		if ( !empty($include_extra_four) ) {
-			$args['tax_query'][] = [
-				'taxonomy' => 'gs_team_extra_four',
-				'field'    => 'term_id',
-				'terms'    => explode( ',', $include_extra_four ),
-			];
-		}
-	
-		if ( !empty($include_extra_five) ) {
-			$args['tax_query'][] = [
-				'taxonomy' => 'gs_team_extra_five',
-				'field'    => 'term_id',
-				'terms'    => explode( ',', $include_extra_five ),
-			];
+		// Include and Exclude (Query tab): members must have one of the included terms and none of the excluded ones.
+		foreach ( Shortcode::taxonomy_query_keys() as $taxonomy => $keys ) {
+
+			if ( ! taxonomy_exists( $taxonomy ) ) continue;
+
+			$include = array_map( 'intval', string_to_array( (string) ( $settings[ $keys['include'] ] ?? '' ) ) );
+			$exclude = array_map( 'intval', string_to_array( (string) ( $settings[ $keys['exclude'] ] ?? '' ) ) );
+
+			if ( ! empty( $include ) ) {
+				$args['tax_query'][] = [
+					'taxonomy' => $taxonomy,
+					'field'    => 'term_id',
+					'terms'    => $include,
+				];
+			}
+
+			if ( ! empty( $exclude ) ) {
+				$args['tax_query'][] = [
+					'taxonomy' => $taxonomy,
+					'field'    => 'term_id',
+					'terms'    => $exclude,
+					'operator' => 'NOT IN',
+				];
+			}
 		}
 
 		if ( in_array( $gs_team_theme, ['gs_tm_theme7', 'gs_tm_theme9', 'gs_tm_theme12', 'gs_tm_theme13', 'gs_tm_theme14', 'gs_tm_theme15', 'gs_tm_theme16', 'gs_tm_theme19', 'gs_tm_theme21', 'gs_tm_theme21_dense', 'gs_tm_theme22', 'gs_tm_theme23', 'gs_tm_theme24', 'gs_tm_theme25', 'gs_tm_drawer2'] ) ) {
@@ -454,11 +391,11 @@ class Shortcode {
 					$args['posts_per_page'] = (int) $num;
 				} elseif ( 'on' === $gs_member_pagination ) {
 
-					if ( wp_doing_ajax() ) {
+					if ( wp_doing_ajax() && ! empty( $ajax_datas ) ) {
 
 						if ( 'ajax-pagination' === $pagination_type || 'normal-pagination' === $pagination_type ) {
-							$args["paged"] = (int) $ajax_datas['paged'];
-							$args['posts_per_page'] = (int) $ajax_datas['posts_per_page'];
+							$args["paged"] = isset( $ajax_datas['paged'] ) ? (int) $ajax_datas['paged'] : 1;
+							$args['posts_per_page'] = isset( $ajax_datas['posts_per_page'] ) ? (int) $ajax_datas['posts_per_page'] : (int) $team_per_page;
 
 						} elseif ( in_array( $pagination_type, ['load-more-button', 'load-more-scroll'], true ) && ! empty($ajax_datas['load_per_action']) ) {
 							$args['posts_per_page'] = (int) $ajax_datas['load_per_action'];
@@ -676,6 +613,8 @@ class Shortcode {
 		}
 	
 		$data_options = [
+			// Side the Grid Panel Slide design opens from. The panel library supports left or right only.
+			'panel_side' => ( isset( $panel ) && $panel === 'left' ) ? 'left' : 'right',
 			'search_through_all_fields' => $gs_member_search_all_fields,
 			'enable_clear_filters' => $gs_member_enable_clear_filters,
 			'reset_filters_text' => $gs_team_reset_filters_txt,
@@ -743,7 +682,8 @@ class Shortcode {
 			do_action( 'gs_team_template_before__loaded', $gs_team_theme );
 	
 			if ( ! gtm_fs()->is_paying_or_trial() ) {
-				require_once GSTEAM_PLUGIN_DIR . 'includes/restrict-template.php';
+				// Once per team, not once per page, so every team with a Pro design gets its note.
+				include GSTEAM_PLUGIN_DIR . 'includes/restrict-template.php';
 			}
 	
 			if ( $gs_team_theme == 'gs-grid-style-four') {
@@ -1224,6 +1164,27 @@ class Shortcode {
 
 		return ob_get_clean();
 	
+	}
+
+	/**
+	 * Include and Exclude setting keys for each taxonomy in the Query tab.
+	 *
+	 * @return array Taxonomy => [ 'include' => setting key, 'exclude' => setting key ].
+	 */
+	public static function taxonomy_query_keys() {
+		return [
+			'gs_team_group'       => [ 'include' => 'group',               'exclude' => 'exclude_group' ],
+			'gs_team_tag'         => [ 'include' => 'tag',                 'exclude' => 'exclude_tag' ],
+			'gs_team_language'    => [ 'include' => 'language',            'exclude' => 'exclude_language' ],
+			'gs_team_location'    => [ 'include' => 'location',            'exclude' => 'exclude_location' ],
+			'gs_team_specialty'   => [ 'include' => 'specialty',           'exclude' => 'exclude_specialty' ],
+			'gs_team_gender'      => [ 'include' => 'gender',              'exclude' => 'exclude_gender' ],
+			'gs_team_extra_one'   => [ 'include' => 'include_extra_one',   'exclude' => 'exclude_extra_one' ],
+			'gs_team_extra_two'   => [ 'include' => 'include_extra_two',   'exclude' => 'exclude_extra_two' ],
+			'gs_team_extra_three' => [ 'include' => 'include_extra_three', 'exclude' => 'exclude_extra_three' ],
+			'gs_team_extra_four'  => [ 'include' => 'include_extra_four',  'exclude' => 'exclude_extra_four' ],
+			'gs_team_extra_five'  => [ 'include' => 'include_extra_five',  'exclude' => 'exclude_extra_five' ],
+		];
 	}
 
 	public function get_shortcode_settings( $id, $is_preview = false, $inline_settings = null ) {

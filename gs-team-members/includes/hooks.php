@@ -9,7 +9,7 @@ class Hooks {
     public function __construct() {
         add_action( 'in_admin_header', [$this, 'disable_admin_notices'], PHP_INT_MAX );
         add_action( 'do_meta_boxes', [ $this, 'change_image_box' ] );        
-        add_filter( 'admin_post_thumbnail_html', [ $this, 'img_size_note' ] );        
+        add_filter( 'admin_post_thumbnail_html', [ $this, 'img_size_note' ], 10, 3 );        
         add_filter( 'single_template', [ $this, 'single_template' ], -1 );
         add_filter( 'archive_template', [ $this, 'archive_template' ], -1 );
         add_filter( 'plugin_action_links_' . plugin_basename(GSTEAM_PLUGIN_FILE), [ $this, 'pro_link' ] );
@@ -24,6 +24,7 @@ class Hooks {
         add_filter( 'post_type_archive_link', [ $this, 'post_type_archive_link' ], 2, 10 );
 
         register_activation_hook( GSTEAM_PLUGIN_FILE, [ $this, 'plugin_activate' ] );
+        add_action( 'admin_init', [ $this, 'maybe_redirect_to_welcome' ] );
 
     }
 
@@ -53,24 +54,64 @@ class Hooks {
         remove_all_actions( 'user_admin_notices' );
         remove_all_actions( 'admin_notices' );
         remove_all_actions( 'all_admin_notices' );
+
+        // The review prompt is the one notice these screens keep.
+        add_action( 'all_admin_notices', [ plugin()->review, 'render' ] );
     }
 
     public function change_image_box() {
         remove_meta_box('postimagediv', 'gs_team', 'side');
-        add_meta_box('postimagediv', __('Team Member Image'), 'post_thumbnail_meta_box', 'gs_team', 'side', 'low');
+        add_meta_box('postimagediv', __('Team Member Image', 'gsteam'), 'post_thumbnail_meta_box', 'gs_team', 'side', 'low');
     }
     
-    public function img_size_note($content) {
-        global $post_type, $post;
-    
-        if ($post_type == 'gs_team') {
-            if (!has_post_thumbnail($post->ID)) {
-                $content .= '<p>' . __('Recommended image size 400px X 400px for perfect view on various devices.', 'gsteam') . '</p>';
-            }
+    public function img_size_note( $content, $post_id = 0, $thumbnail_id = null ) {
+
+        // Use the post id: the box is redrawn over AJAX after an image is set or removed.
+        if ( 'gs_team' !== get_post_type( $post_id ) ) return $content;
+
+        $min_size = 400;
+        $size     = sprintf( '<strong>%1$d&nbsp;&times;&nbsp;%1$d&nbsp;px</strong>', $min_size );
+
+        // No image yet: show the guideline.
+        if ( (int) $thumbnail_id <= 0 ) {
+            return $content . $this->img_note( sprintf(
+                /* translators: %s: minimum photo size, e.g. 400 × 400 px */
+                esc_html__( 'Use a square photo, at least %s, so it stays sharp and lines up with other members on every screen.', 'gsteam' ),
+                $size
+            ) );
         }
-        return $content;
+
+        $meta   = wp_get_attachment_metadata( $thumbnail_id );
+        $width  = is_array( $meta ) && ! empty( $meta['width'] ) ? (int) $meta['width'] : 0;
+        $height = is_array( $meta ) && ! empty( $meta['height'] ) ? (int) $meta['height'] : 0;
+
+        // Size unknown (e.g. SVG), or the image fits: nothing to say.
+        if ( ! $width || ! $height ) return $content;
+
+        $is_square = abs( $width - $height ) <= max( $width, $height ) * 0.05;
+
+        if ( $is_square && min( $width, $height ) >= $min_size ) return $content;
+
+        return $content . $this->img_note( sprintf(
+            /* translators: 1: current image size, e.g. 1536 × 1024 px, 2: recommended size, e.g. 400 × 400 px */
+            esc_html__( 'This image is %1$s. A square photo of at least %2$s looks best and lines up with other members.', 'gsteam' ),
+            sprintf( '<strong>%d&nbsp;&times;&nbsp;%d&nbsp;px</strong>', $width, $height ),
+            $size
+        ), 'warning' );
     }
-    
+
+    private function img_note( $text, $type = 'info' ) {
+
+        $icon = 'warning' === $type ? 'dashicons-warning' : 'dashicons-info-outline';
+
+        return sprintf(
+            '<p class="gsteam-img-note gsteam-img-note--%s"><span class="dashicons %s" aria-hidden="true"></span><span>%s</span></p>',
+            esc_attr( $type ),
+            esc_attr( $icon ),
+            $text
+        );
+    }
+
     public function display_acf_fields() {
         include Template_Loader::locate_template('partials/gs-team-layout-acf-fields.php');
     }
@@ -144,11 +185,30 @@ class Hooks {
     
     // Plugin On Activation
     public function plugin_activate() {
+        update_option( 'gsteam_activation_redirect', 1 );
         plugin()->cpt->register();
         flush_rewrite_rules();
         GS_Team_Asset_Generator::getInstance()->assets_purge_all();
     }    
     
+    /**
+     * Open the Welcome page once, right after the plugin is activated. While Freemius
+     * still needs the opt-in answer it shows that screen first, then sends people to
+     * the Welcome page itself.
+     */
+    public function maybe_redirect_to_welcome() {
+
+        if ( ! get_option( 'gsteam_activation_redirect' ) ) return;
+
+        delete_option( 'gsteam_activation_redirect' );
+
+        if ( wp_doing_ajax() || is_network_admin() || isset( $_GET['activate-multi'] ) ) return;
+        if ( ! current_user_can( 'publish_pages' ) || gtm_fs()->is_activation_mode() ) return;
+
+        wp_safe_redirect( Welcome::get_page_url() );
+        exit;
+    }
+
     // Plugin On Loaded
     public function plugin_loaded() {
         Builder::maybe_create_shortcodes_table();
