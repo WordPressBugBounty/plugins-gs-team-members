@@ -96,7 +96,7 @@ class Welcome {
     }
 
     /**
-     * Expects the format: "= Version 2.8.5 [8th Nov 2026] =" followed by "* [Added]: Text." lines.
+     * Expects the format: "= Version 2.8.6 - Dec 8, 2026 =" followed by "* [Added]: Text." lines.
      * Anything before the first version heading is skipped.
      */
     private function parse_releases( $text, $limit ) {
@@ -107,13 +107,14 @@ class Welcome {
 
             $line = trim( $line );
 
-            if ( preg_match( '/^=\s*(?:Version\s+)?([^\[=]+?)\s*(?:\[(.+?)\])?\s*=$/i', $line, $match ) ) {
+            // "= Version 2.8.6 - Dec 8, 2026 =" or the older "= Version 2.8.5 [9th Nov 2026] =".
+            if ( preg_match( '/^=\s*(?:Version\s+)?(\d[\w.]*)\s*(?:(?:-|–|—)\s*(.+?)|\[(.+?)\])?\s*=$/iu', $line, $match ) ) {
 
                 if ( count( $releases ) >= $limit ) break;
 
                 $releases[] = [
                     'version' => $match[1],
-                    'date'    => isset( $match[2] ) ? $match[2] : '',
+                    'date'    => ! empty( $match[2] ) ? $match[2] : ( $match[3] ?? '' ),
                     'items'   => [],
                 ];
 

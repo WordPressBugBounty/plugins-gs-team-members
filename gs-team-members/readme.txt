@@ -5,7 +5,7 @@ Tags: team members, team showcase, team slider, team grid, staff directory
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.8.5
+Stable tag: 2.8.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -213,93 +213,61 @@ The free version gives you 15 grid, circle, horizontal, list and slider designs,
 
 == Changelog ==
 
-= Version 2.8.5 [9th Nov 2026] =
-* [Added]: Upgrade prompts for Pro designs, link types, pagination, staff directory filters, contact details, skills, bulk import, taxonomies and sort order.
-* [Added]: Pro options are greyed out in dropdowns and show an inline prompt when picked.
-* [Added]: Notes for every setting in the builder's General, Style and Query tabs.
-* [Added]: CSV format guide, sample CSV and documentation links on the Bulk Import page.
-* [Added]: Include and Exclude tabs in the Query settings, the Gutenberg block and the Elementor widget, with exclude for every taxonomy and include/exclude by tag.
-* [Added]: Shortcodes list shows the pages that use each shortcode, with search and pagination.
-* [Added]: Welcome page with usage steps, FAQ, user reviews and changelog, opened after activation.
-* [Added]: Go Pro page with a Free vs Pro comparison and plans that check out in the dashboard.
-* [Added]: Plugin version, and Pro or trial status, in the shortcode builder header.
-* [Added]: One-time review request on GS Team screens.
-* [Added]: GS Team Builder Elementor widget shows an upgrade prompt for Pro options and a More Typography (Pro) section.
-* [Added]: Read More Typography in the GS Team Builder Elementor widget.
-* [Improved]: Redesigned Shortcodes, Preferences, Taxonomies, Sort Order, Bulk Import, Demo Data and Export & Import pages.
-* [Improved]: New tab bar and aligned rows in the shortcode builder.
-* [Improved]: Builder tabs stay in one row on every screen size and scroll sideways on phones.
-* [Improved]: GS Team Shortcodes block toolbar redesigned, with Edit shortcode and New shortcode buttons.
-* [Improved]: GS Team Builder block now has Filter by Extra One to Five and Read More Typography.
-* [Improved]: GS Team Shortcodes Elementor widget selects the newest shortcode by default, with a redesigned notice when none is chosen.
-* [Updated]: Gutenberg blocks use block API version 3 for the iframe editor.
-* [Updated]: New intro video on the Welcome page and the plugin page.
-* [Improved]: Dropdowns mark the selected option and open scrolled to it.
-* [Improved]: Designs listed by family and number, with free designs first for free users.
-* [Improved]: Clearer text fields and dropdowns, with a visible focus state.
-* [Improved]: Clearer notes on the Preferences and Taxonomies pages.
-* [Improved]: The Pro design notice is now a small bar for admins and editors, and no longer covers the builder preview.
-* [Improved]: Renamed Import & Export to Export & Import.
-* [Improved]: Clearer message when a team has no members to show, with next steps for admins.
-* [Improved]: Demo data now has 6 tags, each shared by two members, so tag filters show results.
-* [Improved]: Company column in the All Members list, and a placeholder icon for members without a photo.
-* [Improved]: The Team Member Image box shows the photo size guide when no photo is set, warns when a photo is not square or under 400 × 400 px, and uses "Set member image" in place of "Set featured image".
-* [Improved]: Redesigned Help & Usage page, and tag filters on the GS Plugins Pro and Lite pages.
-* [Fixed]: Enable Taxonomy Archive now turns each taxonomy's term pages on and off.
-* [Fixed]: The Panel setting now sets the side the member panel slides in from.
-* [Fixed]: Locked builder options no longer open the GS Books Showcase pricing page.
-* [Fixed]: Re-importing demo members keeps their groups, tags and photos after demo members were edited.
-* [Fixed]: The admin menu now stays in view on long settings pages.
-* [Fixed]: Custom CSS sometimes showed as empty on the Preferences page.
-* [Fixed]: The Pro design notice named the wrong design and showed for only the first team on a page.
-* [Fixed]: Demo data listed Pro-only taxonomies to free users.
-* [Fixed]: Bulk import now marks failed members and can't be started twice.
-* [Fixed]: The Extra Four filter showed the Extra One note.
-* [Fixed]: X (Twitter) icon missing when another GS plugin loads an older Font Awesome.
-* [Fixed]: GS Team Shortcodes block preview stayed blank in the block editor.
-* [Fixed]: GS Team Builder block showed a raw key as the Filter Type note.
-* [Fixed]: GS Team Builder Elementor widget showed Extra filter toggles for taxonomies that are turned off.
-* [Fixed]: Fatal error with AJAX pagination when Members per page was empty.
-* [Fixed]: PHP warnings with AJAX filters and pagination in the Elementor editor.
-* [Fixed]: Load More and infinite scroll skipped members when Link Type was Drawer.
+= Version 2.8.6 - Dec 8, 2026 =
+* [Fixed]: Security fixes for the shortcode preview, admin requests, imports and sort order.
+* [Fixed]: Security fix for block and shortcode settings, reported by Raphael P. Cigana (WPScan).
+* [Fixed]: Bulk Import no longer stops on a badly formatted social link or skill.
+* [Updated]: Only editors and administrators can use the shortcode builder, Bulk Import and Sort Order.
 
-= Version 2.8.4 [29th Oct 2026] =
+= Version 2.8.5 - Nov 9, 2026 =
+* [Added]: Welcome and Go Pro pages.
+* [Added]: Shortcodes list shows where each shortcode is used, with search and pagination.
+* [Added]: Include and Exclude query settings for every taxonomy and tags.
+* [Added]: Notes for every builder setting and upgrade prompts for Pro options.
+* [Added]: Company column in the members list and a photo size guide for member images.
+* [Updated]: Redesigned admin pages, shortcode builder and Help & Usage page.
+* [Updated]: Gutenberg blocks and Elementor widgets get new options and use block API version 3.
+* [Updated]: New demo data with shared tags and a new intro video.
+* [Fixed]: Enable Taxonomy Archive, Panel side, demo re-import, bulk import and the block editor preview.
+* [Fixed]: X (Twitter) icon and a fatal error with AJAX pagination.
+
+= Version 2.8.4 - Oct 29, 2026 =
 * [Fixed]: Broken pricing links.
 
-= Version 2.8.3 [13th Oct 2026] =
+= Version 2.8.3 - Oct 13, 2026 =
 * [Fixed]: PHP object injection vulnerability in asset cache post meta.
 * [Updated]: Freemius SDK 2.13.5
 
-= Version 2.8.2 [6th Oct 2026] =
+= Version 2.8.2 - Oct 6, 2026 =
 * [Fixed]: Divi shortcode selector.
 * [Fixed]: Popup field condition.
 * [Improved]: Builder block visibility fields.
 * [Improved]: Premium option behavior.
 
-= Version 2.8.1 [22nd Sep 2026] =
+= Version 2.8.1 - Sep 22, 2026 =
 * [Added]: Gutenberg visual builder block.
 * [Added]: Elementor widget support.
 
-= Version 2.8.0 [15th Sep 2026] =
+= Version 2.8.0 - Sep 15, 2026 =
 * [Added]: Typography settings and font family support.
 
-= Version 2.7.22 [9th Sep 2026] =
+= Version 2.7.22 - Sep 9, 2026 =
 * [Added]: Grid 11 to the Themes V2 list to enable theme option access.
 * [Fixed]: Removed image wrapper height (Grid 11) for improved layout consistency.
 
-= Version 2.7.21 [16th Aug 2026] =
+= Version 2.7.21 - Aug 16, 2026 =
 * [Fixed]: Divi 5 module for GS Team Members.
 
-= Version 2.7.20 [9th Aug 2026] =
+= Version 2.7.20 - Aug 9, 2026 =
 * [Improved]: Divi module rewritten with Divi 5 structure.
 
-= Version 2.7.19 [2nd Aug 2026] =
+= Version 2.7.19 - Aug 2, 2026 =
 * [Added]: Carousel controls (Autoplay, Pause on Hover, Infinite Loop, Autoplay Speed, Autoplay Timeout, Items to Scroll).
 
-= Version 2.7.18 [29th Jul 2026] =
+= Version 2.7.18 - Jul 29, 2026 =
 * [Fixed]: Uncaught Error: Dependency Interface.
 
-= Version 2.7.17 [28th Jul 2026] =
+= Version 2.7.17 - Jul 28, 2026 =
 * [Added]: Advanced visibility controls for panels, drawers, popups, and taxonomies.
 * [Added]: Conditional visibility options with checkboxes and switchers.
 * [Added]: Improved popup controls (ribbon, featured badge, and element toggles).
@@ -312,106 +280,106 @@ The free version gives you 15 grid, circle, horizontal, list and slider designs,
 * [Updated]: Removed Divi 4 scripts.
 * [Updated]: Temporarily disabled single team block.
 
-= Version 2.7.16 [14th Jul 2026] =
+= Version 2.7.16 - Jul 14, 2026 =
 * [Added]: Dropdown device selector for column settings.
 * [Improved]: Drawer behavior with filter and link type conditions.
 * [Improved]: Code cleanup and performance optimizations.
 * [Updated]: Freemius SDK to the latest version 2.13.4
 
-= Version 2.7.15 [24th Jun 2026] =
+= Version 2.7.15 - Jun 24, 2026 =
 * [Fixed]: Panel and drawer issues in AJAX filter, AJAX scroll load, AJAX load more (button) & AJAX numbered pagination.
 
-= Version 2.7.14 [2nd Jun 2026] =
+= Version 2.7.14 - Jun 2, 2026 =
 * [Added]: Support for searching by designation, company name/website, phone number, land phone & email address in AJAX filter.
 * [Fixed]: Masonry ($.fn.masonry) conflict with WordPress core and other plugins.
 
-= Version 2.7.13 [28th Apr 2026] =
+= Version 2.7.13 - Apr 28, 2026 =
 * [Added]: Taxonomy and designation search support by name in AJAX filter.
 * [Added]: Extra condition layer to prevent undefined/null warnings.
 
-= Version 2.7.12 [19th Apr 2026] =
+= Version 2.7.12 - Apr 19, 2026 =
 * [Fixed]: Reset filters functionality in AJAX filter.
 * [Fixed]: Ribbon switcher issue.
 
-= Version 2.7.11 [10th Mar 2026] =
+= Version 2.7.11 - Mar 10, 2026 =
 * [Added]: Featured badge and switcher.
 * [Added]: Featured meta field.
 * [Fixed]: Swapping issue in featured order.
 * [Updated]: Freemius SDK 2.13.0
 
-= Version 2.7.10 [18th Feb 2026] =
+= Version 2.7.10 - Feb 18, 2026 =
 * [Added]: Event plugin's shortcode support.
 * [Fixed]: Autop Issue.
 * [Fixed]: Spelling Mistake.
 
-= Version 2.7.9 [21st Jan 2026] =
+= Version 2.7.9 - Jan 21, 2026 =
 * [Fixed]: Single Template's Responsive Issue.
 * [Fixed]: Slider Theme's Overflow Issue.
 
-= Version 2.7.8 [1st Jan 2026] =
+= Version 2.7.8 - Jan 1, 2026 =
 * [Fixed]: Designation for Panel Template.
 * [Fixed]: Panel's Margin conflict with Elementor.
 
-= Version 2.7.7 [22nd Dec 2025] =
+= Version 2.7.7 - Dec 22, 2025 =
 * [Fixed]: Ajax Update Issue.
 
-= Version 2.7.6 [3rd Nov 2025] =
+= Version 2.7.6 - Nov 3, 2025 =
 * [Fixed]: Table Style 5 shadow.
 
-= Version 2.7.5 [9th Oct 2025] =
+= Version 2.7.5 - Oct 9, 2025 =
 * [Fixed]: Table Theme Bugs.
 * [Fixed]: Popup Content on Table Theme.
 * [Fixed]: Pagination Load More Offset.
 * [Updated]: Removed Pagination from Table unsupported Themes.
 * [Updated]: Freemius SDK 2.12.2
 
-= Version 2.7.4 [7th Oct 2025] =
+= Version 2.7.4 - Oct 7, 2025 =
 * [Added]: Style Support for the Table Themes.
 
-= Version 2.7.3 [24th Sep 2025] =
+= Version 2.7.3 - Sep 24, 2025 =
 * [Added]: Filter Hook to Modify Terms Order.
 
-= Version 2.7.2 [18th Sep 2025] =
+= Version 2.7.2 - Sep 18, 2025 =
 * [Added]: Link Type support - Panel, Drawer, and Custom URL for *Grid Popup Theme*.
 
-= Version 2.7.1 [11th Sep 2025] =
+= Version 2.7.1 - Sep 11, 2025 =
 * [Added]: New Theme *Grid 11 (New - Pro)*.
 * [Fixed]: Responsive Issue.
 
-= Version 2.7.0 [26th Aug 2025] =
+= Version 2.7.0 - Aug 26, 2025 =
 * [Added]: Breadcrumb feature with on/off switcher.
 * [Fixed]: Conflict when using multiple shortcodes on the same page.
 * [Fixed]: Undefined variable errors.
 * [Fixed]: Popup column selector visibility issue in Popup Themes 1–5.
 * [Updated]: Pagination switcher now hidden for *Grid Filter with vCard* theme.
 
-= Version 2.6.9 [21st Jul 2025] =
+= Version 2.6.9 - Jul 21, 2025 =
 * [Added]: Term Sorting.
 * [Fixed]: Validation Issue.
 * [Fixed]: Filter Theme Prevent Default / Jumping to Top Issue.
 * [Fixed]: Script Loading Issue.
 * [Updated]: Freemius SDK 2.12.1
 
-= Version 2.6.8 [12th Jul 2025] =
+= Version 2.6.8 - Jul 12, 2025 =
 * [Fixed]: Freemius condition.
 
-= Version 2.6.7 [9th Jul 2025] =
+= Version 2.6.7 - Jul 9, 2025 =
 * [Added]: Numbered Pagination, AJAX Pagination, Load More Button, Infinite Scroll & AJAX Filter.
 * [Fixed]: Single Page Layout Broken Issue.
 
-= Version 2.6.6 [16th Jun 2025] =
+= Version 2.6.6 - Jun 16, 2025 =
 * [Fixed]: Javascript:void Links Issue.
 * [Fixed]: Scheme Error.
 
-= Version 2.6.5 [11th May 2025] =
+= Version 2.6.5 - May 11, 2025 =
 * [Fixed]: Widget Issue ( _load_textdomain_just_in_time ).
 * [Fixed]: Capability Issue.
 
-= Version 2.6.4 [15th Apr 2025] =
+= Version 2.6.4 - Apr 15, 2025 =
 * [Fixed]: Incorrect text in extra taxonomy labels.
 * [Fixed]: Issues with exporting team member data.
 
-= Version 2.6.3 [9th Apr 2025] =
+= Version 2.6.3 - Apr 9, 2025 =
 * [Fixed]: Unauthenticated Arbitrary Shortcode Execution.
 
 = Version 2.6.2 - Feb 27, 2025 =
@@ -427,6 +395,9 @@ The free version gives you 15 grid, circle, horizontal, list and slider designs,
 See [changelog.txt](https://plugins.trac.wordpress.org/browser/gs-team-members/trunk/changelog.txt) for all releases before 2.6.0.
 
 == Upgrade Notice ==
+
+= 2.8.6 =
+Security release: fixes a cross-site scripting issue in the shortcode preview and adds permission checks to several admin requests. Please update.
 
 = 2.8.5 =
 Redesigned settings pages and clearer notes. Enable Taxonomy Archive now works, so check it is on for any taxonomy whose term pages should stay public.

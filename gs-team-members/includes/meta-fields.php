@@ -400,8 +400,13 @@ class Meta_Fields {
 
 		if (!empty($social_icons = $_POST['gstm-team-icon']) && !empty($social_links = $_POST['gstm-team-link'])) {
 
-			$social_icons = array_map('sanitize_text_field', $social_icons);
-			$social_links = array_map('sanitize_text_field', $social_links);
+			$social_icons = array_map('sanitize_text_field', (array) $social_icons);
+
+			// Links are URLs (or an email address for the envelope icon), never script URLs.
+			$social_links = array_map(function ($link) use ($social_icons) {
+				$link = sanitize_text_field($link);
+				return is_email($link) ? $link : esc_url_raw($link);
+			}, (array) $social_links);
 
 			$newdata = array_map(function ($icon, $link) {
 				if (!empty($icon) && !empty($link)) return ['icon' => $icon, 'link' => $link];
@@ -461,7 +466,7 @@ class Meta_Fields {
 			update_post_meta($post_id, '_gs_com_website', esc_url_raw($_POST['gs_com_website']));
 			update_post_meta($post_id, '_gs_land', sanitize_text_field($_POST['gs_land']));
 			update_post_meta($post_id, '_gs_cell', sanitize_text_field($_POST['gs_cell']));
-			update_post_meta($post_id, '_gs_email', sanitize_text_field($_POST['gs_email']));
+			update_post_meta($post_id, '_gs_email', sanitize_email(wp_unslash($_POST['gs_email'])));
 			update_post_meta($post_id, '_gs_cc', sanitize_text_field($_POST['gs_cc']));
 			update_post_meta($post_id, '_gs_bcc', sanitize_text_field($_POST['gs_bcc']));
 			update_post_meta($post_id, '_gs_address', sanitize_text_field($_POST['gs_address']));
@@ -477,7 +482,7 @@ class Meta_Fields {
 			}
 
 			$meta_key = 'second_featured_img';
-			update_post_meta($post_id, $meta_key, sanitize_text_field($_POST[$meta_key]));
+			update_post_meta($post_id, $meta_key, absint($_POST[$meta_key]));
 		}
 	}
 }

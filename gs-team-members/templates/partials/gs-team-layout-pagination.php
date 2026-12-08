@@ -1,6 +1,11 @@
 <?php
 
 namespace GSTEAM;
+
+/**
+ * Protect direct access
+ */
+if ( ! defined( 'ABSPATH' ) ) exit;
 /**
  * GS Team - Layout Pagination
  * @author GS Plugins <hello@gsplugins.com>

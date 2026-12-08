@@ -106,6 +106,7 @@ sortable_terms_table.sortable( {
 		// Go do the sorting stuff via ajax
 		jQuery.post( ajaxurl, {
 			action: 'gs_team_reordering_terms',
+			_ajax_nonce: ( window.gsTeamTermOrder && window.gsTeamTermOrder.nonce ) || '',
 			id:     termid,
 			previd: prevtermid,
 			nextid: nexttermid,
@@ -176,6 +177,7 @@ function term_order_update_callback( response, post ) {
 	if ( changes.next ) {
 		jQuery.post( ajaxurl, {
 			action:  'gs_team_reordering_terms',
+			_ajax_nonce: ( window.gsTeamTermOrder && window.gsTeamTermOrder.nonce ) || '',
 			id:       changes.next['id'],
 			previd:   changes.next['previd'],
 			nextid:   changes.next['nextid'],

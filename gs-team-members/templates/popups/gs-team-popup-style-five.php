@@ -1,5 +1,10 @@
 <?php
 namespace GSTEAM;
+
+/**
+ * Protect direct access
+ */
+if ( ! defined( 'ABSPATH' ) ) exit;
 /**
  * GS Team - Single Template 
  * @author GS Plugins <hello@gsplugins.com>

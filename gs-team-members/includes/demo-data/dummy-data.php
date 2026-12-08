@@ -137,6 +137,10 @@ if ( ! class_exists( 'Dummy_Data' ) ) {
 
             if ( get_option('gs_team_autoimport_done') == true ) return;
 
+            // admin_init also runs for anonymous admin-ajax.php requests (the front-end filters),
+            // so only someone who manages the plugin may start the first-run demo import.
+            if ( ! current_user_can( 'publish_pages' ) ) return;
+
             $team_members = get_posts([
                 'numberposts' => -1,
                 'post_type' => 'gs_team',

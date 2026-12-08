@@ -78,11 +78,61 @@ class Import_Export {
         return @rmdir($dir);
     }
 
+    /**
+     * Extract only what an export contains: data.json and attachments/<media file>.
+     * Anything else (other paths, "..", scripts, oversized archives) is refused, so
+     * a crafted zip can not drop files outside the import folder or into the web root.
+     */
+    private function extract_safely( \ZipArchive $zip, $dir ) {
+
+        $max_entries = 2000;
+        $max_bytes   = 512 * MB_IN_BYTES;
+
+        if ( $zip->numFiles < 1 || $zip->numFiles > $max_entries ) return false;
+
+        $total = 0;
+        $names = [];
+
+        for ( $i = 0; $i < $zip->numFiles; $i++ ) {
+
+            $stat = $zip->statIndex( $i );
+
+            if ( ! $stat ) return false;
+
+            $name = str_replace( '\\', '/', $stat['name'] );
+
+            // Folder entries carry no data.
+            if ( substr( $name, -1 ) === '/' ) continue;
+
+            if ( false !== strpos( $name, '..' ) || false !== strpos( $name, "\0" ) || '/' === substr( $name, 0, 1 ) || false !== strpos( $name, ':' ) ) return false;
+
+            if ( 'data.json' === $name ) {
+                $names[] = $stat['name'];
+            } elseif ( 0 === strpos( $name, 'attachments/' ) && substr_count( $name, '/' ) === 1 ) {
+                $check = wp_check_filetype( basename( $name ) );
+                if ( empty( $check['ext'] ) ) return false;
+                $names[] = $stat['name'];
+            } else {
+                return false;
+            }
+
+            $total += (int) $stat['size'];
+
+            if ( $total > $max_bytes ) return false;
+        }
+
+        if ( ! in_array( 'data.json', $names, true ) ) return false;
+
+        return $zip->extractTo( $dir, $names );
+    }
+
     public function save_imported_file() {
 
         $import_file     = $_FILES['import_file'];
         $file_tmp_path   = $import_file['tmp_name'];
-        $file_name       = $import_file['name'];
+        $file_name       = sanitize_file_name( $import_file['name'] );
+
+        if ( empty( $file_tmp_path ) || ! is_uploaded_file( $file_tmp_path ) ) wp_send_json_error(__('File upload failed', 'gsteam'), 400);
         $file_name_cmps  = explode(".", $file_name);
         $file_extension  = strtolower(end($file_name_cmps));
 
@@ -99,9 +149,13 @@ class Import_Export {
         if (move_uploaded_file($file_tmp_path, $dest_file_path)) {
             $zip = new \ZipArchive;
             if ($zip->open($dest_file_path) === true) {
-                $zip->extractTo($upload_file_dir);
+                $extracted = $this->extract_safely($zip, $upload_file_dir);
                 $zip->close();
                 unlink($dest_file_path);
+                if ( ! $extracted ) {
+                    $this->delete_directory($upload_file_dir);
+                    wp_send_json_error(__('Invalid file', 'gsteam'), 400);
+                }
             } else {
                 wp_send_json_error(__('File upload failed', 'gsteam'), 400);
             }
@@ -226,7 +280,11 @@ class Import_Export {
 
     public function import__terms($terms) {
 
+        $taxonomies = $this->get_taxonomy_list();
+
         foreach ($terms as $term) {
+
+            if ( ! is_array( $term ) || empty( $term['taxonomy'] ) || ! in_array( $term['taxonomy'], $taxonomies, true ) ) continue;
 
             $term_data = array(
                 'slug' => $term['slug'],
@@ -252,9 +310,20 @@ class Import_Export {
 
         foreach ($attachments as $attachment) {
 
-            $file = $this->upload_dir . '/attachments/' . $attachment['file_name'];
+            $file = $this->upload_dir . '/attachments/' . basename( (string) ( $attachment['file_name'] ?? '' ) );
 
-            if (!file_exists($file)) continue;
+            if (!is_file($file)) continue;
+
+            // Never read anything outside the extracted folder.
+            $real_file = realpath( $file );
+            $real_base = realpath( $this->upload_dir . '/attachments' );
+
+            if ( ! $real_file || ! $real_base || 0 !== strpos( $real_file, $real_base . DIRECTORY_SEPARATOR ) ) continue;
+
+            // Only real media: the same file type check the media library uses.
+            $check = wp_check_filetype( basename( $file ) );
+
+            if ( empty( $check['ext'] ) ) continue;
 
             $mirror = wp_upload_bits(basename($file), null, file_get_contents($file));
 
@@ -287,9 +356,29 @@ class Import_Export {
 
     public function import__posts($posts) {
 
+        $post_fields = [ 'ID', 'post_date', 'post_date_gmt', 'post_content', 'post_title', 'post_excerpt', 'post_status', 'comment_status', 'ping_status', 'post_name', 'post_modified', 'post_modified_gmt', 'menu_order', 'tax_input', 'meta_input' ];
+
         foreach ($posts as $post) {
 
-            $meta_input = $post['meta_input'];
+            if ( ! is_array( $post ) ) continue;
+
+            // Only known fields, and always a team member. The file can not choose the post type, author or parent.
+            $post = array_intersect_key( $post, array_flip( $post_fields ) );
+
+            $post['post_type'] = 'gs_team';
+
+            if ( empty( $post['post_status'] ) || ! in_array( $post['post_status'], [ 'publish', 'draft', 'pending', 'private', 'future' ], true ) ) {
+                $post['post_status'] = 'publish';
+            }
+
+            $post['tax_input'] = isset( $post['tax_input'] ) && is_array( $post['tax_input'] ) ? $post['tax_input'] : [];
+
+            $meta_input = isset( $post['meta_input'] ) && is_array( $post['meta_input'] ) ? $post['meta_input'] : [];
+
+            // Only the meta keys this plugin owns.
+            $meta_input = array_filter( $meta_input, function( $key ) {
+                return (bool) preg_match( '/^(_gs_[a-z0-9_]+|gs_social|gs_skill|second_featured_img|_thumbnail_id)$/', (string) $key );
+            }, ARRAY_FILTER_USE_KEY );
 
             $meta_input = array_map(function($value) {
                 if ( !empty($value) ) {
@@ -302,7 +391,7 @@ class Import_Export {
                 return '';
             }, $meta_input);
 
-            $meta_input['_gs_team_import_id'] = $post['ID'];
+            $meta_input['_gs_team_import_id'] = isset( $post['ID'] ) ? (int) $post['ID'] : 0;
 
             unset($post['ID']);
 
@@ -400,8 +489,9 @@ class Import_Export {
             // Set the new shortcode settings
             $shortcode['shortcode_settings'] = json_encode($shortcode_settings);
             
-            // Unset the ID
-            unset($shortcode['id']);
+            // Unset the ID, keep only the known columns
+            $shortcode = array_intersect_key( $shortcode, array_flip( [ 'shortcode_name', 'shortcode_settings', 'created_at', 'updated_at' ] ) );
+            $shortcode['shortcode_name'] = isset( $shortcode['shortcode_name'] ) ? sanitize_text_field( $shortcode['shortcode_name'] ) : '';
 
             // Insert the shortcode
             $wpdb->insert($wpdb->prefix . 'gs_team', $shortcode, [

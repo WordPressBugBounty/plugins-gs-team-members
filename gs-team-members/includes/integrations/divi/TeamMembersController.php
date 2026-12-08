@@ -137,7 +137,8 @@ class TeamMembersController {
 				sprintf(
 					/* translators: %s: error message */
 					__( 'Failed to render shortcode: %s', 'gsteam' ),
-					$exception->getMessage()
+					// Internal details (paths, class names) only when debugging.
+					( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? $exception->getMessage() : __( 'Unexpected error.', 'gsteam' )
 				),
 				[ 'status' => 500 ]
 			);

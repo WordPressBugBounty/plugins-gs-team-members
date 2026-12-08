@@ -1,6 +1,11 @@
 <?php
 
 namespace GSTEAM;
+
+/**
+ * Protect direct access
+ */
+if ( ! defined( 'ABSPATH' ) ) exit;
 /**
  * GS Team - Layout Social Links
  * @author GS Plugins <hello@gsplugins.com>
@@ -38,7 +43,7 @@ if ( $can_show_social ) : ?>
         } ?>
 
         <li>
-            <?php printf( '<a class="%s" href="%s" target="_blank" itemprop="sameAs"><i class="%s"></i></a>', esc_attr($linkclass), esc_url($link), esc_attr($social['icon']) ); ?>
+            <?php printf( '<a class="%s" href="%s" target="_blank" rel="noopener noreferrer" itemprop="sameAs"><i class="%s"></i></a>', esc_attr($linkclass), esc_url($link), esc_attr($social['icon']) ); ?>
         </li>
 
     <?php endforeach; ?>

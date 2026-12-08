@@ -1,5 +1,10 @@
 <?php
 namespace GSTEAM;
+
+/**
+ * Protect direct access
+ */
+if ( ! defined( 'ABSPATH' ) ) exit;
 use FLBuilderModule;
 
 class Beaver extends FLBuilderModule {

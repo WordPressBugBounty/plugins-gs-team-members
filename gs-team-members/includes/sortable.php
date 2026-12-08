@@ -40,7 +40,7 @@ class Sortable {
 
 		if (!$this->is_pro()) wp_send_json_error();
 
-		if (empty($_POST['_nonce']) || !wp_verify_nonce($_POST['_nonce'], '_gsteam_update_order_gs_')) {
+		if (empty($_POST['_nonce']) || !wp_verify_nonce($_POST['_nonce'], '_gsteam_update_order_gs_') || !current_user_can('publish_pages')) {
 			wp_send_json_error(__('Unauthorised Request', 'gsteam'), 401);
 		}
 
@@ -49,7 +49,12 @@ class Sortable {
 		$order = explode(',', sanitize_text_field($_POST['order']));
 		$counter = 0;
 
+		$taxonomies = get_object_taxonomies('gs_team');
+
 		foreach ($order as $term_id) {
+			// Only GS Team terms; never reorder another plugin's or WordPress's terms.
+			$term = get_term((int) $term_id);
+			if (!$term || is_wp_error($term) || !in_array($term->taxonomy, $taxonomies, true)) continue;
 			$wpdb->update($wpdb->terms, array('term_order' => $counter), array('term_id' => (int) $term_id));
 			$counter++;
 		}
@@ -64,11 +69,11 @@ class Sortable {
 
 		if (!$this->is_pro()) wp_send_json_error();
 
-		if (empty($_POST['_nonce']) || !wp_verify_nonce($_POST['_nonce'], '_gsteam_update_order_gs_')) {
+		if (empty($_POST['_nonce']) || !wp_verify_nonce($_POST['_nonce'], '_gsteam_update_order_gs_') || !current_user_can('publish_pages')) {
 			wp_send_json_error(__('Unauthorised Request', 'gsteam'), 401);
 		}
 
-		$order = explode(',', sanitize_text_field($_POST['order']));
+		$order = array_map('sanitize_key', explode(',', sanitize_text_field(wp_unslash($_POST['order'] ?? ''))));
 		update_option('gs_team_filters_order', $order);
 
 		wp_send_json_success();
@@ -130,16 +135,18 @@ class Sortable {
 	 */
 	public function update_team_members_order() {
 
-		if (empty($_POST['_nonce']) || !wp_verify_nonce($_POST['_nonce'], '_gsteam_update_order_gs_')) {
+		if (empty($_POST['_nonce']) || !wp_verify_nonce($_POST['_nonce'], '_gsteam_update_order_gs_') || !current_user_can('publish_pages')) {
 			wp_send_json_error(__('Unauthorised Request', 'gsteam'), 401);
 		}
 
 		global $wpdb;
 
-		$order = explode(',', $_POST['order']);
+		$order = array_map('absint', explode(',', sanitize_text_field(wp_unslash($_POST['order'] ?? ''))));
 		$counter = 0;
 
 		foreach ($order as $post_id) {
+			// Only team members; never reorder other posts or pages.
+			if ('gs_team' !== get_post_type($post_id)) continue;
 			$wpdb->update($wpdb->posts, array('menu_order' => $counter), array('ID' => (int) $post_id));
 			$counter++;
 		}

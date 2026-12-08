@@ -1,6 +1,11 @@
 <?php
 
 namespace GSTEAM;
+
+/**
+ * Protect direct access
+ */
+if ( ! defined( 'ABSPATH' ) ) exit;
 /**
  * GS Team - Layout Popup
  * @author GS Plugins <hello@gsplugins.com>
@@ -41,7 +46,7 @@ if ( $_drawer_enabled ) $gs_row_classes[] = 'gstm-gridder gstm-gridder-' . $draw
 			if ( $enable_scroll_animation == 'on' ) $classes[] = 'cbp-so-section';
 
 			$single_item_attr = '';
-			if ( $_drawer_enabled ) $single_item_attr = sprintf( 'data-griddercontent="#gs-team-drawer-%s-%s"', get_the_ID(), $id );
+			if ( $_drawer_enabled ) $single_item_attr = sprintf( 'data-griddercontent="#gs-team-drawer-%s-%s"', get_the_ID(), esc_attr( $id ) );
 
 			?>
 			
@@ -65,13 +70,13 @@ if ( $_drawer_enabled ) $gs_row_classes[] = 'gstm-gridder gstm-gridder-' . $draw
 							if ( $gs_member_link_type == 'single_page' ) {
 								printf( '<a href="%s">', get_the_permalink() );
 							} else if ( $gs_member_link_type == 'popup' ) {
-								printf( '<a class="gs_team_pop open-popup-link" data-mfp-src="#gs_team_popup_%s_%s" href="#">', get_the_ID(), $id );
+								printf( '<a class="gs_team_pop open-popup-link" data-mfp-src="#gs_team_popup_%s_%s" href="#">', get_the_ID(), esc_attr( $id ) );
 							}  else if ($gs_member_link_type == 'panel') {
-								printf('<a class="gs_team_pop gs_team_panelslide_link" id="gsteamlink_%1$s_%2$s" href="#gsteam_%1$s_%2$s">', get_the_ID(), $id);
+								printf('<a class="gs_team_pop gs_team_panelslide_link" id="gsteamlink_%1$s_%2$s" href="#gsteam_%1$s_%2$s">', get_the_ID(), esc_attr( $id ));
 							} else if ($gs_member_link_type == 'drawer') {
 								printf('<a class="gs_team_drawer" href="%s">', get_the_permalink());
 							} else if ($gs_member_link_type == 'custom') {
-								$target = is_internal_url($custom_page_link) ? '' : 'target="_blank"';
+								$target = is_internal_url($custom_page_link) ? '' : 'target="_blank" rel="noopener noreferrer"';
 								printf('<a %s href="%s">', $target, esc_url($custom_page_link));
 							}
 						}

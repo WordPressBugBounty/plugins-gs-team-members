@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * Protect direct access
+ */
+if ( ! defined( 'ABSPATH' ) ) exit;
+
 require_once plugin_dir_path( __FILE__ ) . 'gs-plugins-common-pages.php';
 
 new GS_Team_Common_Pages([

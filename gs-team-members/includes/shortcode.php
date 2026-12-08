@@ -33,14 +33,87 @@ class Shortcode {
 	}
 
 	
+	/**
+	 * Shortcode IDs are used in HTML attributes, element IDs, transient keys and
+	 * query args. Keep letters, numbers, "_" and "-" only.
+	 */
+	public static function sanitize_shortcode_id( $id ) {
+		if ( ! is_scalar( $id ) ) return '';
+		return preg_replace( '/[^A-Za-z0-9_\-]/', '', (string) $id );
+	}
+
+	/**
+	 * Settings that only live in a transient (builder preview, blocks, Ajax) are
+	 * stored under our own prefix, so a shortcode ID can never point at, read or
+	 * overwrite a transient that belongs to WordPress or another plugin.
+	 */
+	public static function settings_transient_key( $id ) {
+		return substr( 'gsteam_cfg_' . self::sanitize_shortcode_id( $id ), 0, 160 );
+	}
+
+	/**
+	 * Front-end Ajax requests are anonymous, and the nonce is printed on every
+	 * page, so every value in them is untrusted. Clamp the numbers.
+	 */
+	private static function ajax_int( $key, $max = null, $min = 0 ) {
+		$value = isset( $_POST[ $key ] ) && is_scalar( $_POST[ $key ] ) ? (int) $_POST[ $key ] : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked by the caller.
+		$value = max( $min, $value );
+		if ( null !== $max ) $value = min( $max, $value );
+		return $value;
+	}
+
+	private static function ajax_max_per_page() {
+		return max( 1, (int) apply_filters( 'gs_team_ajax_max_items', 1000 ) );
+	}
+
+	/**
+	 * Only known filter keys, only plain text (or a list of plain text) values.
+	 */
+	private static function ajax_filters() {
+
+		$raw = isset( $_POST['filters'] ) ? wp_unslash( $_POST['filters'] ) : []; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized below.
+
+		if ( ! is_array( $raw ) ) return [];
+
+		$allowed = [
+			'search', 'tagSearch', 'companySearch', 'designation', 'group', 'language', 'location',
+			'gender', 'specialty', 'extra_one', 'extra_two', 'extra_three', 'extra_four', 'extra_five',
+		];
+
+		$filters = [];
+
+		foreach ( $allowed as $key ) {
+
+			if ( ! isset( $raw[ $key ] ) ) continue;
+
+			$value = $raw[ $key ];
+
+			if ( is_array( $value ) ) {
+				$value = array_values( array_filter( array_map( function ( $v ) {
+					return is_scalar( $v ) ? sanitize_text_field( (string) $v ) : '';
+				}, array_slice( $value, 0, 50 ) ), 'strlen' ) );
+			} elseif ( is_scalar( $value ) ) {
+				$value = sanitize_text_field( (string) $value );
+			} else {
+				continue;
+			}
+
+			if ( $value === '' || $value === [] ) continue;
+
+			$filters[ $key ] = $value;
+		}
+
+		return $filters;
+	}
+
 	public function filter_team_members(){
 		if( ! check_ajax_referer('gsteam_user_action') ) wp_send_json_error( __('Unauthorised Request', 'gsteam'), 401 );
 
-		$shortcode_id = $_POST['shortcode_id'];
+		$shortcode_id = self::sanitize_shortcode_id( $_POST['shortcode_id'] ?? '' );
 		$is_preview = is_numeric($shortcode_id) ? false : true;
 		
-		$filters = $_POST['filters'];
-		$posts_per_page = (int) $_POST['posts_per_page'];
+		$filters = self::ajax_filters();
+		$posts_per_page = self::ajax_int( 'posts_per_page', self::ajax_max_per_page() );
 		
 		$team_members = $this->shortcode( array( 'id'=> $shortcode_id, 'preview' => $is_preview ), array( 'filters' => $filters, 'posts_per_page' => $posts_per_page, 'paged' => '' ) );
 
@@ -55,12 +128,12 @@ class Shortcode {
 	public function load_more_team_members(){
 		if( ! check_ajax_referer('gsteam_user_action') ) wp_send_json_error( __('Unauthorised Request', 'gsteam'), 401 );
 
-		$shortcode_id = $_POST['shortcodeId'];
+		$shortcode_id = self::sanitize_shortcode_id( $_POST['shortcodeId'] ?? '' );
 		$is_preview = is_numeric($shortcode_id) ? false : true;
 
-		$filters = isset( $_POST['filters'] ) ? $_POST['filters'] : array();
-		$load_per_action = $_POST['loadPerAction'];
-		$offset = $_POST['offset'];
+		$filters = self::ajax_filters();
+		$load_per_action = self::ajax_int( 'loadPerAction', self::ajax_max_per_page() );
+		$offset = self::ajax_int( 'offset', 100000 );
 		
 		$team_members = $this->shortcode( array( 'id'=> $shortcode_id, 'preview' => $is_preview ), array( 'filters' => $filters, 'load_per_action' => $load_per_action, 'offset' => $offset ) );
 
@@ -73,13 +146,13 @@ class Shortcode {
 	public function ajax_pagination(){
 		if( ! check_ajax_referer('gsteam_user_action') ) wp_send_json_error( __('Unauthorised Request', 'gsteam'), 401 );
 
-		$shortcode_id = $_POST['shortcode_id'];
+		$shortcode_id = self::sanitize_shortcode_id( $_POST['shortcode_id'] ?? '' );
 		$is_preview = is_numeric($shortcode_id) ? false : true;
 
-		$posts_per_page = (int) $_POST['posts_per_page'];
-		$paged = $_POST['paged'];
+		$posts_per_page = self::ajax_int( 'posts_per_page', self::ajax_max_per_page() );
+		$paged = self::ajax_int( 'paged', 100000, 1 );
 
-		$filters = isset( $_POST['filters'] ) ? $_POST['filters'] : array();
+		$filters = self::ajax_filters();
 		
 		$team_members = $this->shortcode( array( 'id'=> $shortcode_id, 'preview' => $is_preview ), array( 'filters' => $filters, 'paged' => $paged, 'posts_per_page' => $posts_per_page ) );
 
@@ -127,13 +200,13 @@ class Shortcode {
 	function add_company_search_element( $theme ) {
 		if ( in_array( $theme, ['gs_tm_theme21_dense'] ) ) return;
 		$tag = 'span';
-		printf( '<%1$s class="gs-team-member--company" style="display:none!important">%2$s</%1$s>', $tag, get_post_meta( get_the_ID(), '_gs_com', true ) );
+		printf( '<%1$s class="gs-team-member--company" style="display:none!important">%2$s</%1$s>', $tag, esc_html( get_post_meta( get_the_ID(), '_gs_com', true ) ) );
 	}
 
 	function add_zip_codes_search_element( $theme ) {
 		if ( in_array( $theme, ['gs_tm_theme21_dense'] ) ) return;
 		$tag = 'span';
-		printf( '<%1$s class="gs-team-member--zip-codes" style="display:none!important">%2$s</%1$s>', $tag, get_post_meta( get_the_ID(), '_gs_zip_code', true ) );
+		printf( '<%1$s class="gs-team-member--zip-codes" style="display:none!important">%2$s</%1$s>', $tag, esc_html( get_post_meta( get_the_ID(), '_gs_zip_code', true ) ) );
 	}
 
 	function add_tags_search_element( $theme ) {
@@ -141,9 +214,9 @@ class Shortcode {
 		$tag = 'span';
 
         $terms = get_the_terms( get_the_ID(), 'gs_team_tag' );
-        $terms = join( ' ', wp_list_pluck($terms, 'name') );
-		
-		printf( '<%1$s class="gs-team-member--tags" style="display:none!important">%2$s</%1$s>', $tag, $terms );
+        $terms = ( empty( $terms ) || is_wp_error( $terms ) ) ? '' : join( ' ', wp_list_pluck($terms, 'name') );
+
+		printf( '<%1$s class="gs-team-member--tags" style="display:none!important">%2$s</%1$s>', $tag, esc_html( $terms ) );
 	}
 	
 	function shortcode( $atts, $ajax_datas = array() ) {
@@ -169,16 +242,20 @@ class Shortcode {
 
 			// Persist for ajax filter / pagination / load-more (non-numeric IDs use transient path).
 			set_transient(
-				$atts['id'],
+				self::settings_transient_key( $atts['id'] ),
 				plugin()->builder->validate_shortcode_settings( $inline_settings ),
 				0
 			);
 		}
 
+		// The ID ends up in HTML attributes, element IDs, option/transient keys and
+		// query args, so only letters, numbers, "_" and "-" are ever allowed.
+		$atts['id'] = isset( $atts['id'] ) ? self::sanitize_shortcode_id( $atts['id'] ) : '';
+
 		if ( empty( $atts['id'] ) ) {
 			return __( 'No shortcode ID found', 'gsteam' );
 		}
-	
+
 		$is_preview = ! empty( $atts['preview'] );
 	
 		$settings = (array) $this->get_shortcode_settings( $atts['id'], $is_preview, $inline_settings );
@@ -675,7 +752,7 @@ class Shortcode {
 	
 		ob_start(); ?>
 		
-		<div id="gs_team_area_<?php echo esc_attr($id); ?>" data-shortcode-id="<?php echo esc_attr($id); ?>" class="wrap gs_team_area gs_team_loading <?php echo esc_attr($theme_class); ?> <?php echo esc_attr($img_effect_class); ?>" data-options='<?php echo json_encode($data_options); ?>' style="visibility: hidden; opacity: 0;">
+		<div id="gs_team_area_<?php echo esc_attr($id); ?>" data-shortcode-id="<?php echo esc_attr($id); ?>" class="wrap gs_team_area gs_team_loading <?php echo esc_attr($theme_class); ?> <?php echo esc_attr($img_effect_class); ?>" data-options="<?php echo esc_attr( wp_json_encode( $data_options ) ); ?>" style="visibility: hidden; opacity: 0;">
 	
 			<?php
 	
@@ -1211,7 +1288,7 @@ class Shortcode {
 		}
 
 		if ( $is_preview ) {
-			$preview_settings = plugin()->builder->validate_shortcode_settings( get_transient( $id ) );
+			$preview_settings = plugin()->builder->validate_shortcode_settings( get_transient( self::settings_transient_key( $id ) ) );
 			return array_merge( $default_settings, (array) $preview_settings, [
 				'id'         => $id,
 				'is_preview' => $is_preview,
@@ -1220,7 +1297,7 @@ class Shortcode {
 
 		// Block settings recovered for ajax (gstb_* IDs stored as transients).
 		if ( is_string( $id ) && strpos( $id, 'gstb_' ) === 0 ) {
-			$stored = get_transient( $id );
+			$stored = get_transient( self::settings_transient_key( $id ) );
 
 			if ( ! empty( $stored ) && is_array( $stored ) ) {
 				return array_merge( $default_settings, plugin()->builder->validate_shortcode_settings( $stored ), [

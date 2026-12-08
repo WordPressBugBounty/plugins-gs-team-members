@@ -1,6 +1,11 @@
 <?php
 
 namespace GSTEAM;
+
+/**
+ * Protect direct access
+ */
+if ( ! defined( 'ABSPATH' ) ) exit;
 /**
  * GS Team - Layout Grid Two
  * @author GS Plugins <hello@gsplugins.com>
@@ -42,7 +47,7 @@ if ( $_drawer_enabled ) $gs_row_classes[] = 'gstm-gridder gstm-gridder-' . $draw
 			if ( $enable_scroll_animation == 'on' ) $classes[] = 'cbp-so-section';
 
 			$single_item_attr = '';
-			if ( $_drawer_enabled ) $single_item_attr = sprintf( 'data-griddercontent="#gs-team-drawer-%s-%s"', get_the_ID(), $id );
+			if ( $_drawer_enabled ) $single_item_attr = sprintf( 'data-griddercontent="#gs-team-drawer-%s-%s"', get_the_ID(), esc_attr( $id ) );
 
 			?>
 

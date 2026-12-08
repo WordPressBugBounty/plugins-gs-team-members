@@ -47,7 +47,7 @@ if ( ! class_exists( 'Builder' ) ) {
 
         public function is_preview() {
 
-            return isset( $_REQUEST['gsteam_shortcode_preview'] ) && !empty($_REQUEST['gsteam_shortcode_preview']);
+            return \GSTEAM\is_shortcode_preview_request();
 
         }
 
@@ -159,7 +159,9 @@ if ( ! class_exists( 'Builder' ) ) {
 
                 include $preview_template;
 
-                return;
+                // An empty string, not null: later template_include filters (other plugins) are typed as string and
+                // fatal on null, while WordPress itself includes nothing for an empty template.
+                return '';
 
             }
 
@@ -315,7 +317,13 @@ if ( ! class_exists( 'Builder' ) ) {
 
             wp_enqueue_style( 'gs-team-shortcode-preview', GSTEAM_PLUGIN_URI . '/assets/css/preview.min.css', '', GSTEAM_VERSION );
             wp_enqueue_script( 'gs-team-shortcode-preview', GSTEAM_PLUGIN_URI . '/assets/admin/js/preview.min.js', ['jquery'], GSTEAM_VERSION, true );
-            
+
+            // Origin of the wp-admin builder that is allowed to send live-preview messages.
+            $admin_parts  = wp_parse_url( admin_url() );
+            $admin_origin = ( isset( $admin_parts['scheme'], $admin_parts['host'] ) ? $admin_parts['scheme'] . '://' . $admin_parts['host'] . ( isset( $admin_parts['port'] ) ? ':' . $admin_parts['port'] : '' ) : '' );
+
+            wp_add_inline_script( 'gs-team-shortcode-preview', 'window.gsTeamPreview = ' . wp_json_encode( [ 'adminOrigin' => $admin_origin ] ) . ';', 'before' );
+
         }
 
         public function get_wpdb() {
@@ -385,6 +393,12 @@ if ( ! class_exists( 'Builder' ) ) {
                     continue;
                 }
 
+                // On/off switches only ever hold "on" or "off".
+                if ( isset( $defaults[ $key ] ) && in_array( $defaults[ $key ], [ 'on', 'off' ], true ) ) {
+                    $shortcode_settings[ $key ] = ( 'on' === $value ) ? 'on' : 'off';
+                    continue;
+                }
+
                 if ( in_array( $key, $int_fields, true ) ) {
                     $shortcode_settings[ $key ] = (int) $value;
                 } else {
@@ -417,6 +431,62 @@ if ( ! class_exists( 'Builder' ) ) {
                     'gs_tm_readmore_typography',
                 ),
             );
+        }
+
+        /**
+         * Typography values are written into generated CSS, so each one has to match
+         * a strict shape. sanitize_text_field() alone still lets "}" ";" and quotes
+         * through, which is enough to break out of a CSS rule.
+         */
+        public function sanitize_typography_value( $prop, $value ) {
+
+            if ( ! is_scalar( $value ) ) return '';
+
+            $value = trim( (string) $value );
+
+            switch ( $prop ) {
+
+                case 'color':
+                case 'hover_color':
+                    // hex, a plain keyword (red, transparent, currentcolor), rgb()/hsl()/hwb() and var(--name):
+                    // none of these shapes can hold ; { } " ' : or a nested "(".
+                    return preg_match( '/^(#[0-9a-f]{3,8}|[a-z]{3,30}|(rgb|hsl|hwb)a?\(\s*[0-9a-z.%\s,\/+-]+\)|var\(\s*--[A-Za-z0-9_-]{1,60}\s*\))$/i', $value ) ? $value : '';
+
+                case 'font_family':
+                    return preg_match( '/^[A-Za-z0-9 _-]{1,80}$/', $value ) ? $value : '';
+
+                case 'size':
+                case 'line_height':
+                case 'letter_spacing':
+                    if ( is_numeric( $value ) ) return (string) ( 0 + $value );
+
+                    // The Elementor widget sends slider values with their unit, e.g. "1.5em".
+                    return preg_match( '/^-?(\d+\.?\d*|\.\d+)(px|em|rem|%|pt|vw|vh)$/i', $value ) ? strtolower( $value ) : '';
+
+                case 'weight':
+                    $allowed = [ 'normal', 'bold', 'lighter', 'bolder', '100', '200', '300', '400', '500', '600', '700', '800', '900' ];
+                    break;
+
+                case 'transform':
+                    $allowed = [ 'none', 'normal', 'capitalize', 'uppercase', 'lowercase' ];
+                    break;
+
+                case 'style':
+                    $allowed = [ 'normal', 'italic', 'oblique' ];
+                    break;
+
+                case 'decoration':
+                    $allowed = [ 'none', 'underline', 'overline', 'line-through' ];
+                    break;
+
+                default:
+                    return '';
+            }
+
+            $value = strtolower( $value );
+
+            return in_array( $value, $allowed, true ) ? $value : '';
+
         }
 
         public function validate_typography_settings( $shortcode_settings ) {
@@ -454,7 +524,11 @@ if ( ! class_exists( 'Builder' ) ) {
                     if ( ! array_key_exists( $prop, $value ) || $value[ $prop ] === '' || $value[ $prop ] === null ) {
                         continue;
                     }
-                    $sanitized[ $prop ] = sanitize_text_field( $value[ $prop ] );
+                    $clean = $this->sanitize_typography_value( $prop, $value[ $prop ] );
+
+                    if ( $clean !== '' ) {
+                        $sanitized[ $prop ] = $clean;
+                    }
                 }
 
                 $shortcode_settings[ $setting_key ] = (object) $sanitized;
@@ -638,7 +712,7 @@ if ( ! class_exists( 'Builder' ) ) {
             if ( !check_admin_referer('_gsteam_admin_nonce_gs_') || !current_user_can('publish_pages') ) wp_send_json_error( __('Unauthorised Request', 'gsteam'), 401 );
 
             $shortcode_settings  = !empty( $_POST['shortcode_settings'] ) ? $_POST['shortcode_settings'] : '';
-            $shortcode_name  = !empty( $_POST['shortcode_name'] ) ? $_POST['shortcode_name'] : __( 'Undefined', 'gsteam' );
+            $shortcode_name  = !empty( $_POST['shortcode_name'] ) ? sanitize_text_field( wp_unslash( $_POST['shortcode_name'] ) ) : __( 'Undefined', 'gsteam' );
 
             if ( empty($shortcode_settings) || !is_array($shortcode_settings) ) {
                 wp_send_json_error( __('Please configure the settings properly', 'gsteam'), 206 );
@@ -719,7 +793,26 @@ if ( ! class_exists( 'Builder' ) ) {
             ));
         }
 
+        /**
+         * Gate for the builder's admin Ajax endpoints: the same capability as the
+         * builder menu, plus the nonce for anything that writes. Only acts on Ajax
+         * requests, so the same methods stay usable from PHP (upgrade routines).
+         */
+        private function guard_builder_ajax( $check_nonce = false ) {
+
+            if ( ! wp_doing_ajax() ) return;
+
+            if ( ! current_user_can( 'publish_pages' ) ) {
+                wp_send_json_error( __( 'Unauthorised Request', 'gsteam' ), 403 );
+            }
+
+            if ( $check_nonce ) check_ajax_referer( '_gsteam_admin_nonce_gs_' );
+
+        }
+
         public function get_shortcode() {
+
+            $this->guard_builder_ajax();
 
             $shortcode_id = !empty( $_GET['id']) ? absint( $_GET['id'] ) : null;
 
@@ -775,6 +868,8 @@ if ( ! class_exists( 'Builder' ) ) {
 
         public function get_shortcodes() {
 
+            $this->guard_builder_ajax();
+
             $this->fetch_shortcodes( null, wp_doing_ajax() );
 
         }
@@ -790,10 +885,13 @@ if ( ! class_exists( 'Builder' ) ) {
             if ( empty($temp_key) ) wp_send_json_error( __('No temp key provided', 'gsteam'), 400 );
             if ( empty($shortcode_settings) ) wp_send_json_error( __('No temp settings provided', 'gsteam'), 400 );
 
-            delete_transient( $temp_key );
+            // Namespaced key: an editor must not be able to delete or overwrite other plugins' transients.
+            $transient_key = Shortcode::settings_transient_key( sanitize_key( $temp_key ) );
+
+            delete_transient( $transient_key );
 
             $shortcode_settings = $this->validate_shortcode_settings( $shortcode_settings );
-            set_transient( $temp_key, $shortcode_settings, DAY_IN_SECONDS ); // save the transient for 1 day
+            set_transient( $transient_key, $shortcode_settings, DAY_IN_SECONDS ); // save the transient for 1 day
 
             wp_send_json_success([
                 'message' => __('Temp data saved', 'gsteam'),
@@ -2981,7 +3079,7 @@ if ( ! class_exists( 'Builder' ) ) {
 
         public function save_shortcode_pref() {
 
-            check_ajax_referer( '_gsteam_admin_nonce_gs_' );
+            $this->guard_builder_ajax( true );
             
             if ( empty($_POST['prefs']) ) {
                 wp_send_json_error( __('No preference provided', 'gsteam'), 400 );
@@ -3004,6 +3102,7 @@ if ( ! class_exists( 'Builder' ) ) {
         }
 
         public function get_shortcode_pref() {
+            $this->guard_builder_ajax();
             return $this->_get_shortcode_pref( wp_doing_ajax() );
         }
 
@@ -3039,6 +3138,7 @@ if ( ! class_exists( 'Builder' ) ) {
         }
 
         public function get_taxonomy_settings() {
+            $this->guard_builder_ajax();
             return $this->_get_taxonomy_settings( wp_doing_ajax() );
         }
 
@@ -3060,7 +3160,7 @@ if ( ! class_exists( 'Builder' ) ) {
 
         public function save_taxonomy_settings() {
 
-            check_ajax_referer( '_gsteam_admin_nonce_gs_' );
+            $this->guard_builder_ajax( true );
             
             if ( empty($_POST['tax_settings']) ) {
                 wp_send_json_error( __('No settings provided', 'gsteam'), 400 );
@@ -3378,7 +3478,8 @@ if ( ! class_exists( 'Builder' ) ) {
         public function upgrade_to_2_5_0() {
 
             // Get the preference settings
-            $prefs = $this->get_shortcode_pref();
+            // Internal read: never the Ajax entry point, which can answer and exit.
+            $prefs = $this->_get_shortcode_pref( false );
 
             // Get the taxonomy settings
             $taxonomy_settings = $this->_get_taxonomy_settings( false );

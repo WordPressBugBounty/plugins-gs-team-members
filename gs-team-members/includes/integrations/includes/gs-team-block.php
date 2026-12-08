@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * Protect direct access
+ */
+if ( ! defined( 'ABSPATH' ) ) exit;
+
 class td_gs_team extends \td_block {
     
     function render($atts, $content = null) {

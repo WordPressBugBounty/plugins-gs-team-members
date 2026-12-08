@@ -61,10 +61,17 @@ class Review {
             .gs-team-review.notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; box-sizing: border-box; margin: 16px 20px 8px 0; padding: 12px 16px; background: #fff; border: 1px solid #d9dcf8; border-left: 4px solid #5e6be5; border-radius: 6px; }
             .gs-team-review__text { flex: 1 1 320px; font-size: 13px; line-height: 1.5; }
             .gs-team-review__text strong { display: block; font-size: 14px; }
-            .gs-team-review__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-            .gs-team-review .button-primary { background: #5e6be5; border-color: #5e6be5; }
-            .gs-team-review .button-primary:hover, .gs-team-review .button-primary:focus { background: #4b57d1; border-color: #4b57d1; }
-            .gs-team-review .button-link { color: #50575e; }
+            .gs-team-review__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+            .gs-team-review .gs-team-review__actions .button,
+            .gs-team-review .gs-team-review__actions .button-link { display: inline-flex; align-items: center; min-height: 36px; margin: 0; padding: 0 16px; border: 1px solid transparent; border-radius: 9px; font-size: 13px; font-weight: 600; line-height: 1; text-decoration: none; box-shadow: none; cursor: pointer; transition: color .15s ease, background .15s ease, border-color .15s ease; }
+            .gs-team-review .gs-team-review__actions .button-primary { color: #fff; background: #5e6be5; border-color: #5e6be5; }
+            .gs-team-review .gs-team-review__actions .button-primary:hover { color: #fff; background: #4b57d1; border-color: #4b57d1; }
+            .gs-team-review .gs-team-review__actions .button-link { color: #50575e; background: #f6f7f7; border-color: #e5e5e5; }
+            .gs-team-review .gs-team-review__actions .button-link:hover { color: #5e6be5; background: #f1f2fd; border-color: #d9dcf8; }
+            .gs-team-review .gs-team-review__actions .button:focus,
+            .gs-team-review .gs-team-review__actions .button-link:focus { box-shadow: none; outline: none; }
+            .gs-team-review .gs-team-review__actions .button:focus-visible,
+            .gs-team-review .gs-team-review__actions .button-link:focus-visible { outline: 2px solid #5e6be5; outline-offset: 2px; }
         </style>
 
         <script>

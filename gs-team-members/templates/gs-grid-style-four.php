@@ -1,5 +1,10 @@
 <?php
 namespace GSTEAM;
+
+/**
+ * Protect direct access
+ */
+if ( ! defined( 'ABSPATH' ) ) exit;
 /**
  * GS Team - Layout One
  * @author GS Plugins <hello@gsplugins.com>
@@ -82,7 +87,7 @@ if ( $_filter_enabled ) $gs_row_classes[] = 'gs-all-items-filter-wrapper';
 				$classes[] = get_member_terms_slugs( 'gs_team_extra_five' );
 			}
 			$single_item_attr = '';
-			if ( $_drawer_enabled ) $single_item_attr = sprintf( 'data-griddercontent="#gs-team-drawer-%s-%s"', get_the_ID(), $id );
+			if ( $_drawer_enabled ) $single_item_attr = sprintf( 'data-griddercontent="#gs-team-drawer-%s-%s"', get_the_ID(), esc_attr( $id ) );
 
 			?>
 

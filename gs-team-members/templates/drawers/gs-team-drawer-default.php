@@ -1,6 +1,11 @@
 <?php
 namespace GSTEAM;
 
+/**
+ * Protect direct access
+ */
+if ( ! defined( 'ABSPATH' ) ) exit;
+
 $designation = get_post_meta( get_the_id(), '_gs_des', true );
 
 plugin()->hooks->load_acf_fields( $show_acf_fields, $acf_fields_position );

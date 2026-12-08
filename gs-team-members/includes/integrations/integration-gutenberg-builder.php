@@ -208,7 +208,7 @@ class Integration_Gutenberg_Builder {
 
         // The AJAX filter / load more / pagination handlers resolve a non numeric
         // shortcode id through a transient, so refresh it on every render.
-        set_transient( $instance_key, $settings, DAY_IN_SECONDS );
+        set_transient( \GSTEAM\Shortcode::settings_transient_key( $instance_key ), $settings, DAY_IN_SECONDS );
 
         return plugin()->shortcode->shortcode( [
             'id'       => $instance_key,

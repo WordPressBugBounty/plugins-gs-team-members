@@ -1,5 +1,10 @@
 <?php
 namespace GSTEAM;
+
+/**
+ * Protect direct access
+ */
+if ( ! defined( 'ABSPATH' ) ) exit;
 if ( ! $_panel_enabled ) return;
 
 $visibility_group = 'panel';

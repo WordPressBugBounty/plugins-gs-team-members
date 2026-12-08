@@ -1,6 +1,11 @@
 <?php
 namespace GSTEAM;
 
+/**
+ * Protect direct access
+ */
+if ( ! defined( 'ABSPATH' ) ) exit;
+
 $ribon = get_post_meta( get_the_id(), '_gs_ribon', true );
 
 $vg = empty( $visibility_group ) ? 'panel' : $visibility_group;

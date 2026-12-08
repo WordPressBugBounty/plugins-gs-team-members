@@ -1,6 +1,11 @@
 <?php
 namespace GSTEAM;
 
+/**
+ * Protect direct access
+ */
+if ( ! defined( 'ABSPATH' ) ) exit;
+
 $vg = empty( $visibility_group ) ? 'popup' : $visibility_group;
 
 $role_field = get_member_visibility_field( $vg, 'member_designation' );

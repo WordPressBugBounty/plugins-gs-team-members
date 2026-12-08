@@ -2,6 +2,11 @@
 
 namespace GSTEAM;
 
+/**
+ * Protect direct access
+ */
+if ( ! defined( 'ABSPATH' ) ) exit;
+
 $single_page_style = getoption( 'single_page_style', 'default' );
 
 $single_page_style = apply_filters( 'gs_team_single_page_style', $single_page_style );

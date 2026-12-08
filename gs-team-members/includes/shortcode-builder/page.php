@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * Protect direct access
+ */
+if ( ! defined( 'ABSPATH' ) ) exit;
+
 $routes = [
 	[
 		'slug'  => '/',

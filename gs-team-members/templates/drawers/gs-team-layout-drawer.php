@@ -1,6 +1,11 @@
 <?php
 namespace GSTEAM;
 
+/**
+ * Protect direct access
+ */
+if ( ! defined( 'ABSPATH' ) ) exit;
+
 if ( ! $_drawer_enabled ) return;
 
 $visibility_group = 'drawer';
@@ -10,7 +15,7 @@ if ( $gs_team_loop->have_posts() ) : while ( $gs_team_loop->have_posts() ): $gs_
 
     ?>
     
-    <div id="gs-team-drawer-<?php echo get_the_id(); ?>-<?php echo $id; ?>" class="gridder-content">
+    <div id="gs-team-drawer-<?php echo absint( get_the_id() ); ?>-<?php echo esc_attr( $id ); ?>" class="gridder-content">
 
     <?php
 

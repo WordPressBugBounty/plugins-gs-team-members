@@ -36,19 +36,23 @@ if ( ! class_exists( 'Bulk_Importer' ) ) {
 
             check_ajax_referer( '_gsteam_admin_nonce_gs_' );
 
+            if ( ! current_user_can( 'publish_pages' ) ) wp_send_json_error( __( 'Unauthorised Request', 'gsteam' ), 403 );
+
             $index = isset( $_REQUEST['index'] ) ? (int) $_REQUEST['index'] : null;
     
             if ( ! is_numeric($index) ) wp_send_json_error();
 
             $rows = get_transient( 'gs_team_bulk_import_rows' );
 
+            if ( ! is_array( $rows ) || ! isset( $rows[ $index ] ) ) wp_send_json_error();
+
             $row = $this->map_row_data( $rows[$index] );
 
             if ( empty($row['name']) ) wp_send_json_error();
 
             $member = [
-                'post_title'    => $row['name'],
-                'post_content'  => empty($row['description']) ? '' : $row['description'],
+                'post_title'    => sanitize_text_field( $row['name'] ),
+                'post_content'  => empty($row['description']) ? '' : wp_kses_post( $row['description'] ),
                 'post_status'   => 'publish',
                 'post_type'     => 'gs_team',
                 'tax_input'     => $this->get_row_tax_input( $row ),
@@ -133,11 +137,50 @@ if ( ! class_exists( 'Bulk_Importer' ) ) {
             if ( !empty($row['zip_code']) )         $meta_input['_gs_zip_code']         = sanitize_text_field( $row['zip_code'] );
             if ( !empty($row['vcard']) )            $meta_input['_gs_vcard']            = esc_url_raw( $row['vcard'] );
             if ( !empty($row['custom_page_link']) ) $meta_input['_gs_custom_page']      = esc_url_raw( $row['custom_page_link'] );
-            if ( !empty($row['socials']) )          $meta_input['gs_social']            = (array) $row['socials'];
-            if ( !empty($row['skills']) )           $meta_input['gs_skill']             = (array) $row['skills'];
+            if ( !empty($row['socials']) )          $meta_input['gs_social']            = $this->sanitize_socials( $row['socials'] );
+            if ( !empty($row['skills']) )           $meta_input['gs_skill']             = $this->sanitize_skills( $row['skills'] );
 
             return $meta_input;
 
+        }
+
+        /**
+         * CSV cells are untrusted. Same rules as the member edit screen.
+         */
+        public function sanitize_socials( $socials ) {
+
+            $clean = [];
+
+            foreach ( (array) $socials as $social ) {
+
+                if ( ! is_array( $social ) || empty( $social['icon'] ) || empty( $social['link'] ) ) continue;
+
+                $icon = sanitize_text_field( $social['icon'] );
+
+                if ( ! preg_match( '/^[A-Za-z0-9 _-]+$/', $icon ) ) continue;
+
+                $link = false !== strpos( $icon, 'envelope' ) ? sanitize_text_field( $social['link'] ) : esc_url_raw( $social['link'] );
+
+                if ( $link === '' ) continue;
+
+                $clean[] = [ 'icon' => $icon, 'link' => $link ];
+            }
+
+            return $clean;
+        }
+
+        public function sanitize_skills( $skills ) {
+
+            $clean = [];
+
+            foreach ( (array) $skills as $skill ) {
+
+                if ( ! is_array( $skill ) || empty( $skill['skill'] ) || empty( $skill['percent'] ) ) continue;
+
+                $clean[] = [ 'skill' => sanitize_text_field( $skill['skill'] ), 'percent' => min( 100, absint( $skill['percent'] ) ) ];
+            }
+
+            return $clean;
         }
 
         public function get_row_term_ids( $terms, $taxonomy ) {
@@ -166,6 +209,8 @@ if ( ! class_exists( 'Bulk_Importer' ) ) {
         public function process_csv_file() {
 
             check_ajax_referer( '_gsteam_admin_nonce_gs_' );
+
+            if ( ! current_user_can( 'publish_pages' ) ) wp_send_json_error( __( 'Unauthorised Request', 'gsteam' ), 403 );
 
             $rows = $this->get_rows_from_file();
             
@@ -200,7 +245,8 @@ if ( ! class_exists( 'Bulk_Importer' ) ) {
             $array = $this->parse_to_array( $array );
 
             return array_map( function( $data ) use ( $columns ) {
-                $data = array_map( 'trim', explode( '|', $data ) );
+                // Pad or trim to the expected parts, so "a|b|c" or "a" can't break array_combine().
+                $data = array_slice( array_pad( array_map( 'trim', explode( '|', $data ) ), count( $columns ), '' ), 0, count( $columns ) );
                 return array_combine( $columns, $data );
             }, $array );
 
@@ -217,10 +263,12 @@ if ( ! class_exists( 'Bulk_Importer' ) ) {
             $items = [];
 
             // File extension
-            $extension = pathinfo($_FILES['file']['name'], PATHINFO_EXTENSION);
+            if ( empty( $_FILES['file']['name'] ) || empty( $_FILES['file']['tmp_name'] ) || ! is_uploaded_file( $_FILES['file']['tmp_name'] ) ) return $items;
+
+            $extension = strtolower( pathinfo( sanitize_file_name( $_FILES['file']['name'] ), PATHINFO_EXTENSION ) );
 
             // If file extension is 'csv'
-            if ( !empty($_FILES['file']['name']) && $extension == 'csv' ) {
+            if ( $extension == 'csv' ) {
 
                 // Open file in read mode
                 $csv_file = fopen($_FILES['file']['tmp_name'], 'r');

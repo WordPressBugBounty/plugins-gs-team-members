@@ -200,7 +200,9 @@ final class Term_Order {
 
 		// Enqueue fancy ordering
 		if ( true === $this->fancy ) {
-			wp_enqueue_script( 'gs-team-term-order-reorder', $this->url . 'includes/term-order/assets/js/reorder.js', array( 'jquery-ui-sortable' ), $this->db_version, true );
+			// The plugin version is part of the script version, so a cached older reorder.js (without the nonce) is never paired with this PHP.
+			wp_enqueue_script( 'gs-team-term-order-reorder', $this->url . 'includes/term-order/assets/js/reorder.js', array( 'jquery-ui-sortable' ), $this->db_version . '-' . GSTEAM_VERSION, true );
+			wp_add_inline_script( 'gs-team-term-order-reorder', 'window.gsTeamTermOrder = ' . wp_json_encode( array( 'nonce' => wp_create_nonce( 'gs_team_reordering_terms' ) ) ) . ';', 'before' );
 		}
 	}
 
@@ -768,6 +770,11 @@ final class Term_Order {
 	 * @since 0.1.0
 	 */
 	public function ajax_reordering_terms() {
+
+		// Bail if the request did not come from the reorder screen (CSRF)
+		if ( ! check_ajax_referer( 'gs_team_reordering_terms', '_ajax_nonce', false ) ) {
+			die( -1 );
+		}
 
 		// Bail if required term data is missing
 		if ( empty( $_POST['id'] ) || empty( $_POST['tax'] ) || ( ! isset( $_POST['previd'] ) && ! isset( $_POST['nextid'] ) ) ) {

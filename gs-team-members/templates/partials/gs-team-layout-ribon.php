@@ -2,6 +2,11 @@
 
 namespace GSTEAM;
 
+/**
+ * Protect direct access
+ */
+if ( ! defined( 'ABSPATH' ) ) exit;
+
 $is_featured      = get_post_meta( get_the_id(), '_gs_team_featured', true );
 $ribon            = get_post_meta( get_the_id(), '_gs_ribon', true );
 

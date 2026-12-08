@@ -146,16 +146,16 @@ function member_description($shortcode_id, $max_length = 100, $echo = false, $is
 
             $popup_style = empty($popup_style) ? 'default' : $popup_style;
 
-            $gs_more_link = sprintf('...<a class="gs_team_pop open-popup-link gs-member-read-more" data-mfp-src="#gs_team_popup_%s_%s" href="#" data-theme="%s">%s</a>', $member_id, $shortcode_id, 'gs-team-popup--' . esc_attr($popup_style), esc_html($gs_team_more));
+            $gs_more_link = sprintf('...<a class="gs_team_pop open-popup-link gs-member-read-more" data-mfp-src="#gs_team_popup_%s_%s" href="#" data-theme="%s">%s</a>', absint( $member_id ), esc_attr( $shortcode_id ), 'gs-team-popup--' . esc_attr($popup_style), esc_html($gs_team_more));
         } else if ($link_type == 'panel') {
 
-            $gs_more_link = sprintf('...<a class="gs_team_pop gs_team_panelslide_link gs-member-read-more" id="gsteamlink_%1$s_%2$s" href="#gsteam_%1$s_%2$s">%3$s</a>', $member_id, $shortcode_id, esc_html($gs_team_more));
+            $gs_more_link = sprintf('...<a class="gs_team_pop gs_team_panelslide_link gs-member-read-more" id="gsteamlink_%1$s_%2$s" href="#gsteam_%1$s_%2$s">%3$s</a>', absint( $member_id ), esc_attr( $shortcode_id ), esc_html($gs_team_more));
         } else if ($link_type == 'drawer') {
 
             $gs_more_link = sprintf('...<a class="gs-member-read-more" href="%s">%s</a>', get_the_permalink(), esc_html($gs_team_more));
         } else if ($link_type == 'custom') {
 
-            $target = is_internal_url($custom_page_link) ? '' : 'target="_blank"';
+            $target = is_internal_url($custom_page_link) ? '' : 'target="_blank" rel="noopener noreferrer"';
             $gs_more_link = sprintf('...<a class="gs-member-read-more" href="%s" %s>%s</a>', esc_url($custom_page_link), $target, esc_html($gs_team_more));
         }
     }
@@ -270,16 +270,16 @@ function member_thumbnail_custom($size, $shortcode_id, $has_link = true, $link_t
 
                 $popup_style = empty($popup_style) ? 'default' : $popup_style;
 
-                $linked_thumb = sprintf('<a class="gs_team_pop open-popup-link" data-mfp-src="#gs_team_popup_%s_%s" data-theme="%s" href="#">%s <div class="gs_team_image__overlay"></div></a>', get_the_ID(), $shortcode_id, 'gs-team-popup--' . esc_attr($popup_style), $thumbnail);
+                $linked_thumb = sprintf('<a class="gs_team_pop open-popup-link" data-mfp-src="#gs_team_popup_%s_%s" data-theme="%s" href="#">%s <div class="gs_team_image__overlay"></div></a>', get_the_ID(), esc_attr( $shortcode_id ), 'gs-team-popup--' . esc_attr($popup_style), $thumbnail);
             } else if ($link_type == 'panel') {
 
-                $linked_thumb = sprintf('<a class="gs_team_pop gs_team_panelslide_link" id="gsteamlinkp_%1$s_%2$s" href="#gsteam_%1$s_%2$s">%3$s <div class="gs_team_image__overlay"></div></a>', get_the_ID(), $shortcode_id, $thumbnail);
+                $linked_thumb = sprintf('<a class="gs_team_pop gs_team_panelslide_link" id="gsteamlinkp_%1$s_%2$s" href="#gsteam_%1$s_%2$s">%3$s <div class="gs_team_image__overlay"></div></a>', get_the_ID(), esc_attr( $shortcode_id ), $thumbnail);
             } else if ($link_type == 'drawer') {
 
                 $linked_thumb = sprintf('<a href="%s">%s <div class="gs_team_image__overlay"></div></a>', get_the_permalink(), $thumbnail);
             } else if ($link_type == 'custom') {
 
-                $target = is_internal_url($custom_page_link) ? '' : 'target="_blank"';
+                $target = is_internal_url($custom_page_link) ? '' : 'target="_blank" rel="noopener noreferrer"';
                 $linked_thumb = sprintf('<a href="%s" %s>%s <div class="gs_team_image__overlay"></div></a>', esc_url($custom_page_link), $target, $thumbnail);
             }
 
@@ -337,16 +337,16 @@ function member_thumbnail_with_link($shortcode_id, $size, $has_link = false, $li
 
             $popup_style = empty($popup_style) ? 'default' : $popup_style;
 
-            $before = sprintf('<a class="gs_team_pop open-popup-link %s" data-mfp-src="#gs_team_popup_%s_%s" data-theme="%s" href="#">', esc_attr($extra_link_class), $member_id, $shortcode_id, 'gs-team-popup--' . esc_attr($popup_style));
+            $before = sprintf('<a class="gs_team_pop open-popup-link %s" data-mfp-src="#gs_team_popup_%s_%s" data-theme="%s" href="#">', esc_attr($extra_link_class), absint( $member_id ), esc_attr( $shortcode_id ), 'gs-team-popup--' . esc_attr($popup_style));
         } else if ($link_type == 'panel') {
 
-            $before = sprintf('<a class="gs_team_pop gs_team_panelslide_link %1$s" id="gsteamlink_%2$s_%3$s" href="#gsteam_%2$s_%3$s">', esc_attr($extra_link_class), $member_id, $shortcode_id);
+            $before = sprintf('<a class="gs_team_pop gs_team_panelslide_link %1$s" id="gsteamlink_%2$s_%3$s" href="#gsteam_%2$s_%3$s">', esc_attr($extra_link_class), absint( $member_id ), esc_attr( $shortcode_id ));
         } else if ($link_type == 'drawer') {
 
             $before = sprintf('<a class="%s" href="%s">', esc_attr($extra_link_class), get_the_permalink());
         } else if ($link_type == 'custom') {
 
-            $target = is_internal_url($custom_page_link) ? '' : 'target="_blank"';
+            $target = is_internal_url($custom_page_link) ? '' : 'target="_blank" rel="noopener noreferrer"';
             $before = sprintf('<a class="%s" %s href="%s">', esc_attr($extra_link_class), $target, esc_url($custom_page_link));
         }
 
@@ -391,16 +391,16 @@ function member_name($shortcode_id, $echo = false, $has_link = true, $link_type 
 
             $popup_style = empty($popup_style) ? 'default' : $popup_style;
 
-            $the_title = sprintf('<a itemprop="name" class="gs_team_pop open-popup-link" data-mfp-src="#gs_team_popup_%s_%s" data-theme="%s" href="#">%s</a>', get_the_ID(), $shortcode_id, 'gs-team-popup--' . esc_attr($popup_style), $the_title);
+            $the_title = sprintf('<a itemprop="name" class="gs_team_pop open-popup-link" data-mfp-src="#gs_team_popup_%s_%s" data-theme="%s" href="#">%s</a>', get_the_ID(), esc_attr( $shortcode_id ), 'gs-team-popup--' . esc_attr($popup_style), $the_title);
         } else if ($link_type == 'panel') {
 
-            $the_title = sprintf('<a itemprop="name" class="gs_team_pop gs_team_panelslide_link" id="gsteamlinkp_%1$s_%2$s" href="#gsteam_%1$s_%2$s">%3$s</a>', get_the_ID(), $shortcode_id, $the_title);
+            $the_title = sprintf('<a itemprop="name" class="gs_team_pop gs_team_panelslide_link" id="gsteamlinkp_%1$s_%2$s" href="#gsteam_%1$s_%2$s">%3$s</a>', get_the_ID(), esc_attr( $shortcode_id ), $the_title);
         } else if ($link_type == 'drawer') {
 
             $the_title = sprintf('<a itemprop="name" class="gs_team_drawer" href="%s">%s</a>', get_the_permalink(), $the_title);
         } else if ($link_type == 'custom') {
 
-            $target = is_internal_url($custom_page_link) ? '' : 'target="_blank"';
+            $target = is_internal_url($custom_page_link) ? '' : 'target="_blank" rel="noopener noreferrer"';
             $the_title = sprintf('<a itemprop="name" href="%s" %s>%s</a>', esc_url($custom_page_link), $target, $the_title);
         }
     }
@@ -464,7 +464,15 @@ function member_email_mailto($icon = '', $echo = false) {
     $email_cc = implode(',', array_filter(array_map('trim', explode(',', $email_cc)), 'is_email'));
     $email_bcc = implode(',', array_filter(array_map('trim', explode(',', $email_bcc)), 'is_email'));
 
-    $email_link = sprintf('<a href="mailto:%1$s%2$s%3$s">%4$s%1$s</a>', $email, !empty($email_cc) ? '?cc=' . $email_cc : '', !empty($email_bcc) ? '&bcc=' . $email_bcc : '', $icon);
+    // The meta is plain text from the edit screen, so escape it for the attribute and for the link text.
+    $email_link = sprintf(
+        '<a href="mailto:%1$s%2$s%3$s">%4$s%5$s</a>',
+        esc_attr( $email ),
+        !empty($email_cc) ? esc_attr( '?cc=' . $email_cc ) : '',
+        !empty($email_bcc) ? esc_attr( ( !empty($email_cc) ? '&bcc=' : '?bcc=' ) . $email_bcc ) : '',
+        wp_kses_post( $icon ),
+        esc_html( $email )
+    );
 
     $email_link = apply_filters('gs_team_member_email_link', $email_link, $member_id);
 
@@ -949,8 +957,21 @@ function get_skills($post_id = null) {
     return (array) apply_filters('gs_team_member_skills', $skills, $post_id);
 }
 
+/**
+ * Raw check: the preview query var is present. This does NOT prove the
+ * visitor may see a preview, use is_shortcode_preview_request() for that.
+ */
 function isPreview() {
     return isset($_REQUEST['gsteam_shortcode_preview']) && !empty($_REQUEST['gsteam_shortcode_preview']);
+}
+
+/**
+ * Whether the current request is a shortcode builder preview that the
+ * current user is allowed to see. Same capability as the builder menu.
+ * Anonymous and low-privileged visitors get the normal front-end page.
+ */
+function is_shortcode_preview_request() {
+    return isPreview() && is_user_logged_in() && current_user_can( 'publish_pages' );
 }
 
 function is_internal_url($url) {
@@ -1175,16 +1196,16 @@ function read_more_button_with_link($shortcode_id, $has_link = true, $link_type 
 
             $popup_style = empty($popup_style) ? 'default' : $popup_style;
 
-            $button_link = sprintf('<a class="gs_team_pop open-popup-link" data-mfp-src="#gs_team_popup_%s_%s" href="#" data-theme="%s">%s</a>', $member_id, $shortcode_id, 'gs-team-popup--' . esc_attr($popup_style), $button_text);
+            $button_link = sprintf('<a class="gs_team_pop open-popup-link" data-mfp-src="#gs_team_popup_%s_%s" href="#" data-theme="%s">%s</a>', absint( $member_id ), esc_attr( $shortcode_id ), 'gs-team-popup--' . esc_attr($popup_style), $button_text);
         } else if ($link_type == 'panel') {
 
-            $button_link = sprintf('<a class="gs_team_pop gs_team_panelslide_link" id="gsteamlink_%1$s_%2$s" href="#gsteam_%1$s_%2$s">%3$s</a>', $member_id, $shortcode_id, $button_text);
+            $button_link = sprintf('<a class="gs_team_pop gs_team_panelslide_link" id="gsteamlink_%1$s_%2$s" href="#gsteam_%1$s_%2$s">%3$s</a>', absint( $member_id ), esc_attr( $shortcode_id ), $button_text);
         } else if ($link_type == 'drawer') {
 
             $button_link = sprintf('<a href="%s">%s</a>', get_the_permalink(), $button_text);
         } else if ($link_type == 'custom') {
 
-            $target = is_internal_url($custom_page_link) ? '' : 'target="_blank"';
+            $target = is_internal_url($custom_page_link) ? '' : 'target="_blank" rel="noopener noreferrer"';
             $button_link = sprintf('<a href="%s" %s>%s</a>', esc_url($custom_page_link), $target, $button_text);
         }
     }
