@@ -98,7 +98,7 @@ $faqs = [
     ],
     [
         'q' => __( 'Does it work with Elementor, Divi and other page builders?', 'gsteam' ),
-        'a' => '<p>' . __( 'Yes. It has Gutenberg blocks and native widgets or modules for Elementor, Divi (including Divi 5), WPBakery, Beaver Builder, Oxygen and the Newspaper theme. In Flatsome UX Builder or any other builder, paste the shortcode into an HTML or shortcode element.', 'gsteam' ) . '</p>',
+        'a' => '<p>' . __( 'Yes. It has Gutenberg blocks and native widgets or modules for Elementor, Divi 5, WPBakery, Beaver Builder, Oxygen, Flatsome UX Builder and the Newspaper theme. In any other builder, paste the shortcode into an HTML or shortcode element.', 'gsteam' ) . '</p>',
     ],
     [
         'q' => __( 'How do I use the shortcode in a theme template?', 'gsteam' ),

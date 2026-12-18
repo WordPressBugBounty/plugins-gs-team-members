@@ -54,9 +54,6 @@ class Hooks {
         remove_all_actions( 'user_admin_notices' );
         remove_all_actions( 'admin_notices' );
         remove_all_actions( 'all_admin_notices' );
-
-        // The review prompt is the one notice these screens keep.
-        add_action( 'all_admin_notices', [ plugin()->review, 'render' ] );
     }
 
     public function change_image_box() {

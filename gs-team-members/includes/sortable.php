@@ -221,8 +221,7 @@ class Sortable {
 		// With nothing to sort, the upgrade prompt would only block the Add button.
 		$has_items = $object_type !== 'gs_team' || $this->has_members();
 		$locked    = ! $this->is_pro() && $has_items;
-
-		if ( $locked ) $this->pro_prompt();
+		$is_members = $object_type !== 'gs_team_filters';
 
 		?>
 
@@ -235,17 +234,24 @@ class Sortable {
 					<a class="<?php echo $object_type === 'gs_team_filters' ? 'gs-sort-active' : ''; ?>" href="<?php echo esc_url( $this->get_url_with_object_type('gs_team_filters') ); ?>"><?php esc_html_e( 'Team Filters', 'gsteam' ); ?></a>
 				</div>
 
-				<div class="gs-plugins--sort-content<?php echo $locked ? ' gs-team-sort--locked' : ''; ?>"<?php echo $locked ? ' inert' : ''; ?>>
+				<div class="gs-plugin-heading">
+					<?php if ( $is_members ) {
+						$this->page_title( __( 'Custom Order for Members', 'gsteam' ), __( 'Drag the members into the order you want. It saves automatically.', 'gsteam' ) );
+					} else {
+						$this->page_title( __( 'Custom Order for Filters', 'gsteam' ), __( 'Drag the search and filter fields into the order you want. It saves automatically.', 'gsteam' ) );
+					} ?>
+				</div>
 
-					<?php if ( $object_type === 'gs_team_filters' ) : ?>
+				<div class="gs-plugins--sort-layout">
 
-						<?php $this->sort_team_filters(); ?>
+					<div class="gs-plugins--sort-content">
+						<?php $is_members ? $this->sort_team_members( $locked ) : $this->sort_team_filters( $locked ); ?>
+					</div>
 
-					<?php else : ?>
-
-						<?php $this->sort_team_members(); ?>
-
-					<?php endif; ?>
+					<aside class="gs-plugins--sort-aside">
+						<?php if ( $locked ) $this->pro_card( $is_members ); ?>
+						<?php $this->tips_card( $is_members ); ?>
+					</aside>
 
 				</div>
 
@@ -264,17 +270,52 @@ class Sortable {
 	}
 
 	/**
-	 * Upgrade prompt shown over the page for free users
+	 * Lock card shown beside the list for free users
 	 */
-	private function pro_prompt() {
+	private function pro_card( $is_members ) {
 		?>
 
 		<div class="gs-team-sort-pro" role="note">
-			<div class="gs-team-sort-pro--card">
-				<span class="gs-team-sort-pro--icon" aria-hidden="true"><span class="dashicons dashicons-lock"></span></span>
-				<p><strong><?php esc_html_e( 'Drag members and filters into any order.', 'gsteam' ); ?></strong> <?php esc_html_e( 'Custom order is part of Pro.', 'gsteam' ); ?></p>
-				<a class="button button-primary" href="<?php echo esc_url( pricing_url( 'sort-order' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Unlock custom order', 'gsteam' ); ?></a>
-			</div>
+			<span class="gs-team-sort-pro--icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+			<p class="gs-team-sort-pro--title"><?php esc_html_e( 'Available in Pro', 'gsteam' ); ?></p>
+			<p class="gs-team-sort-pro--text"><?php echo $is_members ? esc_html__( 'Drag your members into any order and it saves automatically.', 'gsteam' ) : esc_html__( 'Drag your search and filter fields into any order and it saves automatically.', 'gsteam' ); ?></p>
+			<a class="gs-team-sort-pro--btn" href="<?php echo esc_url( pricing_url( 'sort-order' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Unlock with Pro', 'gsteam' ); ?></a>
+		</div>
+
+		<?php
+	}
+
+	/**
+	 * "How it works" card beside the list
+	 */
+	private function tips_card( $is_members ) {
+
+		if ( $is_members ) {
+			$tips = [
+				__( 'Drag a member by its handle to move it. The order saves as soon as you drop it.', 'gsteam' ),
+				__( 'Shortcodes follow this order when Order By is set to Custom Order.', 'gsteam' ),
+				__( 'One order is shared by all your shortcodes.', 'gsteam' ),
+			];
+		} else {
+			$tips = [
+				__( 'Drag a field by its handle to move it. The order saves as soon as you drop it.', 'gsteam' ),
+				__( 'Every filter design shows its search and filter fields in this order.', 'gsteam' ),
+				__( 'One order is shared by all your shortcodes.', 'gsteam' ),
+			];
+		}
+
+		?>
+
+		<div class="gs-team-sort-tips">
+			<p class="gs-team-sort-tips--title">
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+				<?php esc_html_e( 'How it works', 'gsteam' ); ?>
+			</p>
+			<ul>
+				<?php foreach ( $tips as $tip ) : ?>
+					<li><?php echo esc_html( $tip ); ?></li>
+				<?php endforeach; ?>
+			</ul>
 		</div>
 
 		<?php
@@ -346,7 +387,7 @@ class Sortable {
 	/**
 	 * Sort Team Members
 	 */
-	public function sort_team_members() {
+	public function sort_team_members( $is_locked = false ) {
 
 		$sortable = new \WP_Query('post_type=gs_team&posts_per_page=-1&orderby=menu_order&order=ASC');
 
@@ -357,16 +398,12 @@ class Sortable {
 		/* translators: 1: setting name, 2: value to choose. */
 		$set_text = __( 'Set %1$s to %2$s.', 'gsteam' );
 
-		$this->page_title(
-			__( 'Custom Order for Members', 'gsteam' ),
-			__( 'Drag the members into the order you want. It saves automatically.', 'gsteam' )
-		);
-
 		?>
 
 		<div class="gs-team-sort--wrap">
 
-			<div class="gs-team-sort--area">
+			<?php // Only the list is locked; the side panel and its links stay usable. ?>
+			<div class="gs-team-sort--area<?php echo $is_locked ? ' is-locked' : ''; ?>"<?php echo $is_locked ? ' inert' : ''; ?>>
 
 				<?php if ( $sortable->have_posts() ) : ?>
 
@@ -485,20 +522,16 @@ class Sortable {
 	/**
 	 * Sort Team Filters
 	 */
-	public function sort_team_filters() {
+	public function sort_team_filters( $is_locked = false ) {
 
 		$filters = self::get_team_filters();
-
-		$this->page_title(
-			__( 'Custom Order for Filters', 'gsteam' ),
-			__( 'Drag the search and filter fields into the order you want. It saves automatically.', 'gsteam' )
-		);
 
 		?>
 
 		<div class="gs-team-sort--wrap">
 
-			<div class="gs-team-sort--area">
+			<?php // Only the list is locked; the side panel and its links stay usable. ?>
+			<div class="gs-team-sort--area<?php echo $is_locked ? ' is-locked' : ''; ?>"<?php echo $is_locked ? ' inert' : ''; ?>>
 
 				<ul id="sortable-list">
 					<?php foreach ( $filters as $filter => $filter_title ) : ?>

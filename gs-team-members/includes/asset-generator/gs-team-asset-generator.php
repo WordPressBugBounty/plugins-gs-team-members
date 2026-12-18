@@ -141,6 +141,7 @@ class GS_Team_Asset_Generator extends GS_Asset_Generator_Base {
 		
 		if ( !empty($settings['gs_slider_nav_bg_color']) ) {
 			$this->generateStyle( $selector, $selector_divi, ' .owl-carousel .owl-nav [class*=owl-]', 'background', $settings['gs_slider_nav_bg_color'] );
+			$this->generateStyle( $selector, $selector_divi, ' .owl-carousel.carousel-navs--default .owl-nav [class*=owl-]', 'border-color', $settings['gs_slider_nav_bg_color'] );
 		}
 		
 		if ( !empty($settings['gs_slider_nav_hover_color']) ) {
@@ -150,9 +151,12 @@ class GS_Team_Asset_Generator extends GS_Asset_Generator_Base {
 		
 		if ( !empty($settings['gs_slider_nav_hover_bg_color']) ) {
 			$this->generateStyle( $selector, $selector_divi, ' .owl-carousel .owl-nav [class*=owl-]:hover', 'background', $settings['gs_slider_nav_hover_bg_color'] );
+			$this->generateStyle( $selector, $selector_divi, ' .owl-carousel.carousel-navs--default .owl-nav [class*=owl-]:hover', 'border-color', $settings['gs_slider_nav_hover_bg_color'] );
 		}
 		
 		if ( !empty($settings['gs_slider_dot_color']) ) {
+
+			$this->generateStyle( $selector, $selector_divi, ' .carousel-dots--default .owl-dots .owl-dot.active span', 'background', $settings['gs_slider_dot_color'] );
 			
 			$this->generateStyle( $selector, $selector_divi, ' .carousel-dots--style-one .owl-dots .owl-dot span', 'background', $settings['gs_slider_dot_color'] );
 

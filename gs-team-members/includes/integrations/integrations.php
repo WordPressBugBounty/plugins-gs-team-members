@@ -29,6 +29,9 @@ final class Integrations {
 
         // Tagdiv
         if( apply_filters( 'gs_team_integration_tagdiv', true ) ) $this->integration_with_tagdiv();
+
+        // Flatsome UX Builder
+        if( apply_filters( 'gs_team_integration_flatsome', true ) ) $this->integration_with_flatsome();
         
     }
 
@@ -70,6 +73,11 @@ final class Integrations {
         Integration_TagDiv::get_instance();
     }
 
+    public function integration_with_flatsome() {
+        require_once GSTEAM_PLUGIN_DIR . 'includes/integrations/integration-flatsome.php';
+        Integration_Flatsome::get_instance();
+    }
+
     public function is_builder_preview() {
 
         $render = false;
@@ -95,6 +103,9 @@ final class Integrations {
         // Tagdiv Builder
         global $load_in_composer_iframe;
         if ( $load_in_composer_iframe ) return true;
+
+        // Flatsome UX Builder
+        if ( function_exists( 'ux_builder_is_iframe' ) && ux_builder_is_iframe() ) return true;
     
         return $render;
 

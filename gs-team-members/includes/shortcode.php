@@ -366,6 +366,13 @@ class Shortcode {
 		if ( empty($fitler_all_text) ) $fitler_all_text = 'All';
 	
 		if ( ! gtm_fs()->is_paying_or_trial() && $gs_member_link_type == 'popup' ) $popup_style = 'default';
+
+		// Featuring and the Featured badge are Pro options: never use them without Pro, whatever was saved.
+		if ( ! gtm_fs()->is_paying_or_trial() ) {
+			$enable_featuring = 'off';
+			$featured_badge   = 'off';
+			$filter_style     = 'default'; // the other filter styles are Pro
+		}
 	
 		$args = [
 			'order'          => sanitize_text_field( $order ),

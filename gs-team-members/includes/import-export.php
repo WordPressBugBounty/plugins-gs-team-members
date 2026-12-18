@@ -508,6 +508,7 @@ class Import_Export {
 
         // Delete the shortcode cache
         wp_cache_delete( 'gs_team_shortcodes', 'gs_team_memebrs' );
+        wp_cache_delete( 'gs_team_shortcodes_minimal', 'gs_team_memebrs' );
 
     }
 

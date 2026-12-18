@@ -256,6 +256,9 @@ if ( ! class_exists( 'Builder' ) ) {
             );
 
             $data['shortcode_settings']       = $this->get_shortcode_default_settings();
+            // New shortcodes open members in a popup. Only the builder's starting value:
+            // blocks, widgets and bare [gsteam] shortcodes keep "Default".
+            $data['shortcode_settings']['gs_member_link_type'] = 'popup';
             $data['shortcode_options']        = $this->get_shortcode_default_options();
             $data['translations']             = $this->get_translation_srtings();
             $data['preference']               = $this->get_shortcode_default_prefs();
@@ -657,6 +660,7 @@ if ( ! class_exists( 'Builder' ) ) {
 
             // Delete the shortcode cache
             wp_cache_delete( 'gs_team_shortcodes', 'gs_team_memebrs' );
+            wp_cache_delete( 'gs_team_shortcodes_minimal', 'gs_team_memebrs' );
             wp_cache_delete( 'gs_team_shortcode' . $shortcode_id, 'gs_team_memebrs' );
 
             do_action( 'gs_team_shortcode_updated', $update_id );
@@ -678,11 +682,13 @@ if ( ! class_exists( 'Builder' ) ) {
 
             if ( empty( $shortcode_ids ) ) {
                 
-                $shortcodes = wp_cache_get( 'gs_team_shortcodes', 'gs_team_memebrs' );
+                // The minimal list has only ids and names, so it gets its own cache entry.
+                $cache_key  = $minimal ? 'gs_team_shortcodes_minimal' : 'gs_team_shortcodes';
+                $shortcodes = wp_cache_get( $cache_key, 'gs_team_memebrs' );
 
                 if ( $shortcodes === false ) {
                     $shortcodes = $wpdb->get_results( "SELECT {$fields} FROM {$wpdb->prefix}gs_team ORDER BY id DESC", ARRAY_A );
-                    wp_cache_add( 'gs_team_shortcodes', $shortcodes, 'gs_team_memebrs' );
+                    wp_cache_add( $cache_key, $shortcodes, 'gs_team_memebrs' );
                 }
 
             } else {
@@ -736,6 +742,7 @@ if ( ! class_exists( 'Builder' ) ) {
 
             // Delete the shortcode cache
             wp_cache_delete( 'gs_team_shortcodes', 'gs_team_memebrs' );
+            wp_cache_delete( 'gs_team_shortcodes_minimal', 'gs_team_memebrs' );
 
             do_action( 'gs_team_shortcode_created', $wpdb->insert_id );
             do_action( 'gsp_shortcode_created', $wpdb->insert_id );
@@ -782,6 +789,7 @@ if ( ! class_exists( 'Builder' ) ) {
 
             // Delete the shortcode cache
             wp_cache_delete( 'gs_team_shortcodes', 'gs_team_memebrs' );
+            wp_cache_delete( 'gs_team_shortcodes_minimal', 'gs_team_memebrs' );
 
             // Get the cloned shortcode
             $shotcode = $this->_get_shortcode( $wpdb->insert_id, false );
@@ -856,6 +864,7 @@ if ( ! class_exists( 'Builder' ) ) {
 
             // Delete the shortcode cache
             wp_cache_delete( 'gs_team_shortcodes', 'gs_team_memebrs' );
+            wp_cache_delete( 'gs_team_shortcodes_minimal', 'gs_team_memebrs' );
 
             do_action( 'gs_team_shortcode_deleted' );
             do_action( 'gsp_shortcode_deleted' );
@@ -1236,7 +1245,7 @@ if ( ! class_exists( 'Builder' ) ) {
                 'page-previous' => __('Previous', 'gsteam'),
                 'page-next' => __('Next', 'gsteam'),
                 'used-on' => __('Used On', 'gsteam'),
-                'usage-none' => __('Not found', 'gsteam'),
+                'usage-none' => __('Not used yet', 'gsteam'),
                 'usage-checking' => __('Checking...', 'gsteam'),
                 'usage-more' => __('+%s more', 'gsteam'),
                 'usage-less' => __('Show less', 'gsteam'),
@@ -1252,6 +1261,35 @@ if ( ! class_exists( 'Builder' ) ) {
                 'clone' => __('Clone', 'gsteam'),
                 'delete' => __('Delete', 'gsteam'),
                 'delete-all' => __('Delete All', 'gsteam'),
+                'layout' => __('Layout', 'gsteam'),
+                'layout-slider' => __('Slider', 'gsteam'),
+                'layout-filter' => __('Filter', 'gsteam'),
+                'layout-grid' => __('Grid', 'gsteam'),
+                'layout-circle' => __('Circle', 'gsteam'),
+                'layout-horizontal' => __('Horizontal', 'gsteam'),
+                'layout-flip' => __('Flip', 'gsteam'),
+                'layout-table' => __('Table', 'gsteam'),
+                'layout-list' => __('List', 'gsteam'),
+                'layout-popup' => __('Popup', 'gsteam'),
+                'layout-panel' => __('Panel', 'gsteam'),
+                'layout-drawer' => __('Drawer', 'gsteam'),
+                'pro' => __('Pro', 'gsteam'),
+                'cancel' => __('Cancel', 'gsteam'),
+                'select-all' => __('Select all', 'gsteam'),
+                'select-all-count' => __('Select all %d', 'gsteam'),
+                'select-shortcode' => __('Select shortcode', 'gsteam'),
+                'selected-count' => __('%d selected', 'gsteam'),
+                'clear-selection' => __('Clear', 'gsteam'),
+                'reset-color' => __('Reset colour', 'gsteam'),
+                'delete-selected' => __('Delete selected', 'gsteam'),
+                'delete-confirm-title' => __('Delete this shortcode?', 'gsteam'),
+                'delete-confirm-title-many' => __('Delete %d shortcodes?', 'gsteam'),
+                'delete-confirm-text' => __('Pages still using a deleted shortcode will stop showing its team members. This cannot be undone.', 'gsteam'),
+                'updated-on' => __('Updated %s', 'gsteam'),
+                'show' => __('Show', 'gsteam'),
+                'page' => __('Page', 'gsteam'),
+                'no-shortcodes-yet' => __('No shortcodes yet', 'gsteam'),
+                'no-shortcodes-yet-help' => __('Create your first shortcode, or install the demo data to start from ready-made layouts.', 'gsteam'),
                 'create-a-new-shortcode-and' => __('Create a new shortcode & save it to use globally in anywhere', 'gsteam'),
                 'edit-shortcode' => __('Edit Shortcode', 'gsteam'),
                 'general-settings' => __('General', 'gsteam'),
@@ -2165,6 +2203,18 @@ if ( ! class_exists( 'Builder' ) ) {
                     'button' => __( 'See Pro plans', 'gsteam' ),
                     'url'    => pricing_url( 'shortcode-builder' )
                 ],
+                'typography' => [
+                    'title'  => __( 'Style every text on your team page.', 'gsteam' ),
+                    'text'   => __( 'Set the font, size, weight and colour of roles, details, contact info, ribbons and Read More buttons. Available in Pro.', 'gsteam' ),
+                    'button' => __( 'Unlock typography', 'gsteam' ),
+                    'url'    => pricing_url( 'shortcode-builder' )
+                ],
+                'featured' => [
+                    'title'  => '',
+                    'text'   => __( 'Mark key people as Featured, show them first and add a badge to their cards. Available in Pro.', 'gsteam' ),
+                    'button' => __( 'Unlock featured badge', 'gsteam' ),
+                    'url'    => pricing_url( 'shortcode-builder' )
+                ],
                 'bulk_import' => [
                     'title'  => '',
                     'text'   => __( 'Import your whole team from a CSV file instead of adding members one by one. Available in Pro.', 'gsteam' ),
@@ -2295,7 +2345,8 @@ if ( ! class_exists( 'Builder' ) ) {
             ];
 
             if ( ! gtm_fs()->is_paying_or_trial() ) {
-                $styles = self::add_pro_to_options($styles);
+                // Default is free; the other filter styles are Pro.
+                $styles = array_merge( [ $styles[0] ], self::add_pro_to_options( array_slice( $styles, 1 ) ) );
             }
 
             return $styles;
@@ -3247,6 +3298,7 @@ if ( ! class_exists( 'Builder' ) ) {
 
             // Delete the shortcode cache
             wp_cache_delete( 'gs_team_shortcodes', 'gs_team_memebrs' );
+            wp_cache_delete( 'gs_team_shortcodes_minimal', 'gs_team_memebrs' );
 
         }
 

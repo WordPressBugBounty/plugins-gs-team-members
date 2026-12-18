@@ -22,6 +22,7 @@ class Integration_TagDiv {
 
     public function __construct() {
         add_action( 'td_global_after', [ $this, 'register_block' ] );
+        add_action( 'init', [ $this, 'translate_block_labels' ], 0 );
         add_action( 'wp_enqueue_scripts', [$this, 'enqueue_scripts']);
         add_action( 'admin_enqueue_scripts', [$this, 'block_css'] );
     }
@@ -60,7 +61,9 @@ class Integration_TagDiv {
 
             'map_in_visual_composer' => false,
             'map_in_td_composer'     => true,
-            "name"                   => __('GS Team Members', 'gsteam'),
+            // Newspaper registers blocks before init, when WordPress 6.7+ refuses
+            // to load translations, so the labels are translated on init.
+            "name"                   => 'GS Team Members',
             "base"                   => 'td_gs_team',
             "class"                  => 'td_gs_team',
             "controls"               => "full",
@@ -73,11 +76,27 @@ class Integration_TagDiv {
 					"param_name" => "gs_team_shortcode",
 					"type" => "dropdown",
 					"value" => $this->get_shortcode_list(),
-					"heading" => __( 'Team Shortcode', 'gsteam' )
+					"heading" => 'Team Shortcode'
                 ),
             )
         ));
 
+    }
+
+    public function translate_block_labels() {
+
+        if ( ! class_exists( '\td_api_block' ) ) return;
+
+        $blocks = \td_api_block::get_all();
+
+        // tagDiv refuses changes once a block has been used on the page.
+        if ( empty( $blocks['td_gs_team'] ) || ! empty( $blocks['td_gs_team']['used_on_page'] ) ) return;
+
+        $params = $blocks['td_gs_team']['params'];
+        $params[0]['heading'] = __( 'Team Shortcode', 'gsteam' );
+
+        \td_api_block::update_key( 'td_gs_team', 'name', __( 'GS Team Members', 'gsteam' ) );
+        \td_api_block::update_key( 'td_gs_team', 'params', $params );
     }
 
     protected function get_shortcode_list() {

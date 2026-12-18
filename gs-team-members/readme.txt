@@ -3,9 +3,9 @@ Contributors: gsplugins, itszaman, samdani, itsariful, freemius
 Donate link: https://www.paypal.com/donate/?hosted_button_id=K7K8YF4U3SCNQ
 Tags: team members, team showcase, team slider, team grid, staff directory
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.8.6
+Stable tag: 2.8.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -161,7 +161,7 @@ Yes, with Pro. Filter layouts add live search by name, company or ZIP code, and 
 Contact details (phone, mobile, email, address, ZIP code, vCard), skills bars and ribbons are Pro features. The free version includes name, job title, bio, photo, group and social links.
 
 = Does it work with Elementor, Divi and other page builders? =
-Yes. It has Gutenberg blocks and native widgets or modules for Elementor, Divi (including Divi 5), WPBakery, Beaver Builder, Oxygen and the Newspaper theme. In Flatsome UX Builder or any other builder, paste the shortcode into an HTML or shortcode element. See the [page builder guides](https://docs.gsplugins.com/gs-team-members/page-builder-support/gutenberg/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=gs-team-members&utm_content=faq-builders).
+Yes. It has Gutenberg blocks and native widgets or modules for Elementor, Divi 5, WPBakery, Beaver Builder, Oxygen, Flatsome UX Builder and the Newspaper theme. In any other builder, paste the shortcode into an HTML or shortcode element. See the [page builder guides](https://docs.gsplugins.com/gs-team-members/page-builder-support/gutenberg/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=gs-team-members&utm_content=faq-builders).
 
 = Will it slow down my site? =
 No. Scripts and styles load only on pages that show a team section, and member photos are lazy loaded.
@@ -212,6 +212,19 @@ The free version gives you 15 grid, circle, horizontal, list and slider designs,
 28. Bulk import from CSV.
 
 == Changelog ==
+
+= Version 2.8.7 - Dec 18, 2026 =
+* [Added]: Live preview in the shortcode builder, with desktop, tablet and mobile sizes.
+* [Added]: Reset button for colour settings.
+* [Added]: Skill bars fill in when they come into view.
+* [Added]: GS Team Members element for Flatsome UX Builder.
+* [Updated]: Redesigned shortcode builder, Shortcodes list and Sort Order pages.
+* [Updated]: Refreshed Grid 4 to 8, Grid Popup, Grid Slider, Circle 1, Circle 6, Horizontal 6 to 9 and List 6 and 7 designs, the default popup, ribbons and the filter bar.
+* [Updated]: New shortcodes open members in a popup, and the review notice moved to the page footer.
+* [Updated]: Featuring and the Featured badge are Pro options.
+* [Fixed]: Unset colours showed as black, Dots Color now works with the default dots, and long HTML details stay inside hover cards.
+* [Fixed]: Early translation notice with the Newspaper theme.
+* [Fixed]: The Default filter style showed as a Pro option.
 
 = Version 2.8.6 - Dec 8, 2026 =
 * [Fixed]: Security fixes for the shortcode preview, admin requests, imports and sort order.
